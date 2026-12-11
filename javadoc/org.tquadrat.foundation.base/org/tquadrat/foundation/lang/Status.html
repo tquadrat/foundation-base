@@ -32,7 +32,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -123,7 +123,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Status.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Status.java 1318 2026-12-03 11:21:34Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
 </span><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-67">Status</a>&lt;V,<wbr>C&gt;</span>(<a href="#type-param-V" title="type parameter in Status">V</a>&nbsp;result, <a href="#type-param-C" title="type parameter in Status">C</a>&nbsp;errorCode)
@@ -145,15 +145,15 @@ public final Result execute( final File inputFile ) throws Throwable
     ErrorHandler&lt;ErrorCode&gt; errorHandler =  this::errorHandler;
     try( var inputStream = new FileInputStream( inputFile ) )
     {
-        return processInput( inputStream ).getOrElse( errorHandler );
+        return processInput( inputStream ).getOrElseThrow( errorHandler );
     }
 }
 …</pre></div></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Status.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: Status.java 1318 2026-12-03 11:21:34Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 
@@ -241,8 +241,9 @@ public final Result execute( final File inputFile ) throws Throwable
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="#type-param-V" title="type parameter in Status">V</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOrElseThrow(org.tquadrat.foundation.lang.ErrorHandler)" class="member-name-link">getOrElseThrow</a><wbr>(<a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the result in case of a success, otherwise executes the given
-error handler and throws the exception determined by it.</div>
+<div class="block">Returns the result in case of a success, otherwise
+executes the given error handler and throws the exception determined by
+it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -252,12 +253,14 @@ error handler and throws the exception determined by it.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFailure()" class="member-name-link">isFailure</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns whether this <code>Status</code> instance indicates a failure.</div>
+<div class="block">Returns whether this <code>Status</code> instance indicates a
+failure.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSuccess()" class="member-name-link">isSuccess</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns whether this <code>Status</code> instance indicates a success.</div>
+<div class="block">Returns whether this <code>Status</code> instance indicates a
+success.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final &lt;R&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;R&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#map(java.util.function.Function)" class="member-name-link">map</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>, ? extends R&gt;&nbsp;conversion)</code></div>
@@ -268,21 +271,22 @@ error handler and throws the exception determined by it.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onSuccess(java.util.function.Consumer)" class="member-name-link">onSuccess</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>&gt;&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Performs the given action on success, otherwise does nothing.</div>
+<div class="block">Performs the given action on success, otherwise does
+nothing.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onSuccess(java.util.function.Consumer,org.tquadrat.foundation.lang.ErrorHandler)" class="member-name-link">onSuccess</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>&gt;&nbsp;action,
  <a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Performs the given action on success, otherwise throws the exception
-determined by the error handler.</div>
+<div class="block">Performs the given action on success, otherwise throws the
+exception determined by the error handler.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final &lt;R&gt;&nbsp;R</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onSuccess(java.util.function.Function,org.tquadrat.foundation.lang.ErrorHandler)" class="member-name-link">onSuccess</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>, R&gt;&nbsp;conversion,
  <a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Performs the given conversion on success, otherwise throws the
-exception determined by the error handler.</div>
+<div class="block">Performs the given conversion on success, otherwise throws
+the exception determined by the error handler.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type-param-V" title="type parameter in Status">V</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#result()" class="member-name-link">result</a>()</code></div>
@@ -366,10 +370,11 @@ exception determined by the error handler.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.2.1")
-</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-V" title="type parameter in Status">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-86">getOrElseThrow</a></span><wbr><span class="parameters">(<a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</span>
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-V" title="type parameter in Status">V</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-87">getOrElseThrow</a></span><wbr><span class="parameters">(<a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</span>
                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></span></div>
-<div class="block">Returns the result in case of a success, otherwise executes the given
-error handler and throws the exception determined by it.</div>
+<div class="block"><p>Returns the result in case of a success, otherwise
+executes the given error handler and throws the exception determined by
+it.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>errorHandler</code> - The error handler.</dd>
@@ -388,8 +393,9 @@ error handler and throws the exception determined by it.</div>
 <section class="detail" id="isFailure()">
 <h3>isFailure</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-103">isFailure</a></span>()</div>
-<div class="block">Returns whether this <code>Status</code> instance indicates a failure.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-105">isFailure</a></span>()</div>
+<div class="block"><p>Returns whether this <code>Status</code> instance indicates a
+failure.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if the status indicates a failure, <code>false</code>
@@ -402,8 +408,9 @@ error handler and throws the exception determined by it.</div>
 <section class="detail" id="isSuccess()">
 <h3>isSuccess</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-111">isSuccess</a></span>()</div>
-<div class="block">Returns whether this <code>Status</code> instance indicates a success.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-114">isSuccess</a></span>()</div>
+<div class="block"><p>Returns whether this <code>Status</code> instance indicates a
+success.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if the status indicates a success, <code>false</code>
@@ -416,7 +423,7 @@ error handler and throws the exception determined by it.</div>
 <section class="detail" id="map(java.util.function.Function)">
 <h3>map</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-130">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>, ? extends R&gt;&nbsp;conversion)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-133">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>, ? extends R&gt;&nbsp;conversion)</span></div>
 <div class="block">Performs the given conversion on success, otherwise returns
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html#empty()" title="class or interface in java.util" class="external-link"><code>Optional.empty()</code></a>.</div>
 <dl class="notes">
@@ -448,8 +455,9 @@ error handler and throws the exception determined by it.</div>
 <section class="detail" id="onSuccess(java.util.function.Consumer)">
 <h3>onSuccess</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-145">onSuccess</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>&gt;&nbsp;action)</span></div>
-<div class="block">Performs the given action on success, otherwise does nothing.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-149">onSuccess</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>&gt;&nbsp;action)</span></div>
+<div class="block"><p>Performs the given action on success, otherwise does
+nothing.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>action</code> - The action.</dd>
@@ -461,11 +469,11 @@ error handler and throws the exception determined by it.</div>
 <section class="detail" id="onSuccess(java.util.function.Consumer,org.tquadrat.foundation.lang.ErrorHandler)">
 <h3>onSuccess</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-160">onSuccess</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>&gt;&nbsp;action,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-164">onSuccess</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>&gt;&nbsp;action,
  <a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</span>
                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></span></div>
-<div class="block">Performs the given action on success, otherwise throws the exception
-determined by the error handler.</div>
+<div class="block"><p>Performs the given action on success, otherwise throws the
+exception determined by the error handler.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>action</code> - The action.</dd>
@@ -481,11 +489,11 @@ determined by the error handler.</div>
 <section class="detail" id="onSuccess(java.util.function.Function,org.tquadrat.foundation.lang.ErrorHandler)">
 <h3>onSuccess</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-180">onSuccess</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>, R&gt;&nbsp;conversion,
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#line-184">onSuccess</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in Status">V</a>, R&gt;&nbsp;conversion,
  <a href="ErrorHandler.html" title="interface in org.tquadrat.foundation.lang">ErrorHandler</a>&lt;? super <a href="#type-param-C" title="type parameter in Status">C</a>&gt;&nbsp;errorHandler)</span>
                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></span></div>
-<div class="block">Performs the given conversion on success, otherwise throws the
-exception determined by the error handler.</div>
+<div class="block"><p>Performs the given conversion on success, otherwise throws
+the exception determined by the error handler.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="onSuccess(java.util.function.Function,org.tquadrat.foundation.lang.ErrorHandler)-type-param-R"><code>R</code> - The type of the conversion result.</span></dd>

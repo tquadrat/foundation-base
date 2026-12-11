@@ -72,7 +72,8 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  provides a sufficient implementation of
  *  {@link Object#toString()})</li>
  *  </ul>
- *  <p>There are no explicit stringers for the classes from the {@code java.time}
+ *  <p>There are no explicit stringers for the classes from the
+ *  {@link java.time}
  *  package as instances of these classes have sufficient implementations of
  *  {@link Object#toString()}
  *  and are therefore already well covered by
@@ -91,15 +92,15 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  @see org.tquadrat.foundation.lang.StringConverter#toString(Object)
  *  @see CommonConstants#NULL_STRING
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Stringer.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Stringer.java 1316 2026-12-03 08:03:00Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  *
  *  @param  <T> The type of the argument value.
  */
-@ClassVersion( sourceVersion = "$Id: Stringer.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Stringer.java 1316 2026-12-03 08:03:00Z tquadrat $" )
 @FunctionalInterface
 @API( status = STABLE, since = "0.1.0" )
 public interface Stringer<T>
@@ -132,41 +133,41 @@ public interface Stringer<T>
     public static final Stringer<byte []> BYTEARRAY_STRINGER = a -> isNull( a ) ? NULL_STRING : "byte [%d]".formatted( a.length );
 
     /**
-     *  An implementation of
+     *  <p>{@summary An implementation of
      *  {@link Stringer}
      *  for instances of
-     *  {@link Class}.
+     *  {@link Class}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final Stringer<Class<?>> CLASS_STRINGER = e -> isNull( e ) ? NULL_STRING : e.getName();
 
     /**
-     *  A generic
+     *  <p>{@summary A generic
      *  {@link Stringer}
      *  implementation that delegates to
-     *  {@link Objects#toString(Object)}.
+     *  {@link Objects#toString(Object)}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final Stringer<Object> DEFAULT_STRINGER = o -> isNull( o ) ? NULL_STRING : o.toString();
 
     /**
-     *  An implementation of
+     *  <p>{@summary An implementation of
      *  {@link Stringer}
      *  for instances of
-     *  {@link File}.
+     *  {@link File}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final Stringer<File> FILEOBJECT_STRINGER = file -> isNull( file ) ? NULL_STRING : file.getAbsolutePath();
 
     /**
-     *  A
+     *  <p>{@summary A
      *  {@link Stringer}
      *  implementation that calls
      *  {@link String#format(String, Object...) String.format( "%s", o )}
      *  for an object {@code o} if that implements the interface
-     *  {@link Formattable},
-     *  otherwise it delegates to
-     *  {@link Objects#toString(Object)}.
+     *  {@link Formattable}.}
+     *  Otherwise this implementation delegates to
+     *  {@link Objects#toString(Object)}.</p>
      *
      *  @see #DEFAULT_STRINGER
      */
@@ -174,10 +175,10 @@ public interface Stringer<T>
     public static final Stringer<? super Object> OBJECT_STRINGER = o -> o instanceof Formattable ? format( "%s", o ) : Objects.toString( o );
 
     /**
-     *  An implementation of
+     *  <p>{@summary An implementation of
      *  {@link Stringer}
      *  that returns the name of the object's class instead of a representation
-     *  of the object's value.
+     *  of the object's value.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final Stringer<? super Object> OBJECTCLASS_STRINGER = o -> isNull( o ) ? NULL_STRING : o.getClass().getName();
@@ -196,19 +197,19 @@ public interface Stringer<T>
     public static final Stringer<Optional<?>> OPTIONAL_STRINGER = o -> isNull( o ) ? NULL_STRING : "Optional: %s".formatted( o.map( v -> "%s = %s".formatted( v.getClass().getName(), OBJECT_STRINGER.toString( v ) ) ).orElse( "[empty]" ) );
 
     /**
-     *  An implementation for
+     *  <p>{@summary An implementation for
      *  {@link Stringer}
      *  for instances of
-     *  {@link String}.
+     *  {@link String}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final Stringer<String> STRING_STRINGER = wrapFunction( identity() );
 
     /**
-     *  An implementation for
+     *  <p>{@summary An implementation for
      *  {@link Stringer}
      *  for instances of
-     *  {@link URL}.
+     *  {@link URL}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final Stringer<URL> URL_STRINGER = u -> isNull( u ) ? NULL_STRING : u.toExternalForm();
@@ -217,8 +218,8 @@ public interface Stringer<T>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the given {@code Stringer} as an instance of
-     *  {@link Function}.
+     *  <p>{@summary Returns the given {@code Stringer} as an instance of
+     *  {@link Function}.}</p>
      *
      *  @param  <A> The type of the input for the stringer.
      *  @param  stringer    The instance to wrap.
@@ -228,7 +229,7 @@ public interface Stringer<T>
     @API( status = STABLE, since = "0.0.5" )
     public static <A> Function<A,String> asFunction( final Stringer<? super A> stringer )
     {
-        final var retValue = (Function<A, String>) requireNonNullArgument( stringer, "stringer" )::toString;
+        final var retValue = (Function<A,String>) stringer.toFunction();
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -245,7 +246,7 @@ public interface Stringer<T>
      *  {@link CommonConstants#NULL_STRING NULL_STRING}),
      *  while
      *  {@link StringConverter#toString(Object) StringConverter.toString()}
-     *  returns {@null} for a {@null} argument.
+     *  returns {@null} for a {@null} argument.</p>
      *
      *  @param  <A> The type of the input for the stringer.
      *  @param  stringConverter The {@code StringConverter} instance.
@@ -262,24 +263,24 @@ public interface Stringer<T>
     }   //  fromStringConverter()
 
     /**
-     *  Returns this {@code Stringer} instance as an instance of
-     *  {@link Function}.
+     *  <p>{@summary Returns this {@code Stringer} instance as an instance of
+     *  {@link Function}.}</p>
      *
      *  @return The function.
      */
     @API( status = STABLE, since = "0.0.7" )
     public default Function<T,String> toFunction()
     {
-        final var retValue = (Function<T, String>) this::toString;
+        final var retValue = (Function<T,String>) this::toString;
 
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  toFunction()
 
     /**
-     *  Returns a String representation of the given argument, or
+     *  <p>{@summary Returns a String representation of the given argument, or
      *  {@link CommonConstants#NULL_STRING "null"}
-     *  if the given {@code value} is {@null}.
+     *  if the given {@code value} is {@null}.}</p>
      *
      *  @param  value   The value.
      *  @return The String representation.
@@ -287,7 +288,8 @@ public interface Stringer<T>
     public String toString( final T value );
 
     /**
-     *  Wraps a function that returns a String to an argument stringer.
+     *  <p>{@summary Wraps a function that returns a String to an argument
+     *  stringer.}</p>
      *
      *  @param  <A> The type of the input for the function.
      *  @param function The function to wrap.

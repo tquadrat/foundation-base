@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2021 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -31,14 +31,14 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  <p>This is a functional interface whose functional method is
  *  {@link #run()}.</p>
  *
- *  @version $Id: Action.java 982 2022-01-08 09:40:32Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Action.java 1317 2026-12-03 10:30:24Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
 @SuppressWarnings( "ProhibitedExceptionDeclared" )
 @FunctionalInterface
-@ClassVersion( sourceVersion = "$Id: Action.java 982 2022-01-08 09:40:32Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Action.java 1317 2026-12-03 10:30:24Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public interface Action
 {
@@ -46,9 +46,9 @@ public interface Action
     ====** Methods **==========================================================
         \*---------*/
     /**
-     * The action.
+     *  <p>{@summary The action.}</p>
      *
-     * @throws Exception Something went wrong.
+     *  @throws Exception Something went wrong.
      */
     public abstract void run() throws Exception;
 }

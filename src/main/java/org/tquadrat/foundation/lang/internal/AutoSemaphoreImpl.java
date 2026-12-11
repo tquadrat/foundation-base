@@ -20,6 +20,11 @@ package org.tquadrat.foundation.lang.internal;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
 
+import java.io.IOException;
+import java.io.NotSerializableException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.ObjectStreamException;
 import java.io.Serial;
 import java.util.concurrent.Semaphore;
 
@@ -32,13 +37,13 @@ import org.tquadrat.foundation.lang.AutoSemaphore;
  *  {@link AutoSemaphore}.} At the same time, this class extends
  *  {@link Semaphore}.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: AutoSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: AutoSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $
  *  @since 0.25.2
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: AutoSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: AutoSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $" )
 @API( status = STABLE, since = "0.4.8" )
 public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
 {
@@ -49,13 +54,13 @@ public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
      *  <p>{@summary The implementation of
      *  {@link AutoSemaphore.Token}.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: AutoSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: AutoSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $
      *  @since 0.25.2
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: AutoSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: AutoSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.2" )
     public final class TokenImpl implements AutoSemaphore.Token
     {
@@ -63,7 +68,7 @@ public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
         ====** Attributes **===================================================
             \*------------*/
         /**
-         *  The number of permits to release on close.
+         *  <p>{@summary The number of permits to release on close.}</p>
          */
         private final int m_Permits;
 
@@ -71,7 +76,7 @@ public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new instance of {@code TokenImpl}.
+         *  <p>{@summary {@constructor}}</p>
          *
          *  @param  permits The number of the acquired permits.
          */
@@ -97,26 +102,50 @@ public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
          */
         @Override
         public final Semaphore getSemaphore() { return AutoSemaphoreImpl.this; }
+
+        /**
+         *  <p>{@summary Prevent deserialisation.}</p>
+         *
+         *  @param  ignored The input stream.
+         *  @throws NotSerializableException    Always.
+         */
+        @SuppressWarnings( "unused" )
+        private void readObject( final ObjectInputStream ignored ) throws IOException
+        {
+            throw new NotSerializableException( getClass().getName() );
+        }   //  readObject()
+
+        /**
+         *  <p>{@summary Prevent deserialisation.}</p>
+         *
+         *  @throws NotSerializableException    Always.
+         */
+        @SuppressWarnings( "unused" )
+        private void readObjectNoData() throws ObjectStreamException
+        {
+            throw new NotSerializableException( getClass().getName() );
+        }   //  readObjectNoData()
+
+        /**
+         *  <p>{@summary Prevent serialisation.}</p>
+         *
+         *  @param  ignored The output stream.
+         *  @throws NotSerializableException    Always.
+         */
+        @SuppressWarnings( "unused" )
+        private void writeObject( final ObjectOutputStream ignored ) throws NotSerializableException
+        {
+            throw new NotSerializableException( getClass().getName() );
+        }   //  writeObject()
     }
     //  class TokenImpl
-
-        /*------------------------*\
-    ====** Static Initialisations **===========================================
-        \*------------------------*/
-    /**
-     *  The serial version UID for objects of this class: {@value}.
-     *
-     *  @hidden
-     */
-    @Serial
-    private static final long serialVersionUID = 539879857L;
 
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates an {@code AutoSemaphoreImpl} instance with the given number of
-     *  permits and non-fair fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits and non-fair fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -128,8 +157,8 @@ public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
     }   //  AutoSemaphoreImpl()
 
     /**
-     *  Creates an {@code AutoSemaphoreImpl} instance with the given number of
-     *  permits and the given fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits and the given fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -178,6 +207,41 @@ public final class AutoSemaphoreImpl extends Semaphore implements AutoSemaphore
      */
     @Override
     public final Semaphore getSemaphore() { return this; }
+
+    /**
+     *  <p>{@summary Prevent deserialisation.}</p>
+     *
+     *  @param  ignored The input stream.
+     *  @throws NotSerializableException    Always.
+     */
+    @Serial
+    private void readObject( final ObjectInputStream ignored ) throws IOException
+    {
+        throw new NotSerializableException( getClass().getName() );
+    }   //  readObject()
+
+    /**
+     *  <p>{@summary Prevent deserialisation.}</p>
+     *
+     *  @throws NotSerializableException    Always.
+     */
+    @Serial
+    private void readObjectNoData() throws ObjectStreamException
+    {
+        throw new NotSerializableException( getClass().getName() );
+    }   //  readObjectNoData()
+
+    /**
+     *  <p>{@summary Prevent serialisation.}</p>
+     *
+     *  @param  ignored The output stream.
+     *  @throws NotSerializableException    Always.
+     */
+    @Serial
+    private void writeObject( final ObjectOutputStream ignored ) throws NotSerializableException
+    {
+        throw new NotSerializableException( getClass().getName() );
+    }   //  writeObject()
 }
 //  class AutoSemaphore
 

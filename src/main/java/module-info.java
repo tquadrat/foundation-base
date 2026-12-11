@@ -17,7 +17,7 @@
  */
 
 /**
- *  The base module for the Foundation Library.
+ *  <p>{@summary The base module for the Foundation Library.}</p>
  *
  *  @uses   org.tquadrat.foundation.lang.StringConverter    A service that
  *      converts object instances to String and vice versa.

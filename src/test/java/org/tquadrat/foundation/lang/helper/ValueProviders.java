@@ -43,10 +43,10 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  The value providers for the unit tests in the base module.
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValueProviders.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: ValueProviders.java 1314 2026-12-01 14:29:21Z tquadrat $
  */
 @SuppressWarnings( {"UtilityClassWithoutPrivateConstructor", "UtilityClass", "UtilityClassCanBeEnum", "unused"} )
-@ClassVersion( sourceVersion = "$Id: ValueProviders.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueProviders.java 1314 2026-12-01 14:29:21Z tquadrat $" )
 public final class ValueProviders
 {
         /*-----------*\
@@ -182,6 +182,34 @@ public final class ValueProviders
             new IntTupel3(   0,  30,  -10 )
         );
     }   //  indexArgumentProvider()
+
+    /**
+     *  The argument provider for the index test methods in
+     *  {@link org.tquadrat.foundation.lang.Objects}.
+     *
+     *  @return A stream of values that can be used as arguments for the tests.
+     */
+    public static final Stream<IntTupel3> indexArgumentProvider2()
+    {
+        return Stream.of
+        (
+            /*
+             *  The first entry is the index to test, the second is the from
+             *  value, the third is the to index.
+             *  Add additional value sets if you want.
+             */
+            new IntTupel3(   0,   0,    0 ),
+            new IntTupel3(   1,   1,    0 ),
+            new IntTupel3(   2,   1,    3 ),
+            new IntTupel3(   4,  77,  999 ),
+            new IntTupel3( -10,  60,  450 ),
+            new IntTupel3(   0,  -1,   10 ),
+            new IntTupel3( 340, 230, 4350 ),
+            new IntTupel3(   0,  30,  -10 ),
+            new IntTupel3(   -1000,  -30000,  -10 ),
+            new IntTupel3(   0,  Integer.MIN_VALUE,  Integer.MAX_VALUE )
+        );
+    }   //  indexArgumentProvider2()
 
     /**
      *  The argument provider for the methods that test on blank; provides

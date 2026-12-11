@@ -24,11 +24,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.lang.Objects.checkRange;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.requireValidArgument;
+import static org.tquadrat.foundation.lang.Objects.requireValidIntegerArgument;
 
 import java.util.function.Predicate;
 
@@ -47,12 +50,12 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link org.tquadrat.foundation.lang.Objects}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRequireValidArgument.java 1119 2024-03-16 09:03:57Z tquadrat $
+ *  @version $Id: TestRequireValidArgument.java 1315 2026-12-02 14:55:12Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: TestRequireValidArgument.java 1119 2024-03-16 09:03:57Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestRequireValidArgument.java 1315 2026-12-02 14:55:12Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequireValidArgument" )
 public class TestRequireValidArgument extends TestBaseClass
@@ -196,6 +199,21 @@ public class TestRequireValidArgument extends TestBaseClass
             assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
         }
     }   //  testRequireValidArgumentWithNullPredicateArgument()
+
+    /**
+     *  Some tests for
+     *  {@link org.tquadrat.foundation.lang.Objects#requireValidIntegerArgument(int,String,java.util.function.IntPredicate)}.
+     *
+     *  @throws Exception   Something went wrong unexpectedly.
+     */
+    @Test
+    final void testRequireValidIntegerArgument() throws Exception
+    {
+        skipThreadTest();
+
+        final var arg = 42;
+        assertThrows( IllegalArgumentException.class, () -> requireValidIntegerArgument( 42, "arg", v -> v == checkRange( v, 1, 5 ) ) );
+    }   //  testRequireValidIntegerArgument()
 }
 //  class TestRequireValidArgument
 

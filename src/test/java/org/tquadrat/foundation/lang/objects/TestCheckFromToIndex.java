@@ -18,31 +18,48 @@
 
 package org.tquadrat.foundation.lang.objects;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.tquadrat.foundation.lang.Objects.checkFromToIndex;
+
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.helper.IntTupel3;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
-import static java.lang.String.format;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.tquadrat.foundation.lang.Objects.checkFromToIndex;
-
 /**
  *  The tests for the method
  *  {@link org.tquadrat.foundation.lang.Objects#checkFromToIndex(int, int, int)}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestCheckFromToIndex.java 1119 2024-03-16 09:03:57Z tquadrat $
+ *  @version $Id: TestCheckFromToIndex.java 1314 2026-12-01 14:29:21Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestCheckFromToIndex.java 1119 2024-03-16 09:03:57Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCheckFromToIndex.java 1314 2026-12-01 14:29:21Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestCheckFromToIndex" )
 public class TestCheckFromToIndex extends TestBaseClass
 {
        /*---------*\
     ====** Methods **==========================================================
        \*---------*/
+    /**
+     *  Test method for
+     *  {@link org.tquadrat.foundation.lang.Objects#checkFromToIndex(int,int,int)}.<br>
+     */
+    @Test
+    final void testCheckFromToIndex()
+    {
+        skipThreadTest();
+
+        final var fromIndex = 0;
+        final var toIndex = 0;
+        final var length = 0;
+
+        assertEquals( java.util.Objects.checkFromToIndex( fromIndex, toIndex, length ), checkFromToIndex( fromIndex, toIndex, length ) );
+    }   //  testCheckFromToIndex()
+
     /**
      *  Test method for
      *  {@link org.tquadrat.foundation.lang.Objects#checkFromToIndex(int,int,int)}.<br>
@@ -63,18 +80,7 @@ public class TestCheckFromToIndex extends TestBaseClass
 
         if( (fromIndex < 0) || (fromIndex > toIndex) || (toIndex > length) || (length < 0) )
         {
-            final Class<? extends Throwable> expectedException = IndexOutOfBoundsException.class;
-            try
-            {
-                checkFromToIndex( fromIndex, toIndex, length );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+            assertThrows( IllegalArgumentException.class, () -> checkFromToIndex( fromIndex, toIndex, length ) );
         }
         else
         {

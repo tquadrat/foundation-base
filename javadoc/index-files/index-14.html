@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -60,9 +60,7 @@ loadScripts(document, 'script');</script>
 implementation that calls
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format( "%s", o )</code></a>
 for an object <code>o</code> if that implements the interface
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>,
-otherwise it delegates to
-<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#OBJECTCLASS_STRINGER" class="member-name-link">OBJECTCLASS_STRINGER</a> - Static variable in interface org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a></dt>
 <dd>
@@ -82,7 +80,7 @@ or
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Objects.html#%3Cinit%3E()" class="member-name-link">Objects()</a> - Constructor for class org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Objects.html" title="class in org.tquadrat.foundation.lang">Objects</a></dt>
 <dd>
-<div class="block">No instance allowed for this class.</div>
+<div class="block">No instance allowed for this class!</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/ThreadFactoryBuilder.html#obtainBuilder()" class="member-name-link">obtainBuilder()</a> - Static method in interface org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/ThreadFactoryBuilder.html" title="interface in org.tquadrat.foundation.lang">ThreadFactoryBuilder</a></dt>
 <dd>
@@ -90,7 +88,8 @@ or
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.html#of()" class="member-name-link">of()</a> - Static method in interface org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a></dt>
 <dd>
-<div class="block">Creates a new <code>AutoLock</code> instance with an internal lock object.</div>
+<div class="block">Creates a new <code>AutoLock</code> instance with an internal
+lock object.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#of(int)" class="member-name-link">of(int)</a> - Static method in interface org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></dt>
 <dd>
@@ -126,7 +125,7 @@ instance.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LockExecutorImpl.html#of(java.util.concurrent.locks.Lock)" class="member-name-link">of(Lock)</a> - Static method in class org.tquadrat.foundation.lang.internal.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LockExecutorImpl.html" title="class in org.tquadrat.foundation.lang.internal">LockExecutorImpl</a></dt>
 <dd>
-<div class="block">Creates a new <code>LockExecutor</code> from the given
+<div class="block">Creates a new <code>LockExecutorImpl</code> from the given
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html" title="class or interface in java.util.concurrent.locks" class="external-link"><code>Lock</code></a>
 instance.</div>
 </dd>
@@ -174,7 +173,7 @@ key-value pairs</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LockExecutorImpl.html#of(org.tquadrat.foundation.lang.AutoLock)" class="member-name-link">of(AutoLock)</a> - Static method in class org.tquadrat.foundation.lang.internal.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LockExecutorImpl.html" title="class in org.tquadrat.foundation.lang.internal">LockExecutorImpl</a></dt>
 <dd>
-<div class="block">Creates a new <code>LockExecutor</code> from the given
+<div class="block">Creates a new <code>LockExecutorImpl</code> from the given
 <a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.html" title="interface in org.tquadrat.foundation.lang"><code>AutoLock</code></a>
 instance.</div>
 </dd>
@@ -200,17 +199,18 @@ instances of
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/StreamAdapter.html#onClose(java.lang.Runnable)" class="member-name-link">onClose(Runnable)</a> - Method in class org.tquadrat.foundation.stream.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/StreamAdapter.html" title="class in org.tquadrat.foundation.stream">StreamAdapter</a></dt>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#onSuccess(java.util.function.Consumer)" class="member-name-link">onSuccess(Consumer)</a> - Method in record class org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html" title="class in org.tquadrat.foundation.lang">Status</a></dt>
 <dd>
-<div class="block">Performs the given action on success, otherwise does nothing.</div>
+<div class="block">Performs the given action on success, otherwise does
+nothing.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#onSuccess(java.util.function.Consumer,org.tquadrat.foundation.lang.ErrorHandler)" class="member-name-link">onSuccess(Consumer, ErrorHandler)</a> - Method in record class org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html" title="class in org.tquadrat.foundation.lang">Status</a></dt>
 <dd>
-<div class="block">Performs the given action on success, otherwise throws the exception
-determined by the error handler.</div>
+<div class="block">Performs the given action on success, otherwise throws the
+exception determined by the error handler.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#onSuccess(java.util.function.Function,org.tquadrat.foundation.lang.ErrorHandler)" class="member-name-link">onSuccess(Function, ErrorHandler)</a> - Method in record class org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html" title="class in org.tquadrat.foundation.lang">Status</a></dt>
 <dd>
-<div class="block">Performs the given conversion on success, otherwise throws the
-exception determined by the error handler.</div>
+<div class="block">Performs the given conversion on success, otherwise throws
+the exception determined by the error handler.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Operation.html" class="type-name-link" title="interface in org.tquadrat.foundation.lang">Operation&lt;R&gt;</a> - Interface in <a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/package-summary.html">org.tquadrat.foundation.lang</a></dt>
 <dd>
@@ -226,6 +226,11 @@ method that allows to throw an exception.</div>
 <a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for instances of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link"><code>Optional</code></a>.</div>
+</dd>
+<dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#or(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">or(Constraint)</a> - Method in interface org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></dt>
+<dd>
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical OR of this constraint and another.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#orElseThrow(java.util.function.Supplier)" class="member-name-link">orElseThrow(Supplier)</a> - Method in class org.tquadrat.foundation.lang.internal.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html" title="class in org.tquadrat.foundation.lang.internal">LazyImpl</a></dt>
 <dd>

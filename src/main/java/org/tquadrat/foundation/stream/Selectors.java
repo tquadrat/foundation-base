@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -41,26 +42,26 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
 import org.tquadrat.foundation.lang.Objects;
 
 /**
- *  Some useful implementations of the
+ *  <p>{@summary Some useful implementations of the
  *  {@link Selector}
- *  interface.
+ *  interface.}</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Selectors.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: Selectors.java 1310 2026-11-28 13:04:23Z tquadrat $
  *  @since 0.0.7
  *
  *  @UMLGraph.link
  */
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: Selectors.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Selectors.java 1310 2026-11-28 13:04:23Z tquadrat $" )
 public final class Selectors
 {
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance allowed for this class!
+     *  <p>{@summary {@noInstance}}</p>
      */
     private Selectors() { throw new PrivateConstructorForStaticClassCalledError( Selectors.class ); }
 
@@ -68,11 +69,11 @@ public final class Selectors
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns a &quot;Round Robin&quot;
+     *  <p>{@summary Returns a &quot;Round Robin&quot;
      *  {@link Selector}
-     *  implementation. It will return always the next index for the given
+     *  implementation.} It will return always the next index for the given
      *  array where the respective value is not {@null}, or {@null}
-     *  if the array contains only {@null} values.
+     *  if the array contains only {@null} values.</p>
      *
      *  @param  <T> The type of the values to select from.
      *  @return The selector.
@@ -120,10 +121,11 @@ public final class Selectors
     }   //  roundRobin()
 
     /**
-     *  Returns a
+     *  <p>{@summary Returns a
      *  {@link Selector}
      *  implementation that will always return the index for the greatest
-     *  value from the given array, based on the natural order of the values.
+     *  value from the given array, based on the natural order of the
+     *  values.}</p>
      *
      *  @param  <T> The type of the values to select from.
      *  @return The selector.
@@ -138,10 +140,10 @@ public final class Selectors
     }   //  takeMax()
 
     /**
-     *  Returns a
+     *  <p>{@summary Returns a
      *  {@link Selector}
      *  implementation that will always return the index for the greatest
-     *  value from the given array, imposed by the given comparator.
+     *  value from the given array, imposed by the given comparator.}</p>
      *
      *  @param  <T> The type of the values to select from.
      *  @param  comparator  The comparator.
@@ -157,10 +159,11 @@ public final class Selectors
     }   //  takeMax()
 
     /**
-     *  Returns a
+     *  <p>{@summary Returns a
      *  {@link Selector}
      *  implementation that will always return the index for the smallest
-     *  value from the given array, based on the natural order of the values.
+     *  value from the given array, based on the natural order of the
+     *  values.}</p>
      *
      *  @param  <T> The type of the values to select from.
      *  @return The selector.
@@ -175,10 +178,10 @@ public final class Selectors
     }   //  takeMin()
 
     /**
-     *  Returns a
+     *  <p>{@summary Returns a
      *  {@link Selector}
      *  implementation that will always return the index for the smallest
-     *  value from the given array, imposed by the given comparator.
+     *  value from the given array, imposed by the given comparator.}</p>
      *
      *  @param  <T> The type of the values to select from.
      *  @param  comparator  The comparator.

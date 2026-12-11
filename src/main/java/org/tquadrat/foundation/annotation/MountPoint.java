@@ -31,11 +31,11 @@ import org.apiguardian.api.API;
  *  <p>{@summary The marker annotation for methods that are meant to be
  *  overwritten in child classes.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: MountPoint.java 1259 2026-06-05 20:29:42Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: MountPoint.java 1310 2026-11-28 13:04:23Z tquadrat $
  *  @since 0.1.0
  */
-@ClassVersion( sourceVersion = "$Id: MountPoint.java 1259 2026-06-05 20:29:42Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: MountPoint.java 1310 2026-11-28 13:04:23Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 @Documented
 @Retention( SOURCE )
@@ -43,15 +43,16 @@ import org.apiguardian.api.API;
 public @interface MountPoint
 {
     /**
-     *  Optionally provides a short description on how to use this mount-point.
+     *  <p>{@summary Optionally provides a short description on how to use this
+     *  mount-point.}</p>
      *
      *  @return The description of the mount point.
      */
     String value() default "";
 
     /**
-     *  Flag that indicates whether an overriding implementation should call
-     *  the {@code super} implementation.
+     *  <p>{@summary Flag that indicates whether an overriding implementation
+     *  should call the {@code super} implementation.}</p>
      *
      *  @return {@code true} if the {@code super} implementation should be
      *      called, {@code false} (the default) if not.

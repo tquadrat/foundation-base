@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="./resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="./resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -234,7 +234,7 @@ error condition was already logged.</p></div>
 <li>
 <section class="serialized-class-details" id="org.tquadrat.foundation.lang.AutoLock.ExecutionFailedException">
 <h3>Exception Class&nbsp;<a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang">org.tquadrat.foundation.lang.AutoLock.ExecutionFailedException</a></h3>
-<div class="type-signature">class ExecutionFailedException extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
+<div class="type-signature">class ExecutionFailedException extends <a href="org.tquadrat.foundation.base/org/tquadrat/foundation/exception/WrapperException.html" title="class in org.tquadrat.foundation.exception">WrapperException</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
 <dl class="name-value">
 <dt>serialVersionUID:</dt>
 <dd>1L</dd>
@@ -257,12 +257,12 @@ error condition was already logged.</p></div>
 <li class="block-list">
 <h5>m_Parser</h5>
 <pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt; m_Parser</pre>
-<div class="block">The parser.</div>
+<div class="block"><p>The parser.</p></div>
 </li>
 <li class="block-list">
 <h5>m_Stringer</h5>
 <pre><a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt; m_Stringer</pre>
-<div class="block">The stringer.</div>
+<div class="block"><p>The stringer.</p></div>
 </li>
 </ul>
 </section>
@@ -281,10 +281,51 @@ error condition was already logged.</p></div>
 <section class="serialized-class-details" id="org.tquadrat.foundation.lang.internal.AutoSemaphoreImpl">
 <h3>Class&nbsp;<a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/AutoSemaphoreImpl.html" title="class in org.tquadrat.foundation.lang.internal">org.tquadrat.foundation.lang.internal.AutoSemaphoreImpl</a></h3>
 <div class="type-signature">class AutoSemaphoreImpl extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
-<dl class="name-value">
-<dt>serialVersionUID:</dt>
-<dd>539879857L</dd>
+<ul class="block-list">
+<li>
+<section class="detail">
+<h4>Serialization Methods</h4>
+<ul class="block-list">
+<li>
+<h5>readObject</h5>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/AutoSemaphoreImpl.html#line-217">readObject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectInputStream.html" title="class or interface in java.io" class="external-link">ObjectInputStream</a>&nbsp;ignored)</span>
+                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block"><p>Prevent deserialisation.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ignored</code> - The input stream.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
 </dl>
+</li>
+<li>
+<h5>readObjectNoData</h5>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/AutoSemaphoreImpl.html#line-228">readObjectNoData</a></span>()
+                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectStreamException.html" title="class or interface in java.io" class="external-link">ObjectStreamException</a></span></div>
+<div class="block"><p>Prevent deserialisation.</p></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectStreamException.html" title="class or interface in java.io" class="external-link">ObjectStreamException</a></code></dd>
+</dl>
+</li>
+<li>
+<h5>writeObject</h5>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/AutoSemaphoreImpl.html#line-240">writeObject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectOutputStream.html" title="class or interface in java.io" class="external-link">ObjectOutputStream</a>&nbsp;ignored)</span>
+                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></span></div>
+<div class="block"><p>Prevent serialisation.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ignored</code> - The output stream.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+</dl>
+</li>
+</ul>
+</section>
+</li>
+</ul>
 </section>
 </li>
 <li>
@@ -315,19 +356,89 @@ error condition was already logged.</p></div>
 <section class="serialized-class-details" id="org.tquadrat.foundation.lang.internal.TimeoutSemaphoreImpl">
 <h3>Class&nbsp;<a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html" title="class in org.tquadrat.foundation.lang.internal">org.tquadrat.foundation.lang.internal.TimeoutSemaphoreImpl</a></h3>
 <div class="type-signature">class TimeoutSemaphoreImpl extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a> implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></div>
-<dl class="name-value">
-<dt>serialVersionUID:</dt>
-<dd>539879857L</dd>
-</dl>
 <ul class="block-list">
+<li>
+<section class="detail">
+<h4>Serialization Methods</h4>
+<ul class="block-list">
+<li>
+<h5>readObject</h5>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-440">readObject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectInputStream.html" title="class or interface in java.io" class="external-link">ObjectInputStream</a>&nbsp;ignored)</span>
+                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block"><p>Prevent deserialisation.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ignored</code> - The input stream.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</li>
+<li>
+<h5>readObjectNoData</h5>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-451">readObjectNoData</a></span>()
+                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectStreamException.html" title="class or interface in java.io" class="external-link">ObjectStreamException</a></span></div>
+<div class="block"><p>Prevent deserialisation.</p></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectStreamException.html" title="class or interface in java.io" class="external-link">ObjectStreamException</a></code></dd>
+</dl>
+</li>
+<li>
+<h5>writeObject</h5>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-496">writeObject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectOutputStream.html" title="class or interface in java.io" class="external-link">ObjectOutputStream</a>&nbsp;ignored)</span>
+                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></span></div>
+<div class="block"><p>Prevent serialisation.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ignored</code> - The output stream.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+</dl>
+</li>
+</ul>
+</section>
+</li>
 <li>
 <section class="detail">
 <h4>Serialized Fields</h4>
 <ul class="block-list">
 <li class="block-list">
+<h5>m_Cleanable</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link">Cleaner.Cleanable</a> m_Cleanable</pre>
+<div class="block"><p>The
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link"><code>Cleaner.Cleanable</code></a>
+for this instance. As instances of this class does not support
+<code>close()</code> or something similar, keeping the reference to the
+<code>Cleanable</code> is considered obsolete. But we keep it anyway, in
+case this changes.</p></div>
+</li>
+<li class="block-list">
+<h5>m_Janitor</h5>
+<pre><a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.Janitor.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.Janitor</a> m_Janitor</pre>
+<div class="block"><p>The janitor for instances of this class.</p></div>
+</li>
+<li class="block-list">
+<h5>m_Lock</h5>
+<pre><a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a> m_Lock</pre>
+<div class="block"><p>The lock that guards the access to
+<a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#m_Registry"><code>TimeoutSemaphoreImpl.m_Registry</code></a>.</p></div>
+</li>
+<li class="block-list">
+<h5>m_ReaperExecutor</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ScheduledExecutorService.html" title="class or interface in java.util.concurrent" class="external-link">ScheduledExecutorService</a> m_ReaperExecutor</pre>
+<div class="block"><p>The executor for the reaper.</p></div>
+</li>
+<li class="block-list">
+<h5>m_Registry</h5>
+<pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>, <a href="org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.TokenImpl.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.TokenImpl</a>&gt; m_Registry</pre>
+<div class="block"><p>The permit registry.</p></div>
+</li>
+<li class="block-list">
 <h5>m_Timeout</h5>
 <pre><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a> m_Timeout</pre>
-<div class="block">The timeout duration.</div>
+<div class="block"><p>The timeout duration.</p></div>
 </li>
 </ul>
 </section>

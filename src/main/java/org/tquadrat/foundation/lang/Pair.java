@@ -34,13 +34,13 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  @param  left    The left value of the pair.
  *  @param  right   The right value of the pair.
  *
- *  @version $Id: Pair.java 1258 2026-06-04 18:33:06Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Pair.java 1318 2026-12-03 11:21:34Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Pair.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Pair.java 1318 2026-12-03 11:21:34Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public record Pair<L,R>( L left, R right )
 {
@@ -48,7 +48,7 @@ public record Pair<L,R>( L left, R right )
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  <p>{@summary Returns this instance of {@code Pair} as an instance of
+     *  <p>{@summary Returns this instance of {@class} as an instance of
      *  {@link Entry}.}
      *  The left value is the
      *  {@link Entry#getKey() key},
@@ -89,20 +89,20 @@ public record Pair<L,R>( L left, R right )
     }   //  asEntry()
 
     /**
-     *  Creates a new instance of {@code Pair} with the right value from this
-     *  one and the given new left value.
+     *  <p>{@summary Creates a new instance of {@class} with the right value
+     *  from this one and the given new left value.}</p>
      *
      *  @param  newLeft The new left value; can be {@null}.
-     *  @return A new instance of {@code Pair}.
+     *  @return A new instance of {@class}.
      */
-    public final Pair<L,R> left(final L newLeft ) { return new Pair<>( newLeft, right ); }
+    public final Pair<L,R> left( final L newLeft ) { return new Pair<>( newLeft, right ); }
 
     /**
-     *  Creates a new instance of {@code Pair} with the left value from this
-     *  one and the given new right value.
+     *  <p>{@summary Creates a new instance of {@class} with the left value
+     *  from this one and the given new right value.}</p>
      *
      *  @param  newRight The new right value; can be {@null}.
-     *  @return A new instance of {@code Pair}.
+     *  @return A new instance of {@class}.
      */
     public final Pair<L,R> right(final R newRight ) { return new Pair<>( left, newRight ); }
 }

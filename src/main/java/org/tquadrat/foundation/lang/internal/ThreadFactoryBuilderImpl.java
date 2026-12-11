@@ -41,12 +41,12 @@ import org.tquadrat.foundation.lang.ThreadFactoryBuilder;
  *  {@link ThreadFactoryBuilder}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ThreadFactoryBuilderImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: ThreadFactoryBuilderImpl.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: ThreadFactoryBuilderImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ThreadFactoryBuilderImpl.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = INTERNAL, since = "0.1.0" )
 public final class ThreadFactoryBuilderImpl implements ThreadFactoryBuilder
 {
@@ -60,12 +60,12 @@ public final class ThreadFactoryBuilderImpl implements ThreadFactoryBuilder
      *  {@link ThreadFactoryBuilder#build()}.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: ThreadFactoryBuilderImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @version $Id: ThreadFactoryBuilderImpl.java 1303 2026-11-24 01:38:28Z tquadrat $
      *  @since 0.1.0
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: ThreadFactoryBuilderImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: ThreadFactoryBuilderImpl.java 1303 2026-11-24 01:38:28Z tquadrat $" )
     @API( status = INTERNAL, since = "0.1.0" )
     private static final class ThreadFactoryImpl implements ThreadFactory
     {

@@ -17,6 +17,7 @@
 
 package org.tquadrat.foundation.lang.value;
 
+import static java.lang.Integer.max;
 import static java.lang.String.format;
 import static java.math.RoundingMode.HALF_EVEN;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
@@ -58,7 +59,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  {@code final}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValue.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @version $Id: DimensionedValue.java 1336 2026-12-11 19:59:29Z tquadrat $
  *  @since 0.15.1
  *
  *  @param  <D> The dimension.
@@ -66,7 +67,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1336 2026-12-11 19:59:29Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public sealed interface DimensionedValue<D extends Dimension> extends Cloneable, Comparable<DimensionedValue<D>>, Formattable, Serializable
     permits ValueBase
@@ -260,7 +261,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
     {
         if( isNull( formatter ) ) throw new NullPointerException( "formatter is null" );
 
-        var s = toString( width, precision ).trim();
+        var s = toString( width, precision );
         final var len = s.length();
 
         if( ((flags & LEFT_JUSTIFY) == LEFT_JUSTIFY) && (width > len) )
@@ -397,8 +398,9 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *  {@link #baseValue()}.</p>
      *
      *  @param  unit    The new unit.
+     *  @return A reference to this value.
      */
-    public void setUnit( D unit );
+    public DimensionedValue<D> setUnit( D unit );
 
     /**
      *  <p>{@summary Creates a new instance with the sum of this and the given
@@ -515,7 +517,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
 
         final var format = new StringBuilder( "%" );
         if( effectiveWidth > 0 ) format.append( effectiveWidth );
-        if( precision >= 0 ) format.append( "." ).append( precision );
+        if( precision >= 0 ) format.append( "." ).append( max( 0, precision ) );
         format.append( "f %s" );
 
         final var retValue = format( requireNonNullArgument( locale, "locale" ), format.toString(), value(), unitSymbol );

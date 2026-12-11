@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2025 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -48,14 +48,14 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
  *      char.</li>
  *  </ul>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CommonConstants.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: CommonConstants.java 1313 2026-12-01 08:46:42Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"UnnecessaryUnicodeEscape"} )
-@ClassVersion( sourceVersion = "$Id: CommonConstants.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CommonConstants.java 1313 2026-12-01 08:46:42Z tquadrat $" )
 @UtilityClass
 public final class CommonConstants
 {
@@ -78,7 +78,7 @@ public final class CommonConstants
      *  meaning.
      */
     /*
-     * For some reason, JavaDoc refuses to accept both &#8208; and &#x2010;
+     * For some reason, Javadoc refuses to accept both &#8208; and &#x2010;
      * as valid entities.
      */
     @API( status = STABLE, since = "0.0.5" )
@@ -224,13 +224,17 @@ public final class CommonConstants
     public static final String PROPERTY_HEADLESS = "java.awt.headless";
 
     /**
-     *  The system property that is used to enable the debug mode: {@value}.
+     *  <p>{@summary The system property that is used to enable the debug mode:
+     *  {@value}.}</p>
+     *  {@ignore {@systemProperty isDebug}}
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_IS_DEBUG = "isDebug";
 
     /**
-     *  The system property that is used to enable the test mode: {@value}.
+     *  <p>{@summary The system property that is used to enable the test mode:
+     *  {@value}.}</p>
+     *  {@ignore {@systemProperty isTest}}
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_IS_TEST = "isTest";
@@ -829,7 +833,7 @@ public final class CommonConstants
     public static final char NULL_CHAR;
 
     /**
-     *  A String containing the sequence &quot;null&quot;.
+     *  <p>{@summary A String containing the sequence &quot;null&quot;.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String NULL_STRING;
@@ -884,8 +888,9 @@ public final class CommonConstants
         NUL = Character.toString( NULL_CHAR );
 
         /*
-         * The cast is required because if omitted, String.valueOf( char [] ) would
-         * be called. This in turn would cause an unwanted NullPointerException.
+         * The cast is required because if omitted, String.valueOf( char [] )
+         * would be called. This in turn would cause an unwanted
+         * NullPointerException.
          */
         NULL_STRING = String.valueOf( (Object) null ).intern();
 
@@ -896,7 +901,7 @@ public final class CommonConstants
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance of this class is allowed.
+     *  <p>{@summary {@noInstance}}</p>
      */
     private CommonConstants() { throw new PrivateConstructorForStaticClassCalledError( CommonConstants.class ); }
 }

@@ -18,13 +18,12 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.Objects.checkFromIndexSize;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -36,15 +35,31 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link org.tquadrat.foundation.lang.Objects#checkFromIndexSize(int, int, int)}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestCheckFromIndexSize.java 1061 2023-09-25 16:32:43Z tquadrat $
+ *  @version $Id: TestCheckFromIndexSize.java 1314 2026-12-01 14:29:21Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestCheckFromIndexSize.java 1061 2023-09-25 16:32:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCheckFromIndexSize.java 1314 2026-12-01 14:29:21Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestCheckFromIndexSize" )
 public class TestCheckFromIndexSize extends TestBaseClass
 {
        /*---------*\
     ====** Methods **==========================================================
        \*---------*/
+    /**
+     *  Test method for
+     *  {@link org.tquadrat.foundation.lang.Objects#checkFromIndexSize(int,int,int)}.<br>
+     */
+    @Test
+    final void testCheckFromIndexSize()
+    {
+        skipThreadTest();
+
+        final var fromIndex = 0;
+        final var size = 0;
+        final var length = 0;
+
+        assertEquals( java.util.Objects.checkFromIndexSize( fromIndex, size, length ), checkFromIndexSize( fromIndex, size, length ) );
+     }   //  testCheckFromIndexSize()
+
     /**
      *  Test method for
      *  {@link org.tquadrat.foundation.lang.Objects#checkFromIndexSize(int,int,int)}.<br>
@@ -65,18 +80,7 @@ public class TestCheckFromIndexSize extends TestBaseClass
 
         if( (fromIndex < 0) || (size < 0) || ((fromIndex + size) > length) || (length < 0) )
         {
-            final Class<? extends Throwable> expectedException = IndexOutOfBoundsException.class;
-            try
-            {
-                checkFromIndexSize( fromIndex, size, length );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+            assertThrows( IllegalArgumentException.class, () -> checkFromIndexSize( fromIndex, size, length ) );
         }
         else
         {

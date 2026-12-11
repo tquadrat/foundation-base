@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2025 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -34,15 +34,15 @@ import org.tquadrat.foundation.lang.LockExecutor;
 import org.tquadrat.foundation.lang.Operation;
 
 /**
- *  The implementation of
- *  {@link LockExecutor}.
+ *  <p>{@summary The implementation of
+ *  {@link LockExecutor}.}</p>
  *
- *  @version $Id: LockExecutorImpl.java 1185 2026-04-06 10:26:47Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: LockExecutorImpl.java 1317 2026-12-03 10:30:24Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
-@ClassVersion( sourceVersion = "$Id: LockExecutorImpl.java 1185 2026-04-06 10:26:47Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: LockExecutorImpl.java 1317 2026-12-03 10:30:24Z tquadrat $" )
 @API( status = INTERNAL, since = "0.1.0" )
 @NotRecord
 public final class LockExecutorImpl implements LockExecutor
@@ -51,7 +51,7 @@ public final class LockExecutorImpl implements LockExecutor
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The lock.
+     *  <p>{@summary The lock.}</p>
      */
     private final AutoLock m_Lock;
 
@@ -59,7 +59,7 @@ public final class LockExecutorImpl implements LockExecutor
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates an instance of {@code LockExecutorImpl}.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  lock    The lock.
      */
@@ -96,9 +96,9 @@ public final class LockExecutorImpl implements LockExecutor
     }   //  execute()
 
     /**
-     *  Creates a new {@code LockExecutor} from the given
+     *  <p>{@summary Creates a new {@class} from the given
      *  {@link Lock}
-     *  instance.
+     *  instance.}</p>
      *
      *  @param  lock    The lock.
      *  @return The new {@code LockExecutor}.
@@ -113,9 +113,9 @@ public final class LockExecutorImpl implements LockExecutor
     }   //  of()
 
     /**
-     *  Creates a new {@code LockExecutor} from the given
+     *  <p>{@summary Creates a new {@class} from the given
      *  {@link AutoLock}
-     *  instance.
+     *  instance.}</p>
      *
      *  @param  lock    The lock.
      *  @return The new {@code LockExecutor}.

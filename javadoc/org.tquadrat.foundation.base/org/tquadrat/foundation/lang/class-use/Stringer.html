@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -129,9 +129,7 @@ for instances of
 implementation that calls
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format( "%s", o )</code></a>
 for an object <code>o</code> if that implements the interface
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>,
-otherwise it delegates to
-<a href="../Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="../Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a><wbr>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">Stringer.</span><code><a href="../Stringer.html#OBJECTCLASS_STRINGER" class="member-name-link">OBJECTCLASS_STRINGER</a></code></div>
@@ -180,7 +178,8 @@ for instances of
 <div class="col-first odd-row-color"><code>static &lt;A&gt;&nbsp;<a href="../Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a><wbr>&lt;A&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">Stringer.</span><code><a href="../Stringer.html#wrapFunction(java.util.function.Function)" class="member-name-link">wrapFunction</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super A, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;function)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Wraps a function that returns a String to an argument stringer.</div>
+<div class="block">Wraps a function that returns a String to an argument
+stringer.</div>
 </div>
 </div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">org.tquadrat.foundation.lang</a> with parameters of type <a href="../Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a></span></div>
@@ -221,7 +220,7 @@ using the given instance of
 <div class="col-second even-row-color"><code><a href="../GenericStringConverter.html#%3Cinit%3E(java.util.function.Function,org.tquadrat.foundation.lang.Stringer)" class="member-name-link">GenericStringConverter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="../GenericStringConverter.html#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser,
  <a href="../Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="../GenericStringConverter.html#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;stringer)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>GenericStringConverter</code> instance.</div>
+<div class="block">Creates a new instance of <code>GenericStringConverter</code>.</div>
 </div>
 </div>
 </section>

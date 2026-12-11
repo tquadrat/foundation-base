@@ -24,7 +24,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: AutoSemaphore.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: AutoSemaphore.java 1319 2026-12-04 15:07:41Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.2")
 </span><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-64">AutoSemaphore</a></span>
@@ -122,10 +122,10 @@ the instance returned by a call to
 <a href="#getSemaphore()"><code>getSemaphore()</code></a>
 on such an instance, as it may behave unexpectedly.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: AutoSemaphore.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: AutoSemaphore.java 1319 2026-12-04 15:07:41Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.25.2</dd>
 
@@ -263,7 +263,7 @@ permits and non-fair fairness setting.</div>
 <section class="detail" id="acquireToken()">
 <h3>acquireToken</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-143">acquireToken</a></span>()
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-144">acquireToken</a></span>()
                                   throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/InterruptedException.html" title="class or interface in java.lang" class="external-link">InterruptedException</a></span></div>
 <div class="block"><p>Acquires a permit from this semaphore, blocking until one
 is available, or the thread is
@@ -307,7 +307,7 @@ is thrown and the current thread's interrupted status is cleared.</div>
 <section class="detail" id="acquireToken(int)">
 <h3>acquireToken</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-189">acquireToken</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
+<div class="member-signature"><span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-190">acquireToken</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/InterruptedException.html" title="class or interface in java.lang" class="external-link">InterruptedException</a>,
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Acquires the given number of permits from this semaphore,
@@ -363,7 +363,7 @@ available by a call to
 <section class="detail" id="acquireTokenUninterruptibly()">
 <h3>acquireTokenUninterruptibly</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-213">acquireTokenUninterruptibly</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-214">acquireTokenUninterruptibly</a></span>()</div>
 <div class="block"><p>Acquires a permit from this semaphore, blocking until one
 is available, and returns a token object that is used for
 <code>try-with-resources</code>.</p>
@@ -393,7 +393,7 @@ be set.</p></div>
 <section class="detail" id="acquireTokenUninterruptibly(int)">
 <h3>acquireTokenUninterruptibly</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-241">acquireTokenUninterruptibly</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
+<div class="member-signature"><span class="return-type"><a href="AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-242">acquireTokenUninterruptibly</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
                                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Acquires the given number of permits from this semaphore,
 blocking until all are available, and returns a token object that is
@@ -430,8 +430,8 @@ from this method its interrupt status will be set.</div>
 <section class="detail" id="getSemaphore()">
 <h3>getSemaphore</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-248">getSemaphore</a></span>()</div>
-<div class="block">Returns a reference to the raw semaphore.</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-249">getSemaphore</a></span>()</div>
+<div class="block"><p>Returns a reference to the raw semaphore.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The semaphore.</dd>
@@ -443,9 +443,9 @@ from this method its interrupt status will be set.</div>
 <section class="detail" id="of(int)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-259">of</a></span><wbr><span class="parameters">(int&nbsp;permits)</span></div>
-<div class="block">Creates an <code>AutoSemaphore</code> instance with the given number of
-permits and non-fair fairness setting.</div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-260">of</a></span><wbr><span class="parameters">(int&nbsp;permits)</span></div>
+<div class="block"><p>Creates an <code>AutoSemaphore</code> instance with the given number of
+permits and non-fair fairness setting.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The initial number of permits available. This value may
@@ -461,10 +461,10 @@ permits and non-fair fairness setting.</div>
 <section class="detail" id="of(int,boolean)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-272">of</a></span><wbr><span class="parameters">(int&nbsp;permits,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-273">of</a></span><wbr><span class="parameters">(int&nbsp;permits,
  boolean&nbsp;fair)</span></div>
-<div class="block">Creates an <code>AutoSemaphore</code> instance with the given number of
-permits and the given fairness setting.</div>
+<div class="block"><p>Creates an <code>AutoSemaphore</code> instance with the given number of
+permits and the given fairness setting.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The initial number of permits available. This value may
@@ -482,10 +482,10 @@ permits and the given fairness setting.</div>
 <section class="detail" id="of(int,java.time.Duration)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-285">of</a></span><wbr><span class="parameters">(int&nbsp;permits,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-286">of</a></span><wbr><span class="parameters">(int&nbsp;permits,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration)</span></div>
-<div class="block">Creates an <code>AutoSemaphore</code> instance with the given number of
-permits and non-fair fairness setting.</div>
+<div class="block"><p>Creates an <code>AutoSemaphore</code> instance with the given number of
+permits and non-fair fairness setting.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The initial number of permits available. This value may
@@ -503,11 +503,11 @@ permits and non-fair fairness setting.</div>
 <section class="detail" id="of(int,boolean,java.time.Duration)">
 <h3>of</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-300">of</a></span><wbr><span class="parameters">(int&nbsp;permits,
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/AutoSemaphore.html#line-301">of</a></span><wbr><span class="parameters">(int&nbsp;permits,
  boolean&nbsp;fair,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;duration)</span></div>
-<div class="block">Creates an <code>AutoSemaphore</code> instance with the given number of
-permits and the given fairness setting.</div>
+<div class="block"><p>Creates an <code>AutoSemaphore</code> instance with the given number of
+permits and the given fairness setting.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The initial number of permits available. This value may

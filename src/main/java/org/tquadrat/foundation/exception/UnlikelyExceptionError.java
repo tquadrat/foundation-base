@@ -17,9 +17,8 @@
 
 package org.tquadrat.foundation.exception;
 
-import static java.lang.String.format;
 import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.Objects.nonNull;
+import static org.tquadrat.foundation.lang.Objects.mapFromEmpty;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
 import java.io.Serial;
@@ -66,12 +65,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  the current name apparently fits better with the intention.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: UnlikelyExceptionError.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @version $Id: UnlikelyExceptionError.java 1305 2026-11-25 13:51:50Z tquadrat $
  *  @since 0.25.15
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: UnlikelyExceptionError.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: UnlikelyExceptionError.java 1305 2026-11-25 13:51:50Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public sealed class UnlikelyExceptionError extends AssertionError
     permits ImpossibleExceptionError
@@ -106,7 +105,7 @@ public sealed class UnlikelyExceptionError extends AssertionError
      */
     public UnlikelyExceptionError( final Throwable cause )
     {
-        super( format( MSG_UnexpectedException, requireNonNullArgument( cause, "cause" ).getClass().getName() ) , cause );
+        super( MSG_UnexpectedException.formatted( requireNonNullArgument( cause, "cause" ).getClass().getName() ), cause );
     }   //  UnexpectedExceptionError()
 
     /**
@@ -118,7 +117,7 @@ public sealed class UnlikelyExceptionError extends AssertionError
      */
     public UnlikelyExceptionError( final String message, final Throwable cause )
     {
-        super( nonNull( message ) && !message.isEmpty() ? message : format( MSG_UnexpectedException, requireNonNullArgument( cause, "cause" ).getClass().getName() ), requireNonNullArgument( cause, "cause" ) );
+        super( mapFromEmpty( message, MSG_UnexpectedException.formatted( requireNonNullArgument( cause, "cause" ).getClass().getName() ) ), requireNonNullArgument( cause, "cause" ) );
     }   //  UnexpectedExceptionError()
 }
 //  class UnexpectedExceptionError

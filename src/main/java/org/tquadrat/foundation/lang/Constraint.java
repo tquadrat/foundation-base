@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2021 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -18,6 +18,7 @@
 package org.tquadrat.foundation.lang;
 
 import static org.apiguardian.api.API.Status.STABLE;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -29,14 +30,17 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  {@link Exception}
  *  in case of an error}.</p>
  *
- *  @version $Id: Constraint.java 1097 2024-02-06 20:10:12Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @UMLGraph.link
+ *  @version $Id: Constraint.java 1317 2026-12-03 10:30:24Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @since 0.4.1
+ *
+ *  @UMLGraph.link
+ *
+ *  @see java.util.function.Predicate
  */
 @SuppressWarnings( "ProhibitedExceptionDeclared" )
 @FunctionalInterface
-@ClassVersion( sourceVersion = "$Id: Constraint.java 1097 2024-02-06 20:10:12Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Constraint.java 1317 2026-12-03 10:30:24Z tquadrat $" )
 @API( status = STABLE, since = "0.4.1" )
 public interface Constraint
 {
@@ -44,7 +48,7 @@ public interface Constraint
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  The operation.
+     *  <p>{@summary The operation.}</p>
      *
      *  @return The operation's result.
      *
@@ -52,6 +56,97 @@ public interface Constraint
      */
     @SuppressWarnings( "BooleanMethodNameMustStartWithQuestion" )
     public boolean evaluate() throws Exception;
+
+    /**
+     *  <p>{@summary Returns a composed constraint that represents a
+     *  short-circuiting logical AND of this constraint and another.}  When
+     *  evaluating the composed constraint, if this constraint is {@false},
+     *  then the {@code other} constraint is not evaluated.</p>
+     *  <p>Any exceptions thrown during evaluation of either constraint are
+     *  relayed to the caller; if evaluation of this constraint throws an
+     *  exception, the {@code other} constraint will not be evaluated.</p>
+     *
+     *  @param  other   A constraint that will be logically-ANDed with this
+     *      constraint.
+     *  @return A composed constraint that represents the short-circuiting
+     *      logical AND of this constraint and the {@code other} constraint.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public default Constraint and( final Constraint other )
+    {
+        requireNonNullArgument( other, "other" );
+        final Constraint retValue = () -> evaluate() && other.evaluate();
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  and()
+
+    /**
+     *  <p>{@summary Returns a constraint that represents the logical negation
+     *  of this constraint.}</p>
+     *
+     *  @return A constraint that represents the logical negation of this
+     *      constraint.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public default Constraint negate()
+    {
+        final Constraint retValue = () -> !evaluate();
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  negate()
+
+    /**
+     *  <p>{@summary Returns a composed constraint that represents a
+     *  short-circuiting logical OR of this constraint and another.}  When
+     *  evaluating the composed constraint, if this constraint is {@true}, then
+     *  the {@code other} constraint is not evaluated.</p>
+     *  <p>Any exceptions thrown during evaluation of either constraint are
+     *  relayed to the caller; if evaluation of this constraint throws an
+     *  exception, the {@code other} constraint will not be evaluated.</p>
+     *
+     *  @param  other   A constraint that will be logically-ORed with this
+     *      constraint.
+     *  @return A composed constraint that represents the short-circuiting
+     *      logical OR of this constraint and the {@code other} constraint.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    @SuppressWarnings( "NewMethodNamingConvention" )
+    public default Constraint or( final Constraint other )
+    {
+        requireNonNullArgument( other, "other" );
+        final Constraint retValue = () -> evaluate() || other.evaluate();
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  or()
+
+    /**
+     *  {@summary Returns a constraint that is the negation of the supplied
+     *  constraint.} This is accomplished by returning result of calling
+     *  {@link #negate() target.negate()}.
+     *
+     *  @param target  The constraint to negate.
+     *  @return A constraint that negates the results of the supplied
+     *      constraint.
+     *
+     *  @since 0.25.17
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public static Constraint not( final Constraint target )
+    {
+        final var retValue = requireNonNullArgument( target, "target" ).negate();
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  not()
 }
 //  interface Constraint
 

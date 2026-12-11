@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -35,18 +35,18 @@ import org.tquadrat.foundation.lang.Constraint;
 import org.tquadrat.foundation.lang.Operation;
 
 /**
- *  The implementation of
- *  {@link AutoLock}.
+ *  <p>{@summary The implementation of
+ *  {@link AutoLock}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: AutoLockImpl.java 1185 2026-04-06 10:26:47Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: AutoLockImpl.java 1317 2026-12-03 10:30:24Z tquadrat $
  *  @since 0.1.0
  *
  *  @see java.util.concurrent.locks.Lock
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: AutoLockImpl.java 1185 2026-04-06 10:26:47Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: AutoLockImpl.java 1317 2026-12-03 10:30:24Z tquadrat $" )
 @API( status = INTERNAL, since = "0.1.0" )
 @NotRecord
 public final class AutoLockImpl implements AutoLock
@@ -55,7 +55,7 @@ public final class AutoLockImpl implements AutoLock
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The wrapped lock.
+     *  <p>{@summary The wrapped lock.}</p>
      */
     private final Lock m_Lock;
 
@@ -63,7 +63,7 @@ public final class AutoLockImpl implements AutoLock
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code AutoLockImpl} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  lock    The wrapped lock.
      */
@@ -74,8 +74,8 @@ public final class AutoLockImpl implements AutoLock
     }   //  AutoLockImpl()
 
     /**
-     *  Creates a new {@code AutoLockImpl} instance with an internal lock
-     *  object.
+     *  <p>{@summary Creates a new {@class} instance with an internal lock
+     *  object.}</p>
      */
     public AutoLockImpl() { this( new ReentrantLock() ); }
 
@@ -93,13 +93,12 @@ public final class AutoLockImpl implements AutoLock
         {
             m_Lock.unlock();
         }
-        catch( final IllegalMonitorStateException ignored ) { /* Deliberately ignored */ }
+        catch( final IllegalMonitorStateException _ ) { /* Deliberately ignored */ }
     }   //  close()
 
     /**
      *  {@inheritDoc}
      */
-    @SuppressWarnings( "OverlyBroadCatchBlock" )
     @Override
     public final boolean evaluate( final Constraint constraint ) throws ExecutionFailedException
     {
@@ -110,12 +109,12 @@ public final class AutoLockImpl implements AutoLock
             retValue = constraint.evaluate();
         }
         /*
-         * Catching java.lang.Throwable is required here to wrap really all
+         * Catching java.lang.Exception is required here to wrap really all
          * thrown exceptions into an ExecutionFailedException.
          */
-        catch( final Throwable t )
+        catch( final Exception e )
         {
-            throw new ExecutionFailedException( t );
+            throw new ExecutionFailedException( e );
         }
 
         //---* Done *----------------------------------------------------------
@@ -125,7 +124,6 @@ public final class AutoLockImpl implements AutoLock
     /**
      * {@inheritDoc}
      */
-    @SuppressWarnings( "OverlyBroadCatchBlock" )
     @Override
     public <R> Optional<R> execute( final Operation<? extends R> verification ) throws ExecutionFailedException
     {
@@ -136,12 +134,12 @@ public final class AutoLockImpl implements AutoLock
             retValue = Optional.ofNullable( verification.get() );
         }
         /*
-         * Catching java.lang.Throwable is required here to wrap really all
+         * Catching java.lang.Exception is required here to wrap really all
          * thrown exceptions into an ExecutionFailedException.
          */
-        catch( final Throwable t )
+        catch( final Exception e )
         {
-            throw new ExecutionFailedException( t );
+            throw new ExecutionFailedException( e );
         }
 
         //---* Done *----------------------------------------------------------
@@ -189,7 +187,6 @@ public final class AutoLockImpl implements AutoLock
     /**
      * {@inheritDoc}
      */
-    @SuppressWarnings( "OverlyBroadCatchBlock" )
     @Override
     public void perform( final Action action ) throws ExecutionFailedException
     {
@@ -199,16 +196,16 @@ public final class AutoLockImpl implements AutoLock
             action.run();
         }
         /*
-         * Catching java.lang.Throwable is required here to wrap really all
+         * Catching java.lang.Exception is required here to wrap really all
          * thrown exceptions into an ExecutionFailedException.
          */
-        catch( final Throwable t )
+        catch( final Exception e )
         {
-            throw new ExecutionFailedException( t );
+            throw new ExecutionFailedException( e );
         }
     }   //  perform()
 }
-//  class AutoLock
+//  class AutoLockImpl
 
 /*
  *  End of File

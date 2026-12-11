@@ -18,11 +18,10 @@
 package org.tquadrat.foundation.exception;
 
 import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.Objects.nonNull;
+import static org.tquadrat.foundation.lang.Objects.mapFromEmpty;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
 import java.io.Serial;
-import java.io.UnsupportedEncodingException;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -35,7 +34,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  {@link String#getBytes(String) String::getBytes(&nbsp;encoding&nbsp;)}
  *  for the <code>encoding&nbsp;==&nbsp;&quot;UTF-8&quot;</code> that should
  *  never throw an
- *  {@link UnsupportedEncodingException UnsupportedEncodingException}
+ *  {@link java.io.UnsupportedEncodingException UnsupportedEncodingException}
  *  because the encoding {@code UTF-8} is mandatory for all implementations of
  *  Java.</p>
  *  <p>This is different from the
@@ -43,12 +42,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  as that is possible in general, but unlikely in the particular context.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ImpossibleExceptionError.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @version $Id: ImpossibleExceptionError.java 1305 2026-11-25 13:51:50Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: ImpossibleExceptionError.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ImpossibleExceptionError.java 1305 2026-11-25 13:51:50Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class ImpossibleExceptionError extends UnlikelyExceptionError
 {
@@ -95,10 +94,7 @@ public final class ImpossibleExceptionError extends UnlikelyExceptionError
      */
     public ImpossibleExceptionError( final String message, final Throwable cause )
     {
-        /*
-         * StringUtils::isNotEmpty is not available here …
-         */
-        super( nonNull( message ) && !message.isEmpty() ? message : MSG_ImpossibleException.formatted( requireNonNullArgument( cause, "cause" ).getClass().getName() ), requireNonNullArgument( cause, "cause" ) );
+        super( mapFromEmpty( message, MSG_ImpossibleException.formatted( requireNonNullArgument( cause, "cause" ).getClass().getName() ) ), requireNonNullArgument( cause, "cause" ) );
     }   //  ImpossibleExceptionError()
 }
 //  class ImpossibleExceptionError

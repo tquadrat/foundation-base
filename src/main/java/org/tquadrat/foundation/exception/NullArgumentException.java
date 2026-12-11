@@ -32,12 +32,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  provided as an illegal argument value.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: NullArgumentException.java 1293 2026-10-16 13:12:15Z tquadrat $
+ *  @version $Id: NullArgumentException.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: NullArgumentException.java 1293 2026-10-16 13:12:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: NullArgumentException.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class NullArgumentException extends IllegalArgumentException
 {

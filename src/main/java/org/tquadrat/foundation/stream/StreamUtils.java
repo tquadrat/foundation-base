@@ -63,13 +63,13 @@ import org.tquadrat.foundation.stream.internal.ZippingSpliterator;
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: StreamUtils.java 1290 2026-09-26 13:17:45Z tquadrat $
+ *  @version $Id: StreamUtils.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.7
  *
  *  @UMLGraph.link
  */
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: StreamUtils.java 1290 2026-09-26 13:17:45Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: StreamUtils.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 public final class StreamUtils
 {
         /*--------------*\

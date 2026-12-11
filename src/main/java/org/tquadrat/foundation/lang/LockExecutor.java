@@ -17,6 +17,7 @@
 
 package org.tquadrat.foundation.lang;
 
+import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.apiguardian.api.API.Status.STABLE;
 
 import java.util.Optional;
@@ -40,12 +41,12 @@ import org.tquadrat.foundation.lang.internal.LockExecutorImpl;
  *  @note   If your program is using {@code AutoLock}, you should use the
  *      corresponding methods from there.
  *
- *  @version $Id: LockExecutor.java 1185 2026-04-06 10:26:47Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: LockExecutor.java 1317 2026-12-03 10:30:24Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
-@ClassVersion( sourceVersion = "$Id: LockExecutor.java 1185 2026-04-06 10:26:47Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: LockExecutor.java 1317 2026-12-03 10:30:24Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public sealed interface LockExecutor
     permits LockExecutorImpl
@@ -54,7 +55,13 @@ public sealed interface LockExecutor
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Evaluates the given condition.
+     *  <p>{@summary Evaluates the given condition.}</p>
+     *  <p>Any
+     *  {@link Exception}
+     *  thrown by the constraint will be caught and wrapped into an
+     *  {@link ExecutionFailedException}, but instances of
+     *  {@link Error}
+     *  will pass through.</p>
      *
      *  @param  constraint  The constraint.
      *  @return The result of the evaluation of the condition.
@@ -65,7 +72,13 @@ public sealed interface LockExecutor
     public boolean evaluate( final Constraint constraint ) throws ExecutionFailedException;
 
     /**
-     *  Executes the given action.
+     *  <p>{@summary Executes the given action.}</p>
+     *  <p>Any
+     *  {@link Exception}
+     *  thrown by the action will be caught and wrapped into an
+     *  {@link ExecutionFailedException}, but instances of
+     *  {@link Error}
+     *  will pass through.</p>
      *
      *  @param  action  The action.
      *  @throws ExecutionFailedException    The action failed for some
@@ -80,13 +93,20 @@ public sealed interface LockExecutor
      *      should be used instead.
      */
     @Deprecated( since = "0.25.3", forRemoval = true )
+    @API( status = DEPRECATED, since = "0.1.0" )
     public default void execute( final Action action ) throws ExecutionFailedException
     {
         perform( action );
     }   //  execute()
 
     /**
-     *  Executes the given operation.
+     *  <p>{@summary Executes the given operation.}</p>
+     *  <p>Any
+     *  {@link Exception}
+     *  thrown by the operation will be caught and wrapped into an
+     *  {@link ExecutionFailedException}, but instances of
+     *  {@link Error}
+     *  will pass through.</p>
      *
      *  @param  <R> The type of the operation's result.
      *  @param  operation   The operation.
@@ -99,9 +119,9 @@ public sealed interface LockExecutor
     public <R> Optional<R> execute( final Operation<R> operation ) throws ExecutionFailedException;
 
     /**
-     *  Creates a new {@code LockExecutor} from the given
+     *  <p>{@summary Creates a new {@class} from the given
      *  {@link Lock}
-     *  instance.
+     *  instance.}</p>
      *
      *  @param  lock    The lock.
      *  @return The new {@code LockExecutor}.
@@ -116,9 +136,9 @@ public sealed interface LockExecutor
     }   //  of()
 
     /**
-     *  Creates a new {@code LockExecutor} from the given
+     *  <p>{@summary Creates a new {@class} from the given
      *  {@link AutoLock}
-     *  instance.
+     *  instance.}</p>
      *
      *  @param  lock    The lock.
      *  @return The new {@code LockExecutor}.
@@ -141,6 +161,12 @@ public sealed interface LockExecutor
      *  does not return something, and a warning regarding &quot;Result of
      *  assignment expression used&quot; can be avoided in case the
      *  {@code action} is used to set an attribute.</p>
+     *  <p>Any
+     *  {@link Exception}
+     *  thrown by the action will be caught and wrapped into an
+     *  {@link ExecutionFailedException}, but instances of
+     *  {@link Error}
+     *  will pass through.</p>
      *
      *  @param  action  The action.
      *  @throws ExecutionFailedException    The action failed for some reason.

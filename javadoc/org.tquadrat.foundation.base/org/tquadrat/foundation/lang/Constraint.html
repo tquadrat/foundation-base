@@ -9,6 +9,10 @@
 <meta name="generator" content="javadoc/ClassWriter">
 <meta name="keywords" content="org.tquadrat.foundation.lang.Constraint interface">
 <meta name="keywords" content="evaluate()">
+<meta name="keywords" content="and()">
+<meta name="keywords" content="negate()">
+<meta name="keywords" content="or()">
+<meta name="keywords" content="not()">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/jquery-ui.min.css">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
 <script type="text/javascript" src="../../../../../script-files/script.js"></script>
@@ -21,7 +25,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -62,6 +66,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#evaluate()" tabindex="0">evaluate()</a></li>
+<li><a href="#and(org.tquadrat.foundation.lang.Constraint)" tabindex="0">and(Constraint)</a></li>
+<li><a href="#negate()" tabindex="0">negate()</a></li>
+<li><a href="#or(org.tquadrat.foundation.lang.Constraint)" tabindex="0">or(Constraint)</a></li>
+<li><a href="#not(org.tquadrat.foundation.lang.Constraint)" tabindex="0">not(Constraint)</a></li>
 </ol>
 </li>
 </ol>
@@ -79,22 +87,28 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
-<a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Constraint.java 1097 2024-02-06 20:10:12Z tquadrat $")
+<a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Constraint.java 1317 2026-12-03 10:30:24Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.4.1")
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-37">Constraint</a></span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-41">Constraint</a></span></div>
 <div class="block"><p>A functional interface whose
 <a href="#evaluate()"><code>evaluate()</code></a>
 method return a <code>boolean</code> and can throw an
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link"><code>Exception</code></a>
 in case of an error.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Constraint.java 1097 2024-02-06 20:10:12Z tquadrat $</dd>
+<dd>$Id: Constraint.java 1317 2026-12-03 10:30:24Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.4.1</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link"><code>Predicate</code></a></li>
+</ul>
+</dd>
 
 <dt>
     <span class='simpleTagLabel'>UML Diagram</span>
@@ -123,16 +137,40 @@ in case of an error.</p></div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#evaluate()" class="member-name-link">evaluate</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#and(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">and</a><wbr>(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical AND of this constraint and another.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#evaluate()" class="member-name-link">evaluate</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The operation.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#negate()" class="member-name-link">negate</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Returns a constraint that represents the logical negation
+of this constraint.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#not(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">not</a><wbr>(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;target)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Returns a constraint that is the negation of the supplied
+constraint.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#or(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">or</a><wbr>(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical OR of this constraint and another.</div>
 </div>
 </div>
 </div>
@@ -152,14 +190,109 @@ in case of an error.</p></div>
 <section class="detail" id="evaluate()">
 <h3>evaluate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-53">evaluate</a></span>()
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-57">evaluate</a></span>()
           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
-<div class="block">The operation.</div>
+<div class="block"><p>The operation.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The operation's result.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - Something went wrong.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="and(org.tquadrat.foundation.lang.Constraint)">
+<h3>and</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-76">and</a></span><wbr><span class="parameters">(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</span></div>
+<div class="block"><p>Returns a composed constraint that represents a
+short-circuiting logical AND of this constraint and another.  When
+evaluating the composed constraint, if this constraint is <code>false</code>,
+then the <code>other</code> constraint is not evaluated.</p>
+<p>Any exceptions thrown during evaluation of either constraint are
+relayed to the caller; if evaluation of this constraint throws an
+exception, the <code>other</code> constraint will not be evaluated.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>other</code> - A constraint that will be logically-ANDed with this
+    constraint.</dd>
+<dt>Returns:</dt>
+<dd>A composed constraint that represents the short-circuiting
+    logical AND of this constraint and the <code>other</code> constraint.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="negate()">
+<h3>negate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-95">negate</a></span>()</div>
+<div class="block"><p>Returns a constraint that represents the logical negation
+of this constraint.</p></div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>A constraint that represents the logical negation of this
+    constraint.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="or(org.tquadrat.foundation.lang.Constraint)">
+<h3>or</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-120">or</a></span><wbr><span class="parameters">(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</span></div>
+<div class="block"><p>Returns a composed constraint that represents a
+short-circuiting logical OR of this constraint and another.  When
+evaluating the composed constraint, if this constraint is <code>true</code>, then
+the <code>other</code> constraint is not evaluated.</p>
+<p>Any exceptions thrown during evaluation of either constraint are
+relayed to the caller; if evaluation of this constraint throws an
+exception, the <code>other</code> constraint will not be evaluated.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>other</code> - A constraint that will be logically-ORed with this
+    constraint.</dd>
+<dt>Returns:</dt>
+<dd>A composed constraint that represents the short-circuiting
+    logical OR of this constraint and the <code>other</code> constraint.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="not(org.tquadrat.foundation.lang.Constraint)">
+<h3>not</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Constraint.html#line-142">not</a></span><wbr><span class="parameters">(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;target)</span></div>
+<div class="block">Returns a constraint that is the negation of the supplied
+constraint. This is accomplished by returning result of calling
+<a href="#negate()"><code>target.negate()</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>target</code> - The constraint to negate.</dd>
+<dt>Returns:</dt>
+<dd>A constraint that negates the results of the supplied
+    constraint.</dd>
+<dt>Since:</dt>
+<dd>0.25.17</dd>
 </dl>
 </div>
 </section>

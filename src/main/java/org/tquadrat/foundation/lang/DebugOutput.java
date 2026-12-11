@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -44,13 +44,14 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
 /**
  *  <p>{@summary Some functions for DEBUG and TEST output to the console.}</p>
  *
- *  @version $Id: DebugOutput.java 1258 2026-06-04 18:33:06Z tquadrat $
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @UMLGraph.link
+ *  @version $Id: DebugOutput.java 1313 2026-12-01 08:46:42Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @since 0.1.0
+ *
+ *  @UMLGraph.link
  */
 @UtilityClass
-@ClassVersion( sourceVersion = "$Id: DebugOutput.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DebugOutput.java 1313 2026-12-01 08:46:42Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public final class DebugOutput
 {
@@ -58,7 +59,7 @@ public final class DebugOutput
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The printer.
+     *  <p>{@summary The printer.}</p>
      */
     @SuppressWarnings( "UseOfSystemOutOrSystemErr" )
     private static Printer m_Printer = out::printf;
@@ -67,14 +68,14 @@ public final class DebugOutput
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The DEBUG flag.
+     *  <p>{@summary The DEBUG flag.}</p>
      *
      *  @see org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_DEBUG
      */
     private static final boolean m_IsDebug;
 
     /**
-     *  The TEST flag.
+     *  <p>{@summary The TEST flag.}</p>
      *
      *  @see org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_TEST
      */
@@ -90,7 +91,7 @@ public final class DebugOutput
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  No instance is allowed for this class!
+     *  <p>{@summary {@noInstance}}</p>
      */
     private DebugOutput() { throw new PrivateConstructorForStaticClassCalledError( DebugOutput.class ); }
 
@@ -142,12 +143,12 @@ public final class DebugOutput
     }   //  findCaller()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_DEBUG}
+     *  {@value CommonConstants#PROPERTY_IS_DEBUG}
      *  is set, call the specified
      *  {@link Printer}
-     *  to write the given message.
+     *  to write the given message.}</p>
      *
      *  @param  message The message; it is a format as defined for
      *      {@link java.util.Formatter}.
@@ -167,12 +168,12 @@ public final class DebugOutput
     }   //  ifDebug()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_DEBUG}
+     *  {@value CommonConstants#PROPERTY_IS_DEBUG}
      *  is set, call the specified
      *  {@link Printer}
-     *  to write the given message.
+     *  to write the given message.}</p>
      *
      *  @param  supplier    The {@code Function} for the output.
      *  @param  args    Optional argument for the {@code supplier}.
@@ -196,16 +197,16 @@ public final class DebugOutput
     }   //  ifDebug()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_DEBUG}
+     *  {@value CommonConstants#PROPERTY_IS_DEBUG}
      *  is set and the given
      *  {@link BooleanSupplier condition}
      *  resolves to {@true}, execute the given
      *  {@link Function}
      *  and call the specified
      *  {@link Printer}
-     *  to write result.
+     *  to write result.}</p>
      *
      *  @param  condition   Only if {@true}, there will be an output.
      *  @param  supplier    The {@code Supplier} for the output.
@@ -229,15 +230,15 @@ public final class DebugOutput
     }   //  debugOutput()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_DEBUG}
+     *  {@value CommonConstants#PROPERTY_IS_DEBUG}
      *  is set and the given condition resolves to {@true}, execute the
      *  given
      *  {@link Function}
      *  and call the specified
      *  {@link Printer}
-     *  to write the result.
+     *  to write the result.}</p>
      *
      *  @param  condition   Only if {@true}, there will be an output.
      *  @param  supplier    The {@code Supplier} for the output.
@@ -281,17 +282,18 @@ public final class DebugOutput
             m_Printer.print( "DEBUG: " );
             final var bos = new ByteArrayOutputStream();
             e.printStackTrace( new PrintStream( bos, true, defaultCharset() ) );
+            //noinspection ImplicitDefaultCharsetUsage
             m_Printer.println( bos.toString() );
         }
     }   //  ifDebug()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_TEST}
+     *  {@value CommonConstants#PROPERTY_IS_TEST}
      *  is set, call the specified
      *  {@link Printer}
-     *  to write the given message.
+     *  to write the given message.}</p>
      *
      *  @param  message The message; it is a format as defined for
      *      {@link java.util.Formatter}.
@@ -311,14 +313,14 @@ public final class DebugOutput
     }   //  ifDebug()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_TEST}
+     *  {@value CommonConstants#PROPERTY_IS_TEST}
      *  is set, execute the given
      *  {@link Function}
      *  and call the specified
      *  {@link Printer}
-     *  to write the result.
+     *  to write the result.}</p>
      *
      *  @param  supplier    The {@code Supplier} for the output.
      *  @param  args    Optional argument for the {@code supplier}.
@@ -341,16 +343,16 @@ public final class DebugOutput
     }   //  ifTest()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_TEST}
+     *  {@value CommonConstants#PROPERTY_IS_TEST}
      *  is set and the given
      *  {@link BooleanSupplier condition}
      *  resolves to {@true}, execute the given
      *  {@link Function}
      *  and call the specified
      *  {@link Printer}
-     *  to write the result.
+     *  to write the result.}</p>
      *
      *  @param  condition   Only if {@true}, there will be an output.
      *  @param  supplier    The {@code Supplier} for the output.
@@ -374,15 +376,15 @@ public final class DebugOutput
     }   //  ifTest()
 
     /**
-     *  If the
+     *  <p>{@summary If the
      *  {@linkplain System#getProperty(String) System property}
-     *  {@value org.tquadrat.foundation.lang.CommonConstants#PROPERTY_IS_TEST}
+     *  {@value CommonConstants#PROPERTY_IS_TEST}
      *  is set and the given condition resolves to {@true}, execute the
      *  given
      *  {@link Supplier}
      *  and call the specified
      *  {@link Printer}
-     *  to write the result.
+     *  to write the result.}</p>
      *
      *  @param  condition   Only if {@true}, there will be an output.
      *  @param  supplier    The {@code Supplier} for the output.
@@ -426,12 +428,13 @@ public final class DebugOutput
             m_Printer.print( "TEST: " );
             final var bos = new ByteArrayOutputStream();
             e.printStackTrace( new PrintStream( bos, true, defaultCharset() ) );
+            //noinspection ImplicitDefaultCharsetUsage
             m_Printer.println( bos.toString() );
         }
     }   //  ifTest()
 
     /**
-     *  Returns the DEBUG flag.
+     *  <p>{@summary Returns the DEBUG flag.}</p>
      *
      *  @return {@true} if the DEBUG flag is set, {@false} otherwise.
      *
@@ -440,7 +443,7 @@ public final class DebugOutput
     public static final boolean isDebug() { return m_IsDebug; }
 
     /**
-     *  Returns the TEST flag.
+     *  <p>{@summary Returns the TEST flag.}</p>
      *
      *  @return {@true} if the TEST flag is set, {@false} otherwise.
      *

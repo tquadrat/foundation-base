@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2021 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -29,20 +29,20 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  This implementation of
+ *  <p>{@summary This implementation of
  *  {@link StringConverter}
  *  allows to create an instance of {@code StringConverter} for an arbitrary
- *  type on the fly.
+ *  type on the fly.}</p>
  *
  *  @param  <T> The Object type for the conversion.
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: GenericStringConverter.java 1078 2023-10-19 14:39:47Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: GenericStringConverter.java 1313 2026-12-01 08:46:42Z tquadrat $
  *  @since 0.0.6
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: GenericStringConverter.java 1078 2023-10-19 14:39:47Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: GenericStringConverter.java 1313 2026-12-01 08:46:42Z tquadrat $" )
 @API( status = STABLE, since = "0.0.6" )
 public class GenericStringConverter<T> implements StringConverter<T>
 {
@@ -50,14 +50,14 @@ public class GenericStringConverter<T> implements StringConverter<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The parser.
+     *  <p>{@summary The parser.}</p>
      *
      *  @serial
      */
     private final Function<CharSequence,T> m_Parser;
 
     /**
-     *  The stringer.
+     *  <p>{@summary The stringer.}</p>
      *
      *  @serial
      */
@@ -67,7 +67,8 @@ public class GenericStringConverter<T> implements StringConverter<T>
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -78,7 +79,7 @@ public class GenericStringConverter<T> implements StringConverter<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code GenericStringConverter} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  parser  The function that translates a String to an object of
      *      type {@code T}.
@@ -93,9 +94,10 @@ public class GenericStringConverter<T> implements StringConverter<T>
     }   //  GenericStringConverter()
 
     /**
-     *  Creates a new {@code GenericStringConverter} instance that uses
+     *  <p>{@summary Creates a new {@code GenericStringConverter} instance that
+     *  uses
      *  {@link Stringer#DEFAULT_STRINGER}
-     *  to convert an object of type {@code T} to a String.
+     *  to convert an object of type {@code T} to a String.}</p>
      *
      *  @param  parser  The function that translates a String to an object of
      *      type {@code T}.

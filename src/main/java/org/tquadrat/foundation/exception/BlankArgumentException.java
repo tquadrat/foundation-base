@@ -33,12 +33,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  provided as an illegal argument value.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: BlankArgumentException.java 1293 2026-10-16 13:12:15Z tquadrat $
+ *  @version $Id: BlankArgumentException.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: BlankArgumentException.java 1293 2026-10-16 13:12:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: BlankArgumentException.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public final class BlankArgumentException extends IllegalArgumentException
 {

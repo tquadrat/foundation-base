@@ -61,12 +61,13 @@ import org.tquadrat.foundation.lang.Objects;
  *      {@code retrieveStack} to {@false}).
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: WrapperException.java 1302 2026-11-22 12:43:26Z tquadrat $
+ *  @version $Id: WrapperException.java 1313 2026-12-01 08:46:42Z tquadrat $
  *  @since 0.25.16
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: WrapperException.java 1302 2026-11-22 12:43:26Z tquadrat $" )
+@SuppressWarnings( {"AbstractClassExtendsConcreteClass", "AbstractClassWithoutAbstractMethods"} )
+@ClassVersion( sourceVersion = "$Id: WrapperException.java 1313 2026-12-01 08:46:42Z tquadrat $" )
 @API( status = STABLE, since = "0.25.16" )
 public abstract class WrapperException extends RuntimeException
 {
@@ -75,6 +76,8 @@ public abstract class WrapperException extends RuntimeException
         \*------------*/
     /**
      *  <p>{@summary The container for the additional information.}</p>
+     *
+     *  @serial
      */
     private final Map<String,List<String>> m_AdditionalInfo = new LinkedHashMap<>();
 
@@ -127,13 +130,13 @@ public abstract class WrapperException extends RuntimeException
     {
         final String effectiveMessage;
         final Throwable effectiveCause;
-        boolean mergeAdditionalInfo = false;
+        var mergeAdditionalInfo = false;
         if( retrieveStacktrace )
         {
             //---* Basically the normal exception behaviour *------------------
             effectiveCause = cause;
             effectiveMessage = nonNull( cause )
-                ? mapFromNull( message, cause instanceof WrapperException wrapper
+                ? mapFromNull( message, cause instanceof final WrapperException wrapper
                     ? wrapper.getInternalMessage()
                     : cause.toString() )
                 : message;
@@ -141,7 +144,7 @@ public abstract class WrapperException extends RuntimeException
         else
         {
             //---* The instance just wraps other exceptions *------------------
-            if( requireNonNullArgument( cause, "cause" ) instanceof WrapperException wrapper )
+            if( requireNonNullArgument( cause, "cause" ) instanceof final WrapperException wrapper )
             {
                 mergeAdditionalInfo = true;
                 effectiveCause = wrapper.getCause();

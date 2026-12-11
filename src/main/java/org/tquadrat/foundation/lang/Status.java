@@ -47,13 +47,13 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *      ErrorHandler&lt;ErrorCode&gt; errorHandler =  this::errorHandler;
  *      try( var inputStream = new FileInputStream( inputFile ) )
  *      {
- *          return processInput( inputStream ).getOrElse( errorHandler );
+ *          return processInput( inputStream ).getOrElseThrow( errorHandler );
  *      }
  *  }
  *  …</pre></div>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Status.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: Status.java 1318 2026-12-03 11:21:34Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
@@ -65,7 +65,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *      success.
  */
 @SuppressWarnings( {"ProhibitedExceptionDeclared", "ProhibitedExceptionThrown"} )
-@ClassVersion( sourceVersion = "$Id: Status.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Status.java 1318 2026-12-03 11:21:34Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public record Status<V,C>( V result, C errorCode )
 {
@@ -73,8 +73,9 @@ public record Status<V,C>( V result, C errorCode )
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the result in case of a success, otherwise executes the given
-     *  error handler and throws the exception determined by it.
+     *  <p>{@summary Returns the result in case of a success, otherwise
+     *  executes the given error handler and throws the exception determined by
+     *  it.}</p>
      *
      *  @param  errorHandler    The error handler.
      *  @return The result.
@@ -95,7 +96,8 @@ public record Status<V,C>( V result, C errorCode )
     }   //  getOrElseThrow()
 
     /**
-     *  Returns whether this {@code Status} instance indicates a failure.
+     *  <p>{@summary Returns whether this {@class} instance indicates a
+     *  failure.}</p>
      *
      *  @return {@true} if the status indicates a failure, {@false}
      *      otherwise.
@@ -103,7 +105,8 @@ public record Status<V,C>( V result, C errorCode )
     public final boolean isFailure() { return nonNull( errorCode ); }
 
     /**
-     *  Returns whether this {@code Status} instance indicates a success.
+     *  <p>{@summary Returns whether this {@class} instance indicates a
+     *  success.}</p>
      *
      *  @return {@true} if the status indicates a success, {@false}
      *      otherwise.
@@ -131,14 +134,15 @@ public record Status<V,C>( V result, C errorCode )
     {
         requireNonNullArgument( conversion, "conversion" );
 
-        final Optional<R> retValue = Optional.ofNullable( isSuccess() ? conversion.apply( result ) : null );
+        final var retValue = Optional.ofNullable( isSuccess() ? conversion.apply( result ) : null );
 
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  map()
 
     /**
-     *  Performs the given action on success, otherwise does nothing.
+     *  <p>{@summary Performs the given action on success, otherwise does
+     *  nothing.}</p>
      *
      *  @param  action  The action.
      */
@@ -149,8 +153,8 @@ public record Status<V,C>( V result, C errorCode )
     }   //  onSuccess()
 
     /**
-     *  Performs the given action on success, otherwise throws the exception
-     *  determined by the error handler.
+     *  <p>{@summary Performs the given action on success, otherwise throws the
+     *  exception determined by the error handler.}</p>
      *
      *  @param  action  The action.
      *  @param  errorHandler    The error handler.
@@ -167,8 +171,8 @@ public record Status<V,C>( V result, C errorCode )
     }   //  onSuccess()
 
     /**
-     *  Performs the given conversion on success, otherwise throws the
-     *  exception determined by the error handler.
+     *  <p>{@summary Performs the given conversion on success, otherwise throws
+     *  the exception determined by the error handler.}</p>
      *
      *  @param  <R> The type of the conversion result.
      *  @param  conversion  The conversion.

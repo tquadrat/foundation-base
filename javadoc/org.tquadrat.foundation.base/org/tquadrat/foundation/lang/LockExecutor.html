@@ -24,7 +24,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -86,10 +86,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: LockExecutor.java 1185 2026-04-06 10:26:47Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: LockExecutor.java 1317 2026-12-03 10:30:24Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-48">LockExecutor</a></span>
+</span><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-49">LockExecutor</a></span>
 <span class="permits">permits <a href="internal/LockExecutorImpl.html" title="class in org.tquadrat.foundation.lang.internal">LockExecutorImpl</a></span></div>
 <div class="block"><p>Allows to execute an operation with an obtained lock.</p>
 <p>Use this class like below:</p>
@@ -108,10 +108,11 @@ executor.execute( () -&gt; doSomething() );
     corresponding methods from there.</li>
     </ul>
   </dd>
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: LockExecutor.java 1185 2026-04-06 10:26:47Z tquadrat $</dd>
+<dd>$Id: LockExecutor.java 1317 2026-12-03 10:30:24Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 
@@ -209,9 +210,15 @@ instance.</div>
 <section class="detail" id="evaluate(org.tquadrat.foundation.lang.Constraint)">
 <h3>evaluate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-64">evaluate</a></span><wbr><span class="parameters">(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;constraint)</span>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-71">evaluate</a></span><wbr><span class="parameters">(<a href="Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;constraint)</span>
           throws <span class="exceptions"><a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang">AutoLock.ExecutionFailedException</a></span></div>
-<div class="block">Evaluates the given condition.</div>
+<div class="block"><p>Evaluates the given condition.</p>
+<p>Any
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link"><code>Exception</code></a>
+thrown by the constraint will be caught and wrapped into an
+<a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang"><code>AutoLock.ExecutionFailedException</code></a>, but instances of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Error.html" title="class or interface in java.lang" class="external-link"><code>Error</code></a>
+will pass through.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>constraint</code> - The constraint.</dd>
@@ -230,7 +237,9 @@ instance.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="0.25.3",
             <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=true)
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-82">execute</a></span><wbr><span class="parameters">(<a href="Action.html" title="interface in org.tquadrat.foundation.lang">Action</a>&nbsp;action)</span>
+<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#DEPRECATED" title="class or interface in org.apiguardian.api" class="external-link">DEPRECATED</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-95">execute</a></span><wbr><span class="parameters">(<a href="Action.html" title="interface in org.tquadrat.foundation.lang">Action</a>&nbsp;action)</span>
               throws <span class="exceptions"><a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang">AutoLock.ExecutionFailedException</a></span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span>
 <div class="deprecation-comment">Use
@@ -242,7 +251,13 @@ instance.</div>
     <a href="Action.html" title="interface in org.tquadrat.foundation.lang"><code>Action</code></a>
     should be used instead.</div>
 </div>
-<div class="block">Executes the given action.</div>
+<div class="block"><p>Executes the given action.</p>
+<p>Any
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link"><code>Exception</code></a>
+thrown by the action will be caught and wrapped into an
+<a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang"><code>AutoLock.ExecutionFailedException</code></a>, but instances of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Error.html" title="class or interface in java.lang" class="external-link"><code>Error</code></a>
+will pass through.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>action</code> - The action.</dd>
@@ -257,9 +272,15 @@ instance.</div>
 <section class="detail" id="execute(org.tquadrat.foundation.lang.Operation)">
 <h3>execute</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-99">execute</a></span><wbr><span class="parameters">(<a href="Operation.html" title="interface in org.tquadrat.foundation.lang">Operation</a>&lt;R&gt;&nbsp;operation)</span>
+<div class="member-signature"><span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-119">execute</a></span><wbr><span class="parameters">(<a href="Operation.html" title="interface in org.tquadrat.foundation.lang">Operation</a>&lt;R&gt;&nbsp;operation)</span>
                  throws <span class="exceptions"><a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang">AutoLock.ExecutionFailedException</a></span></div>
-<div class="block">Executes the given operation.</div>
+<div class="block"><p>Executes the given operation.</p>
+<p>Any
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link"><code>Exception</code></a>
+thrown by the operation will be caught and wrapped into an
+<a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang"><code>AutoLock.ExecutionFailedException</code></a>, but instances of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Error.html" title="class or interface in java.lang" class="external-link"><code>Error</code></a>
+will pass through.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="execute(org.tquadrat.foundation.lang.Operation)-type-param-R"><code>R</code> - The type of the operation's result.</span></dd>
@@ -282,10 +303,10 @@ instance.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="LockExecutor.html" title="interface in org.tquadrat.foundation.lang">LockExecutor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-109">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html" title="class or interface in java.util.concurrent.locks" class="external-link">Lock</a>&nbsp;lock)</span></div>
-<div class="block">Creates a new <code>LockExecutor</code> from the given
+</span><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="LockExecutor.html" title="interface in org.tquadrat.foundation.lang">LockExecutor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-129">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html" title="class or interface in java.util.concurrent.locks" class="external-link">Lock</a>&nbsp;lock)</span></div>
+<div class="block"><p>Creates a new <code>LockExecutor</code> from the given
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/Lock.html" title="class or interface in java.util.concurrent.locks" class="external-link"><code>Lock</code></a>
-instance.</div>
+instance.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>lock</code> - The lock.</dd>
@@ -301,10 +322,10 @@ instance.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="LockExecutor.html" title="interface in org.tquadrat.foundation.lang">LockExecutor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-126">of</a></span><wbr><span class="parameters">(<a href="AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a>&nbsp;lock)</span></div>
-<div class="block">Creates a new <code>LockExecutor</code> from the given
+</span><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="LockExecutor.html" title="interface in org.tquadrat.foundation.lang">LockExecutor</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-146">of</a></span><wbr><span class="parameters">(<a href="AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a>&nbsp;lock)</span></div>
+<div class="block"><p>Creates a new <code>LockExecutor</code> from the given
 <a href="AutoLock.html" title="interface in org.tquadrat.foundation.lang"><code>AutoLock</code></a>
-instance.</div>
+instance.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>lock</code> - The lock.</dd>
@@ -318,7 +339,7 @@ instance.</div>
 <section class="detail" id="perform(org.tquadrat.foundation.lang.Action)">
 <h3>perform</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-148">perform</a></span><wbr><span class="parameters">(<a href="Action.html" title="interface in org.tquadrat.foundation.lang">Action</a>&nbsp;action)</span>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/LockExecutor.html#line-174">perform</a></span><wbr><span class="parameters">(<a href="Action.html" title="interface in org.tquadrat.foundation.lang">Action</a>&nbsp;action)</span>
       throws <span class="exceptions"><a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang">AutoLock.ExecutionFailedException</a></span></div>
 <div class="block"><p>Performs the given action after obtaining the lock.</p>
 <p>This differs from
@@ -327,7 +348,13 @@ as
 <a href="Action.html" title="interface in org.tquadrat.foundation.lang"><code>Action</code></a>
 does not return something, and a warning regarding &quot;Result of
 assignment expression used&quot; can be avoided in case the
-<code>action</code> is used to set an attribute.</p></div>
+<code>action</code> is used to set an attribute.</p>
+<p>Any
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link"><code>Exception</code></a>
+thrown by the action will be caught and wrapped into an
+<a href="AutoLock.ExecutionFailedException.html" title="class in org.tquadrat.foundation.lang"><code>AutoLock.ExecutionFailedException</code></a>, but instances of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Error.html" title="class or interface in java.lang" class="external-link"><code>Error</code></a>
+will pass through.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>action</code> - The action.</dd>

@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -76,22 +76,70 @@ by the Foundation Library.</div>
 <li>
 <section class="detail" id="org.tquadrat.foundation.lang">
 <h2>Uses of <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a> in <a href="../package-summary.html">org.tquadrat.foundation.lang</a></h2>
+<div class="caption"><span>Methods in <a href="../package-summary.html">org.tquadrat.foundation.lang</a> that return <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>default <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#and(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">and</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical AND of this constraint and another.</div>
+</div>
+<div class="col-first odd-row-color"><code>default <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#negate()" class="member-name-link">negate</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Returns a constraint that represents the logical negation
+of this constraint.</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#not(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">not</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;target)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns a constraint that is the negation of the supplied
+constraint.</div>
+</div>
+<div class="col-first odd-row-color"><code>default <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#or(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">or</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical OR of this constraint and another.</div>
+</div>
+</div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">org.tquadrat.foundation.lang</a> with parameters of type <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></span></div>
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>boolean</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">AutoLock.</span><code><a href="../AutoLock.html#evaluate(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">evaluate</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;constraint)</code></div>
+<div class="col-first even-row-color"><code>default <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#and(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">and</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical AND of this constraint and another.</div>
+</div>
+<div class="col-first odd-row-color"><code>boolean</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">AutoLock.</span><code><a href="../AutoLock.html#evaluate(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">evaluate</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;constraint)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Evaluates the given
 <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang"><code>Constraint</code></a>
 after obtaining the lock, and returns its result.</div>
 </div>
-<div class="col-first odd-row-color"><code>boolean</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">LockExecutor.</span><code><a href="../LockExecutor.html#evaluate(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">evaluate</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;constraint)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>boolean</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">LockExecutor.</span><code><a href="../LockExecutor.html#evaluate(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">evaluate</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;constraint)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Evaluates the given condition.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#not(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">not</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;target)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Returns a constraint that is the negation of the supplied
+constraint.</div>
+</div>
+<div class="col-first even-row-color"><code>default <a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Constraint.</span><code><a href="../Constraint.html#or(org.tquadrat.foundation.lang.Constraint)" class="member-name-link">or</a><wbr>(<a href="../Constraint.html" title="interface in org.tquadrat.foundation.lang">Constraint</a>&nbsp;other)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Returns a composed constraint that represents a
+short-circuiting logical OR of this constraint and another.</div>
 </div>
 </div>
 </section>

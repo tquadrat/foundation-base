@@ -59,7 +59,7 @@
 <span class="source-line-no">046</span><span id="line-46"> *  it returns {@false}.&lt;/p&gt;</span>
 <span class="source-line-no">047</span><span id="line-47"> *</span>
 <span class="source-line-no">048</span><span id="line-48"> *  @author Thomas Thrien - thomas.thrien@tquadrat.org</span>
-<span class="source-line-no">049</span><span id="line-49"> *  @version $Id: ValueBase.java 1297 2026-11-07 17:15:43Z tquadrat $</span>
+<span class="source-line-no">049</span><span id="line-49"> *  @version $Id: ValueBase.java 1336 2026-12-11 19:59:29Z tquadrat $</span>
 <span class="source-line-no">050</span><span id="line-50"> *  @since 0.25.1</span>
 <span class="source-line-no">051</span><span id="line-51"> *</span>
 <span class="source-line-no">052</span><span id="line-52"> *  @param  &lt;D&gt; The dimension.</span>
@@ -68,7 +68,7 @@
 <span class="source-line-no">055</span><span id="line-55"> *  @UMLGraph.link</span>
 <span class="source-line-no">056</span><span id="line-56"> */</span>
 <span class="source-line-no">057</span><span id="line-57">@SuppressWarnings( "SerializableDeserializableClassInSecureContext" )</span>
-<span class="source-line-no">058</span><span id="line-58">@ClassVersion( sourceVersion = "$Id: ValueBase.java 1297 2026-11-07 17:15:43Z tquadrat $" )</span>
+<span class="source-line-no">058</span><span id="line-58">@ClassVersion( sourceVersion = "$Id: ValueBase.java 1336 2026-12-11 19:59:29Z tquadrat $" )</span>
 <span class="source-line-no">059</span><span id="line-59">@API( status = STABLE, since = "0.25.1" )</span>
 <span class="source-line-no">060</span><span id="line-60">public abstract non-sealed class ValueBase&lt;D extends Dimension, I extends DimensionedValue&lt;D&gt;&gt; implements DimensionedValue&lt;D&gt;</span>
 <span class="source-line-no">061</span><span id="line-61">{</span>
@@ -138,7 +138,7 @@
 <span class="source-line-no">125</span><span id="line-125">    }   //  ValueBase()</span>
 <span class="source-line-no">126</span><span id="line-126"></span>
 <span class="source-line-no">127</span><span id="line-127">    /**</span>
-<span class="source-line-no">128</span><span id="line-128">     *  Creates a new {@code ValueBase} instance.</span>
+<span class="source-line-no">128</span><span id="line-128">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
 <span class="source-line-no">129</span><span id="line-129">     *</span>
 <span class="source-line-no">130</span><span id="line-130">     *  @param  unit   The unit.</span>
 <span class="source-line-no">131</span><span id="line-131">     *  @param  value   The value; it must be possible to parse the given</span>
@@ -154,7 +154,7 @@
 <span class="source-line-no">141</span><span id="line-141">    }   //  ValueBase()</span>
 <span class="source-line-no">142</span><span id="line-142"></span>
 <span class="source-line-no">143</span><span id="line-143">    /**</span>
-<span class="source-line-no">144</span><span id="line-144">     *  Creates a new {@code ValueBase} instance.</span>
+<span class="source-line-no">144</span><span id="line-144">     *  &lt;p&gt;{@summary {@constructor}}&lt;/p&gt;</span>
 <span class="source-line-no">145</span><span id="line-145">     *</span>
 <span class="source-line-no">146</span><span id="line-146">     *  @param  &lt;N&gt; The type of {@code value}.</span>
 <span class="source-line-no">147</span><span id="line-147">     *  @param  unit   The unit.</span>
@@ -257,43 +257,51 @@
 <span class="source-line-no">244</span><span id="line-244">     *  {@inheritDoc}</span>
 <span class="source-line-no">245</span><span id="line-245">     */</span>
 <span class="source-line-no">246</span><span id="line-246">    @Override</span>
-<span class="source-line-no">247</span><span id="line-247">    public final void setUnit( final D dimension ) { m_Unit = requireNonNullArgument( dimension, "dimension" ); }</span>
-<span class="source-line-no">248</span><span id="line-248"></span>
-<span class="source-line-no">249</span><span id="line-249">    /**</span>
-<span class="source-line-no">250</span><span id="line-250">     *  {@inheritDoc}</span>
-<span class="source-line-no">251</span><span id="line-251">     */</span>
-<span class="source-line-no">252</span><span id="line-252">    @SuppressWarnings( "CallToNumericToString" )</span>
-<span class="source-line-no">253</span><span id="line-253">    @Override</span>
-<span class="source-line-no">254</span><span id="line-254">    public final String toString() { return format( ROOT, "%s %s", convert( m_Unit ).toString(), m_Unit.unitSymbol() ); }</span>
-<span class="source-line-no">255</span><span id="line-255"></span>
-<span class="source-line-no">256</span><span id="line-256">    /**</span>
-<span class="source-line-no">257</span><span id="line-257">     *  &lt;p&gt;{@summary Validates the given value, based on the type of the</span>
-<span class="source-line-no">258</span><span id="line-258">     *  dimension.}&lt;/p&gt;</span>
-<span class="source-line-no">259</span><span id="line-259">     *  &lt;p&gt;This method will be called by the constructors always with the</span>
-<span class="source-line-no">260</span><span id="line-260">     *  {@linkplain #baseUnit() base unit}</span>
-<span class="source-line-no">261</span><span id="line-261">     *  value just before the value will be initialised.&lt;/p&gt;</span>
-<span class="source-line-no">262</span><span id="line-262">     *</span>
-<span class="source-line-no">263</span><span id="line-263">     *  @param  value   The value in base units.</span>
-<span class="source-line-no">264</span><span id="line-264">     *  @return The value.</span>
-<span class="source-line-no">265</span><span id="line-265">     *  @throws IllegalArgumentException    The validation failed.</span>
-<span class="source-line-no">266</span><span id="line-266">     */</span>
-<span class="source-line-no">267</span><span id="line-267">    private final BigDecimal validate( final BigDecimal value ) throws IllegalArgumentException</span>
-<span class="source-line-no">268</span><span id="line-268">    {</span>
-<span class="source-line-no">269</span><span id="line-269">        if( !m_Validator.test( m_Unit, requireNonNullArgument( value, "value" ) ) )</span>
-<span class="source-line-no">270</span><span id="line-270">        {</span>
-<span class="source-line-no">271</span><span id="line-271">            //noinspection CallToNumericToString</span>
-<span class="source-line-no">272</span><span id="line-272">            throw new IllegalArgumentException( "Value %s is invalid".formatted( value.toString() ) );</span>
-<span class="source-line-no">273</span><span id="line-273">        }</span>
-<span class="source-line-no">274</span><span id="line-274"></span>
-<span class="source-line-no">275</span><span id="line-275">        //---* Done *----------------------------------------------------------</span>
-<span class="source-line-no">276</span><span id="line-276">        return value;</span>
-<span class="source-line-no">277</span><span id="line-277">    }   //  validate()</span>
-<span class="source-line-no">278</span><span id="line-278">}</span>
-<span class="source-line-no">279</span><span id="line-279">//  class ValueBase</span>
-<span class="source-line-no">280</span><span id="line-280"></span>
-<span class="source-line-no">281</span><span id="line-281">/*</span>
-<span class="source-line-no">282</span><span id="line-282"> *  End of File</span>
-<span class="source-line-no">283</span><span id="line-283"> */</span>
+<span class="source-line-no">247</span><span id="line-247">    public final I setUnit( final D dimension )</span>
+<span class="source-line-no">248</span><span id="line-248">    {</span>
+<span class="source-line-no">249</span><span id="line-249">        m_Unit = requireNonNullArgument( dimension, "dimension" );</span>
+<span class="source-line-no">250</span><span id="line-250">        @SuppressWarnings( "unchecked" )</span>
+<span class="source-line-no">251</span><span id="line-251">        final var retValue = (I) this;</span>
+<span class="source-line-no">252</span><span id="line-252"></span>
+<span class="source-line-no">253</span><span id="line-253">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">254</span><span id="line-254">        return retValue;</span>
+<span class="source-line-no">255</span><span id="line-255">    }   //  setUnit()</span>
+<span class="source-line-no">256</span><span id="line-256"></span>
+<span class="source-line-no">257</span><span id="line-257">    /**</span>
+<span class="source-line-no">258</span><span id="line-258">     *  {@inheritDoc}</span>
+<span class="source-line-no">259</span><span id="line-259">     */</span>
+<span class="source-line-no">260</span><span id="line-260">    @SuppressWarnings( "CallToNumericToString" )</span>
+<span class="source-line-no">261</span><span id="line-261">    @Override</span>
+<span class="source-line-no">262</span><span id="line-262">    public final String toString() { return format( ROOT, "%s %s", convert( m_Unit ).toString(), m_Unit.unitSymbol() ); }</span>
+<span class="source-line-no">263</span><span id="line-263"></span>
+<span class="source-line-no">264</span><span id="line-264">    /**</span>
+<span class="source-line-no">265</span><span id="line-265">     *  &lt;p&gt;{@summary Validates the given value, based on the type of the</span>
+<span class="source-line-no">266</span><span id="line-266">     *  dimension.}&lt;/p&gt;</span>
+<span class="source-line-no">267</span><span id="line-267">     *  &lt;p&gt;This method will be called by the constructors always with the</span>
+<span class="source-line-no">268</span><span id="line-268">     *  {@linkplain #baseUnit() base unit}</span>
+<span class="source-line-no">269</span><span id="line-269">     *  value just before the value will be initialised.&lt;/p&gt;</span>
+<span class="source-line-no">270</span><span id="line-270">     *</span>
+<span class="source-line-no">271</span><span id="line-271">     *  @param  value   The value in base units.</span>
+<span class="source-line-no">272</span><span id="line-272">     *  @return The value.</span>
+<span class="source-line-no">273</span><span id="line-273">     *  @throws IllegalArgumentException    The validation failed.</span>
+<span class="source-line-no">274</span><span id="line-274">     */</span>
+<span class="source-line-no">275</span><span id="line-275">    private final BigDecimal validate( final BigDecimal value ) throws IllegalArgumentException</span>
+<span class="source-line-no">276</span><span id="line-276">    {</span>
+<span class="source-line-no">277</span><span id="line-277">        if( !m_Validator.test( m_Unit, requireNonNullArgument( value, "value" ) ) )</span>
+<span class="source-line-no">278</span><span id="line-278">        {</span>
+<span class="source-line-no">279</span><span id="line-279">            //noinspection CallToNumericToString</span>
+<span class="source-line-no">280</span><span id="line-280">            throw new IllegalArgumentException( "Value %s is invalid".formatted( value.toString() ) );</span>
+<span class="source-line-no">281</span><span id="line-281">        }</span>
+<span class="source-line-no">282</span><span id="line-282"></span>
+<span class="source-line-no">283</span><span id="line-283">        //---* Done *----------------------------------------------------------</span>
+<span class="source-line-no">284</span><span id="line-284">        return value;</span>
+<span class="source-line-no">285</span><span id="line-285">    }   //  validate()</span>
+<span class="source-line-no">286</span><span id="line-286">}</span>
+<span class="source-line-no">287</span><span id="line-287">//  class ValueBase</span>
+<span class="source-line-no">288</span><span id="line-288"></span>
+<span class="source-line-no">289</span><span id="line-289">/*</span>
+<span class="source-line-no">290</span><span id="line-290"> *  End of File</span>
+<span class="source-line-no">291</span><span id="line-291"> */</span>
 
 
 

@@ -34,12 +34,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  constraints, like the column definition of a database.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CharSequenceTooLongException.java 1293 2026-10-16 13:12:15Z tquadrat $
+ *  @version $Id: CharSequenceTooLongException.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: CharSequenceTooLongException.java 1293 2026-10-16 13:12:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CharSequenceTooLongException.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class CharSequenceTooLongException extends IllegalArgumentException
 {

@@ -32,7 +32,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  validation errors.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValidationException.java 1293 2026-10-16 13:12:15Z tquadrat $
+ *  @version $Id: ValidationException.java 1303 2026-11-24 01:38:28Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
@@ -42,7 +42,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *      directly
  *      {@link IllegalArgumentException}.
  */
-@ClassVersion( sourceVersion = "$Id: ValidationException.java 1293 2026-10-16 13:12:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValidationException.java 1303 2026-11-24 01:38:28Z tquadrat $" )
 @API( status = DEPRECATED, since = "0.0.5" )
 @Deprecated( since = "0.25.16", forRemoval = true )
 public class ValidationException extends IllegalArgumentException

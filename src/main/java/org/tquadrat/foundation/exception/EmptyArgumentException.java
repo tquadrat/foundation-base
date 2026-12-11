@@ -36,12 +36,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  argument is provided as an illegal argument value.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: EmptyArgumentException.java 1293 2026-10-16 13:12:15Z tquadrat $
+ *  @version $Id: EmptyArgumentException.java 1304 2026-11-25 13:51:33Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: EmptyArgumentException.java 1293 2026-10-16 13:12:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: EmptyArgumentException.java 1304 2026-11-25 13:51:33Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class EmptyArgumentException extends IllegalArgumentException
 {
@@ -69,7 +69,7 @@ public final class EmptyArgumentException extends IllegalArgumentException
      *  <p>{@summary {@constructor}}</p>
      *
      *  @param  argName The name of the parameter whose value was provided as
-     *      empty;; if {@null} or the empty String, a default is used as the
+     *      empty; if {@null} or the empty String, a default is used as the
      *      name of the parameter.
      */
     public EmptyArgumentException( final String argName )

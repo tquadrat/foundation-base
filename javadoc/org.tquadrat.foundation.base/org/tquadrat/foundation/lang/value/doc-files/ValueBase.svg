@@ -178,7 +178,7 @@
                     <text x='5.000'
                           y='209.000'>+ hashCode():int</text>
                     <text x='5.000'
-                          y='220.000'>+ setUnit(dimension:D):void</text>
+                          y='220.000'>+ setUnit(dimension:D):I</text>
                     <text x='5.000'
                           y='231.000'>+ toString():java.lang.String</text>
                     <text x='5.000'
@@ -336,7 +336,7 @@
                           y='253.000'>&#x2A22; newInstance(dimension:D,value:java.math.BigDecimal):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='264.000'
-                          class='abstract'>+ setUnit(unit:D):void</text>
+                          class='abstract'>+ setUnit(unit:D):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='275.000'>&#x2A22; sum(unit:D,summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'

@@ -7,7 +7,7 @@
      version='1.1'
      baseProfile='full'
      width='1092.000'
-     height='998.000'>
+     height='1020.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,7 +118,7 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='216.000'
+                  height='238.000'
                   width='676.000'
                   x='0.000'
                   y='0.000'/>
@@ -130,7 +130,7 @@
                     <rect x='0.000'
                           y='0.000'
                           width='676.000'
-                          height='216.000'
+                          height='238.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='17.000'
@@ -140,9 +140,9 @@
                     <text x='278.000'
                           y='13.000'>TimeoutSemaphoreImpl</text>
                     <line x1='0.000'
-                          y1='122.000'
+                          y1='111.000'
                           x2='676.000'
-                          y2='122.000'
+                          y2='111.000'
                           class='separator'/>
                     <text y='30.000'
                           class='static final'>+ REAPER_CYCLE:long</text>
@@ -159,25 +159,29 @@
                     <text y='96.000'
                           class='final'>- m_Registry:java.util.Map&lt;java.util.UUID,org.tquadrat.foundation.lang.internal.TimeoutSemaphoreImpl.TokenImpl&gt;</text>
                     <text y='107.000'
-                          class='static final'>- serialVersionUID:long</text>
-                    <text y='118.000'
                           class='static final'>- m_Cleaner:java.lang.ref.Cleaner</text>
                     <text x='5.000'
-                          y='135.000'>+ TimeoutSemaphoreImpl(permits:int,timeout:java.time.Duration)</text>
+                          y='124.000'>+ TimeoutSemaphoreImpl(permits:int,timeout:java.time.Duration)</text>
                     <text x='5.000'
-                          y='146.000'>+ TimeoutSemaphoreImpl(permits:int,fair:boolean,timeout:java.time.Duration)</text>
+                          y='135.000'>+ TimeoutSemaphoreImpl(permits:int,fair:boolean,timeout:java.time.Duration)</text>
                     <text x='5.000'
-                          y='157.000'>+ acquireToken(permits:int):org.tquadrat.foundation.lang.AutoSemaphore.Token</text>
+                          y='146.000'>+ acquireToken(permits:int):org.tquadrat.foundation.lang.AutoSemaphore.Token</text>
                     <text x='5.000'
-                          y='168.000'>+ acquireTokenUninterruptibly(permits:int):org.tquadrat.foundation.lang.AutoSemaphore.Token</text>
+                          y='157.000'>+ acquireTokenUninterruptibly(permits:int):org.tquadrat.foundation.lang.AutoSemaphore.Token</text>
                     <text x='5.000'
-                          y='179.000'>- createToken(permits:int):org.tquadrat.foundation.lang.AutoSemaphore.Token</text>
+                          y='168.000'>- createToken(permits:int):org.tquadrat.foundation.lang.AutoSemaphore.Token</text>
                     <text x='5.000'
-                          y='190.000'>+ getSemaphore():java.util.concurrent.Semaphore</text>
+                          y='179.000'>+ getSemaphore():java.util.concurrent.Semaphore</text>
                     <text x='5.000'
-                          y='201.000'>- registerJanitor(janitor:java.lang.Runnable):java.lang.ref.Cleaner.Cleanable</text>
+                          y='190.000'>- readObject(ignored:java.io.ObjectInputStream):void</text>
                     <text x='5.000'
-                          y='212.000'>+ release(id:java.util.UUID):void</text>
+                          y='201.000'>- readObjectNoData():void</text>
+                    <text x='5.000'
+                          y='212.000'>- registerJanitor(janitor:java.lang.Runnable):java.lang.ref.Cleaner.Cleanable</text>
+                    <text x='5.000'
+                          y='223.000'>+ release(id:java.util.UUID):void</text>
+                    <text x='5.000'
+                          y='234.000'>- writeObject(ignored:java.io.ObjectOutputStream):void</text>
                 </g>
             </g>
         </symbol>

@@ -7,7 +7,7 @@
      version='1.1'
      baseProfile='full'
      width='517.000'
-     height='764.000'>
+     height='786.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,7 +118,7 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='139.000'
+                  height='161.000'
                   width='442.000'
                   x='0.000'
                   y='8.000'/>
@@ -130,7 +130,7 @@
                     <rect x='0.000'
                           y='8.000'
                           width='442.000'
-                          height='139.000'
+                          height='161.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='25.000'
@@ -153,17 +153,21 @@
                     <text x='5.000'
                           y='77.000'>+ NameValuePair(entry:java.util.Map.Entry&lt;java.lang.String,? extends V&gt;)</text>
                     <text x='5.000'
-                          y='88.000'>+ newValue(newValue:V):org.tquadrat.foundation.lang.NameValuePair&lt;V&gt;</text>
+                          y='88.000'>+ asEntry():java.util.Map.Entry&lt;java.lang.String,V&gt;</text>
                     <text x='5.000'
-                          y='99.000'>+ toString():java.lang.String</text>
+                          y='99.000'>+ newValue(newValue:V):org.tquadrat.foundation.lang.NameValuePair&lt;V&gt;</text>
                     <text x='5.000'
-                          y='110.000'>+ hashCode():int</text>
+                          y='110.000'>+ toPair():org.tquadrat.foundation.lang.Pair&lt;java.lang.String,V&gt;</text>
                     <text x='5.000'
-                          y='121.000'>+ equals(o:java.lang.Object):boolean</text>
+                          y='121.000'>+ toString():java.lang.String</text>
                     <text x='5.000'
-                          y='132.000'>+ name():java.lang.String</text>
+                          y='132.000'>+ hashCode():int</text>
                     <text x='5.000'
-                          y='143.000'>+ value():V</text>
+                          y='143.000'>+ equals(o:java.lang.Object):boolean</text>
+                    <text x='5.000'
+                          y='154.000'>+ name():java.lang.String</text>
+                    <text x='5.000'
+                          y='165.000'>+ value():V</text>
                 </g>
                 <g transform='translate(417.000 0.000)'>
                     <rect x='0.000'

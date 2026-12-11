@@ -55,13 +55,13 @@ import org.tquadrat.foundation.lang.internal.TimeoutSemaphoreImpl;
  *  {@link #getSemaphore()}
  *  on such an instance, as it may behave unexpectedly.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: AutoSemaphore.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: AutoSemaphore.java 1319 2026-12-04 15:07:41Z tquadrat $
  *  @since 0.25.2
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: AutoSemaphore.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: AutoSemaphore.java 1319 2026-12-04 15:07:41Z tquadrat $" )
 @API( status = STABLE, since = "0.25.2" )
 public sealed interface AutoSemaphore
     permits AutoSemaphoreImpl, TimeoutSemaphoreImpl
@@ -73,14 +73,14 @@ public sealed interface AutoSemaphore
      *  <p>{@summary The definition of a token that holds the permits to be
      *  released when a {@code try-with-resources} block is left.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: AutoSemaphore.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: AutoSemaphore.java 1319 2026-12-04 15:07:41Z tquadrat $
      *  @since 0.25.2
      *
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: AutoSemaphore.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: AutoSemaphore.java 1319 2026-12-04 15:07:41Z tquadrat $" )
     @API( status = STABLE, since = "0.25.2" )
     public sealed interface Token extends AutoCloseable
         permits AutoSemaphoreImpl.TokenImpl, TimeoutSemaphoreImpl.TokenImpl
@@ -95,7 +95,8 @@ public sealed interface AutoSemaphore
         public void close();
 
         /**
-         *  Returns the semaphore that is connected to this token instance.
+         *  <p>{@summary Returns the semaphore that is connected to this token
+         *  instance.}</p>
          *
          *  @return The semaphore.
          */
@@ -241,15 +242,15 @@ public sealed interface AutoSemaphore
     public Token acquireTokenUninterruptibly( final int permits ) throws IllegalArgumentException;
 
     /**
-     *  Returns a reference to the raw semaphore.
+     *  <p>{@summary Returns a reference to the raw semaphore.}</p>
      *
      *  @return The semaphore.
      */
     public Semaphore getSemaphore();
 
     /**
-     *  Creates an {@code AutoSemaphore} instance with the given number of
-     *  permits and non-fair fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits and non-fair fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -259,8 +260,8 @@ public sealed interface AutoSemaphore
     public static AutoSemaphore of( final int permits ) { return new AutoSemaphoreImpl( permits ); }
 
     /**
-     *  Creates an {@code AutoSemaphore} instance with the given number of
-     *  permits and the given fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits and the given fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -272,8 +273,8 @@ public sealed interface AutoSemaphore
     public static AutoSemaphore of( final int permits, final boolean fair ) { return new AutoSemaphoreImpl( permits, fair ); }
 
     /**
-     *  Creates an {@code AutoSemaphore} instance with the given number of
-     *  permits and non-fair fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits and non-fair fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -285,8 +286,8 @@ public sealed interface AutoSemaphore
     public static AutoSemaphore of( final int permits, final Duration duration ) { return new TimeoutSemaphoreImpl( permits, duration ); }
 
     /**
-     *  Creates an {@code AutoSemaphore} instance with the given number of
-     *  permits and the given fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits and the given fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires

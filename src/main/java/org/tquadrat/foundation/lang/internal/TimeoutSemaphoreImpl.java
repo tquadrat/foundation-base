@@ -23,6 +23,11 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
+import java.io.IOException;
+import java.io.NotSerializableException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.ObjectStreamException;
 import java.io.Serial;
 import java.lang.ref.Cleaner;
 import java.lang.ref.Cleaner.Cleanable;
@@ -42,18 +47,18 @@ import org.tquadrat.foundation.lang.AutoLock;
 import org.tquadrat.foundation.lang.AutoSemaphore;
 
 /**
- *  An implementation for
- *  {@link org.tquadrat.foundation.lang.AutoSemaphore}
- *  that allows a timeout for the permits.
+ *  <p>{@summary An implementation for
+ *  {@link AutoSemaphore}
+ *  that allows a timeout for the permits.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $
  *  @since 0.25.2
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.2" )
 public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemaphore
 {
@@ -68,13 +73,12 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
      *  @param  reaperExecutor The reference for the
      *     {@link TimeoutSemaphoreImpl#m_ReaperExecutor}.
      *
-     * @version $Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+     * @version $Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $
      * @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
      * @UMLGraph.link
      * @since 0.25.2
      */
-    @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.2" )
     private record Janitor( ScheduledExecutorService reaperExecutor ) implements Runnable
     {
@@ -91,19 +95,19 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
             reaperExecutor.close();
         }   //  run()
     }
-    //  class Janitor
+    //  record Janitor
 
     /**
      *  <p>{@summary The reaper thread.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $
      *  @since 0.25.2
      *
      *  @UMLGraph.link
      */
-    @SuppressWarnings( {"resource", "NewClassNamingConvention"} )
-    @ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @SuppressWarnings( {"resource"} )
+    @ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.2" )
     private final class Reaper extends TimerTask
     {
@@ -111,7 +115,7 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new instance of {@code Reaper}.
+         *  <p>{@summary {@constructor}}</p>
          */
         public Reaper() { /* Just exists */ }
 
@@ -145,13 +149,13 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
      *  {@code try-with-resources} block is left or the timeout has
      *  expired.}</p>
      *
-     *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+     *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+     *  @version $Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $
      *  @since 0.25.2
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.2" )
     public final class TokenImpl implements AutoSemaphore.Token
     {
@@ -159,18 +163,17 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
         ====** Attributes **===================================================
             \*------------*/
         /**
-         *  The end-of-life for this permit.
+         *  <p>{@summary The end-of-life for this permit.}</p>
          */
         private final Instant m_EndOfLife;
 
         /**
-         *  The id for this permit.
+         *  <p>The id for this permit.</p>
          */
-        @SuppressWarnings( "FieldNamingConvention" )
         private final UUID m_Id;
 
         /**
-         *  The number of permits to release on close.
+         *  {@summary The number of permits to release on close.}
          */
         private final int m_Permits;
 
@@ -178,7 +181,7 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
         ====** Constructors **=================================================
             \*--------------*/
         /**
-         *  Creates a new instance of {@code TokenImpl}.
+         *  <p>{@summary {@constructor}}</p>
          *
          *  @param  permits The number of the acquired permits.
          *  @param  endOfLife   The end-of-life for this permit.
@@ -203,24 +206,27 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
         }   //  close()
 
         /**
-         *  Returns the time for the end-of-life.
+         *  <p>{@summary Returns the time for the end-of-life.}</p>
          *
          *  @return The end-of-life instant.
          */
+        @SuppressWarnings( "PublicMethodNotExposedInInterface" )
         public final Instant getEndOfLife() { return m_EndOfLife; }
 
         /**
-         *  Returns the id of the token.
+         *  <p>{@summary Returns the id of the token.}</p>
          *
          *  @return The id.
          */
+        @SuppressWarnings( "PublicMethodNotExposedInInterface" )
         public final UUID getId() { return m_Id; }
 
         /**
-         *  Returns the number of permits for this token.
+         *  <p>{@summary Returns the number of permits for this token.}</p>
          *
          *  @return The number of permits.
          */
+        @SuppressWarnings( "PublicMethodNotExposedInInterface" )
         public final int getPermits() { return m_Permits; }
 
         /**
@@ -228,6 +234,41 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
          */
         @Override
         public final Semaphore getSemaphore() { return TimeoutSemaphoreImpl.this; }
+
+        /**
+         *  <p>{@summary Prevent deserialisation.}</p>
+         *
+         *  @param  ignored The input stream.
+         *  @throws NotSerializableException    Always.
+         */
+        @SuppressWarnings( "unused" )
+        private void readObject( final ObjectInputStream ignored ) throws IOException
+        {
+            throw new NotSerializableException( getClass().getName() );
+        }   //  readObject()
+
+        /**
+         *  <p>{@summary Prevent deserialisation.}</p>
+         *
+         *  @throws NotSerializableException    Always.
+         */
+        @SuppressWarnings( "unused" )
+        private void readObjectNoData() throws ObjectStreamException
+        {
+            throw new NotSerializableException( getClass().getName() );
+        }   //  readObjectNoData()
+
+        /**
+         *  <p>{@summary Prevent serialisation.}</p>
+         *
+         *  @param  ignored The output stream.
+         *  @throws NotSerializableException    Always.
+         */
+        @SuppressWarnings( "unused" )
+        private void writeObject( final ObjectOutputStream ignored ) throws NotSerializableException
+        {
+            throw new NotSerializableException( getClass().getName() );
+        }   //  writeObject()
     }
     //  class TokenImpl
 
@@ -235,7 +276,8 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The cycle time for the reaper thread in milliseconds: {@value} ms.
+     *  <p>{@summary The cycle time for the reaper thread in milliseconds:
+     *  {@value} ms.}</p>
      */
     public static final long REAPER_CYCLE = 1000L;
 
@@ -251,50 +293,43 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
      *  case this changes.</p>
      */
     @SuppressWarnings( {"unused", "FieldCanBeLocal"} )
-    private final transient Cleanable m_Cleanable;
+    private final Cleanable m_Cleanable;
 
     /**
-     *  The janitor for instances of this class.
+     *  <p>{@summary The janitor for instances of this class.}</p>
      */
     @SuppressWarnings( {"UseOfConcreteClass", "FieldCanBeLocal"} )
-    private final transient Janitor m_Janitor;
+    private final Janitor m_Janitor;
 
     /**
-     *  The lock that guards the access to
-     *  {@link #m_Registry}.
+     *  <p>{@summary The lock that guards the access to
+     *  {@link #m_Registry}.}</p>
      */
-    private final transient AutoLock m_Lock;
+    private final AutoLock m_Lock;
 
     /**
-     *  The timeout duration.
+     *  <p>{@summary The timeout duration.}</p>
      *
      *  @serial
      */
     private final Duration m_Timeout;
 
     /**
-     *  The executor for the reaper.
+     *  <p>{@summary The executor for the reaper.}</p>
      */
-    private final transient ScheduledExecutorService m_ReaperExecutor;
+    private final ScheduledExecutorService m_ReaperExecutor;
 
     /**
-     *  The permit registry.
+     *  <p>{@summary The permit registry.}</p>
      */
-    private final transient Map<UUID,TokenImpl> m_Registry = new LinkedHashMap<>();
+    private final Map<UUID,TokenImpl> m_Registry = new LinkedHashMap<>();
 
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
-     *
-     *  @hidden
-     */
-    @Serial
-    private static final long serialVersionUID = 539879857L;
-
-    /**
-     *  The cleaner that is used for the instances of this class.
+     *  <p>{@summary The cleaner that is used for the instances of this
+     *  class.}</p>
      */
     private static final Cleaner m_Cleaner;
 
@@ -307,8 +342,8 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates an {@code TimeoutSemaphoreImpl} instance with the given number
-     *  of permits, the given timeout duration and non-fair fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits, the given timeout duration and non-fair fairness setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -321,8 +356,9 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     }   //  TimeoutSemaphoreImpl()
 
     /**
-     *  Creates an {@code TimeoutSemaphoreImpl} instance with the given number
-     *  of permits, the given timeout duration and the given fairness setting.
+     *  <p>{@summary Creates an {@class} instance with the given number of
+     *  permits, the given timeout duration and the given fairness
+     *  setting.}</p>
      *
      *  @param  permits The initial number of permits available. This value may
      *      be negative, in which case releases must occur before any acquires
@@ -350,7 +386,6 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     /**
      *  {@inheritDoc}
      */
-    @SuppressWarnings( "ReturnOfInnerClass" )
     @Override
     public final Token acquireToken( final int permits ) throws InterruptedException, IllegalArgumentException
     {
@@ -364,7 +399,6 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     /**
      *  {@inheritDoc}
      */
-    @SuppressWarnings( "ReturnOfInnerClass" )
     @Override
     public final Token acquireTokenUninterruptibly( final int permits ) throws IllegalArgumentException
     {
@@ -376,7 +410,7 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     }   //  acquireTokenUninterruptibly()
 
     /**
-     *  Creates a token and adds to the registry.
+     *  <p>{@summary Creates a token and adds to the registry.}</p>
      *
      *  @param  permits The number of permits to acquire.
      *  @return The new token.
@@ -398,8 +432,31 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
     public final Semaphore getSemaphore() { return this; }
 
     /**
-     *  Registers the janitor that is doing the housekeeping on garbage
-     *  collection.
+     *  <p>{@summary Prevent deserialisation.}</p>
+     *
+     *  @param  ignored The input stream.
+     *  @throws NotSerializableException    Always.
+     */
+    @Serial
+    private void readObject( final ObjectInputStream ignored ) throws IOException
+    {
+        throw new NotSerializableException( getClass().getName() );
+    }   //  readObject()
+
+    /**
+     *  <p>{@summary Prevent deserialisation.}</p>
+     *
+     *  @throws NotSerializableException    Always.
+     */
+    @Serial
+    private void readObjectNoData() throws ObjectStreamException
+    {
+        throw new NotSerializableException( getClass().getName() );
+    }   //  readObjectNoData()
+
+    /**
+     *  <p>{@summary Registers the janitor that is doing the housekeeping on
+     *  garbage collection.}</p>
      *
      *  @param  janitor The janitor.
      *  @return The
@@ -429,6 +486,18 @@ public final class TimeoutSemaphoreImpl extends Semaphore implements AutoSemapho
         m_Lock.execute( () -> m_Registry.remove( id ) )
             .ifPresent( token -> release( token.getPermits() ) );
     }   //  release()
+
+    /**
+     *  <p>{@summary Prevent serialisation.}</p>
+     *
+     *  @param  ignored The output stream.
+     *  @throws NotSerializableException    Always.
+     */
+    @Serial
+    private void writeObject( final ObjectOutputStream ignored ) throws NotSerializableException
+    {
+        throw new NotSerializableException( getClass().getName() );
+    }   //  writeObject()
 }
 //  class TimeoutSemaphoreImpl
 

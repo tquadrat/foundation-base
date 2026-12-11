@@ -18,13 +18,12 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.Objects.checkIndex;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -36,15 +35,31 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link org.tquadrat.foundation.lang.Objects#checkIndex(int, int)}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestCheckIndex.java 1084 2024-01-03 15:31:20Z tquadrat $
+ *  @version $Id: TestCheckIndex.java 1314 2026-12-01 14:29:21Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestCheckIndex.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCheckIndex.java 1314 2026-12-01 14:29:21Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestCheckIndex" )
 public class TestCheckIndex extends TestBaseClass
 {
        /*---------*\
     ====** Methods **==========================================================
        \*---------*/
+    /**
+     *  Test method for
+     *  {@link org.tquadrat.foundation.lang.Objects#checkIndex(int,int)}.<br>
+     */
+    @Test
+    final void testCheckIndex()
+    {
+        skipThreadTest();
+
+        final var index = 0;
+        final var length = 0;
+
+        assertThrows( IndexOutOfBoundsException.class, () -> java.util.Objects.checkIndex( index, length ) );
+        assertThrows( IllegalArgumentException.class, () -> checkIndex( index, length ) );
+    }   //  testCheckIndex()
+
     /**
      *  Test method for
      *  {@link org.tquadrat.foundation.lang.Objects#checkIndex(int,int)}.<br>
@@ -64,18 +79,7 @@ public class TestCheckIndex extends TestBaseClass
 
         if( (index < 0) || (index >= length) || (length < 0) )
         {
-            final Class<? extends Throwable> expectedException = IndexOutOfBoundsException.class;
-            try
-            {
-                checkIndex( index, length );
-                fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-            }
-            catch( final AssertionError e ) { throw e; }
-            catch( final Throwable t )
-            {
-                final var isExpectedException = expectedException.isInstance( t );
-                assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            }
+            assertThrows( IllegalArgumentException.class, () -> checkIndex( index, length ) );
         }
         else
         {

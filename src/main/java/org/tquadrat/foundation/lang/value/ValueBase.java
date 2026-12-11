@@ -46,7 +46,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  it returns {@false}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValueBase.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @version $Id: ValueBase.java 1336 2026-12-11 19:59:29Z tquadrat $
  *  @since 0.25.1
  *
  *  @param  <D> The dimension.
@@ -55,7 +55,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: ValueBase.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueBase.java 1336 2026-12-11 19:59:29Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public abstract non-sealed class ValueBase<D extends Dimension, I extends DimensionedValue<D>> implements DimensionedValue<D>
 {
@@ -125,7 +125,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     }   //  ValueBase()
 
     /**
-     *  Creates a new {@code ValueBase} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  unit   The unit.
      *  @param  value   The value; it must be possible to parse the given
@@ -141,7 +141,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     }   //  ValueBase()
 
     /**
-     *  Creates a new {@code ValueBase} instance.
+     *  <p>{@summary {@constructor}}</p>
      *
      *  @param  <N> The type of {@code value}.
      *  @param  unit   The unit.
@@ -244,7 +244,15 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      *  {@inheritDoc}
      */
     @Override
-    public final void setUnit( final D dimension ) { m_Unit = requireNonNullArgument( dimension, "dimension" ); }
+    public final I setUnit( final D dimension )
+    {
+        m_Unit = requireNonNullArgument( dimension, "dimension" );
+        @SuppressWarnings( "unchecked" )
+        final var retValue = (I) this;
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  setUnit()
 
     /**
      *  {@inheritDoc}

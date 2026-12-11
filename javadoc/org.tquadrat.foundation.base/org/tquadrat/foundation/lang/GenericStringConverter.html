@@ -25,7 +25,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -104,21 +104,21 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: GenericStringConverter.java 1078 2023-10-19 14:39:47Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: GenericStringConverter.java 1313 2026-12-01 08:46:42Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.6")
 </span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-45">GenericStringConverter</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="StringConverter.html" title="interface in org.tquadrat.foundation.lang">StringConverter</a>&lt;T&gt;</span></div>
-<div class="block">This implementation of
+<div class="block"><p>This implementation of
 <a href="StringConverter.html" title="interface in org.tquadrat.foundation.lang"><code>StringConverter</code></a>
 allows to create an instance of <code>StringConverter</code> for an arbitrary
-type on the fly.</div>
+type on the fly.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: GenericStringConverter.java 1078 2023-10-19 14:39:47Z tquadrat $</dd>
+<dd>$Id: GenericStringConverter.java 1313 2026-12-01 08:46:42Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.0.6</dd>
 <dt>See Also:</dt>
@@ -185,14 +185,15 @@ type on the fly.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.function.Function)" class="member-name-link">GenericStringConverter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>GenericStringConverter</code> instance that uses
+<div class="block">Creates a new <code>GenericStringConverter</code> instance that
+uses
 <a href="Stringer.html#DEFAULT_STRINGER"><code>Stringer.DEFAULT_STRINGER</code></a>
 to convert an object of type <code>T</code> to a String.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.function.Function,org.tquadrat.foundation.lang.Stringer)" class="member-name-link">GenericStringConverter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser,
  <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;stringer)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates a new <code>GenericStringConverter</code> instance.</div>
+<div class="block">Creates a new instance of <code>GenericStringConverter</code>.</div>
 </div>
 </div>
 </section>
@@ -240,7 +241,7 @@ to convert an object of type <code>T</code> to a String.</div>
 <h3>m_Parser</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-57">m_Parser</a></span></div>
-<div class="block">The parser.</div>
+<div class="block"><p>The parser.</p></div>
 </div>
 </section>
 </li>
@@ -249,7 +250,7 @@ to convert an object of type <code>T</code> to a String.</div>
 <h3>m_Stringer</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-64">m_Stringer</a></span></div>
-<div class="block">The stringer.</div>
+<div class="block"><p>The stringer.</p></div>
 </div>
 </section>
 </li>
@@ -265,9 +266,9 @@ to convert an object of type <code>T</code> to a String.</div>
 <section class="detail" id="&lt;init&gt;(java.util.function.Function,org.tquadrat.foundation.lang.Stringer)">
 <h3>GenericStringConverter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-88">GenericStringConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-89">GenericStringConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser,
  <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;stringer)</span></div>
-<div class="block">Creates a new <code>GenericStringConverter</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>GenericStringConverter</code>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>parser</code> - The function that translates a String to an object of
@@ -282,10 +283,11 @@ to convert an object of type <code>T</code> to a String.</div>
 <section class="detail" id="&lt;init&gt;(java.util.function.Function)">
 <h3>GenericStringConverter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-103">GenericStringConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser)</span></div>
-<div class="block">Creates a new <code>GenericStringConverter</code> instance that uses
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-105">GenericStringConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>, <a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&gt;&nbsp;parser)</span></div>
+<div class="block"><p>Creates a new <code>GenericStringConverter</code> instance that
+uses
 <a href="Stringer.html#DEFAULT_STRINGER"><code>Stringer.DEFAULT_STRINGER</code></a>
-to convert an object of type <code>T</code> to a String.</div>
+to convert an object of type <code>T</code> to a String.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>parser</code> - The function that translates a String to an object of
@@ -306,7 +308,7 @@ to convert an object of type <code>T</code> to a String.</div>
 <section class="detail" id="fromString(java.lang.CharSequence)">
 <h3>fromString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in GenericStringConverter">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-115">fromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;source)</span>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in GenericStringConverter">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-117">fromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;source)</span>
                    throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block">Converts the given String to an object instance.</div>
 <dl class="notes">
@@ -329,7 +331,7 @@ to convert an object of type <code>T</code> to a String.</div>
 <section class="detail" id="toString(T)">
 <h3 id="toString(java.lang.Object)">toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-127">toString</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&nbsp;source)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/GenericStringConverter.html#line-129">toString</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in GenericStringConverter">T</a>&nbsp;source)</span></div>
 <div class="block">Converts the given object instance to a String.</div>
 <dl class="notes">
 <dt>Specified by:</dt>

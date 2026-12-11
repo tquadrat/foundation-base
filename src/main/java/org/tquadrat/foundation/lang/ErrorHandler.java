@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2020 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -23,22 +23,22 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  This is a
+ *  <p>{@summary This is a
  *  {@link FunctionalInterface}
  *  meant to process a given error code and to throw an exception based on
- *  that, or to cause some side effects.
+ *  that, or to cause some side effects.}</p>
  *
  *  @param  <C> The type of the error code.
  *
- *  @extauthor Thomas Thrien-thomas.thrien@tquadrat.org
- *  @version $Id: ErrorHandler.java 1025 2022-03-11 16:26:00Z tquadrat $
+ *  @author Thomas Thrien-thomas.thrien@tquadrat.org
+ *  @version $Id: ErrorHandler.java 1313 2026-12-01 08:46:42Z tquadrat $
  *  @since 0.1.0
  *
  *  @see Status
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: ErrorHandler.java 1025 2022-03-11 16:26:00Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ErrorHandler.java 1313 2026-12-01 08:46:42Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 @FunctionalInterface
 public interface ErrorHandler<C>
@@ -47,7 +47,7 @@ public interface ErrorHandler<C>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Handle the given error and act accordingly.
+     *  <p>{@summary Handle the given error and act accordingly.}</p>
      *
      *  @param  errorCode The error code.
      *  @return The exception that was determined based on the given error

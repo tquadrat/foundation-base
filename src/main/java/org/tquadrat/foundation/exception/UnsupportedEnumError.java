@@ -17,10 +17,9 @@
 
 package org.tquadrat.foundation.exception;
 
-import static java.lang.String.format;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 
 import java.io.Serial;
 
@@ -34,23 +33,15 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  {@code switch} statement that uses an {@code enum} type as selector.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: UnsupportedEnumError.java 1293 2026-10-16 13:12:15Z tquadrat $
+ *  @version $Id: UnsupportedEnumError.java 1305 2026-11-25 13:51:50Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: UnsupportedEnumError.java 1293 2026-10-16 13:12:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: UnsupportedEnumError.java 1305 2026-11-25 13:51:50Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public final class UnsupportedEnumError extends Error
 {
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-    /**
-     *  The message text.
-     */
-    private static final String MSG_UnsupportedEnum = "The value '%2$s' of enum class '%1$s' is not supported";
-
         /*------------------------*\
     ====** Static Initialisations **===========================================
         \*------------------------*/
@@ -71,20 +62,24 @@ public final class UnsupportedEnumError extends Error
      *  @param <T>  The type of the enum.
      *  @param  value   The unsupported value.
      */
+    @SuppressWarnings( "unchecked" )
     public <T extends Enum<T>> UnsupportedEnumError( final T value )
     {
-        super( format( MSG_UnsupportedEnum, requireNonNullArgument( value, "value" ).getClass().getName(), value.name() ) );
+        this( (Class<T>) requireNonNullArgument( value, "value" ).getClass(), value.name() );
     }   //  UnsupportedEnumError()
 
     /**
      *  <p>{@summary {@constructor}}</p>
      *
      *  @param  type    The class of the enum.
-     *  @param  value   The unsupported value.
+     *  @param  value   The name of the unsupported value; see
+     *      {@link Enum#name()}.
      */
     public UnsupportedEnumError( final Class<? extends Enum<?>> type, final String value )
     {
-        super( format( MSG_UnsupportedEnum, requireNonNullArgument( type, "type" ).getName(), requireNotEmptyArgument( value, "value" ) ) );
+        super( """
+            The value "%2$s" of enum class "%1$s" is not supported\
+            """.formatted( requireNonNullArgument( type, "type" ).getName(), requireNotBlankArgument( value, "value" ) ) );
     }   //  UnsupportedEnumError()
 }
 //  class UnsupportedEnumError

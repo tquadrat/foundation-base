@@ -15,14 +15,16 @@
 <meta name="keywords" content="m_Timeout">
 <meta name="keywords" content="m_ReaperExecutor">
 <meta name="keywords" content="m_Registry">
-<meta name="keywords" content="serialVersionUID">
 <meta name="keywords" content="m_Cleaner">
 <meta name="keywords" content="acquireToken()">
 <meta name="keywords" content="acquireTokenUninterruptibly()">
 <meta name="keywords" content="createToken()">
 <meta name="keywords" content="getSemaphore()">
+<meta name="keywords" content="readObject()">
+<meta name="keywords" content="readObjectNoData()">
 <meta name="keywords" content="registerJanitor()">
 <meta name="keywords" content="release()">
+<meta name="keywords" content="writeObject()">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/jquery-ui.min.css">
 <link rel="stylesheet" type="text/css" href="../../../../../../resource-files/stylesheet.css">
 <script type="text/javascript" src="../../../../../../script-files/script.js"></script>
@@ -35,7 +37,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -100,8 +102,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#acquireTokenUninterruptibly(int)" tabindex="0">acquireTokenUninterruptibly(int)</a></li>
 <li><a href="#createToken(int)" tabindex="0">createToken(int)</a></li>
 <li><a href="#getSemaphore()" tabindex="0">getSemaphore()</a></li>
+<li><a href="#readObject(java.io.ObjectInputStream)" tabindex="0">readObject(ObjectInputStream)</a></li>
+<li><a href="#readObjectNoData()" tabindex="0">readObjectNoData()</a></li>
 <li><a href="#registerJanitor(java.lang.Runnable)" tabindex="0">registerJanitor(Runnable)</a></li>
 <li><a href="#release(java.util.UUID)" tabindex="0">release(UUID)</a></li>
+<li><a href="#writeObject(java.io.ObjectOutputStream)" tabindex="0">writeObject(ObjectOutputStream)</a></li>
 </ol>
 </li>
 </ol>
@@ -123,20 +128,20 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.2")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-55">TimeoutSemaphoreImpl</a></span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-60">TimeoutSemaphoreImpl</a></span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a>
 implements <a href="../AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></span></div>
-<div class="block">An implementation for
+<div class="block"><p>An implementation for
 <a href="../AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang"><code>AutoSemaphore</code></a>
-that allows a timeout for the permits.</div>
+that allows a timeout for the permits.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: TimeoutSemaphoreImpl.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: TimeoutSemaphoreImpl.java 1319 2026-12-04 15:07:41Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.25.2</dd>
 <dt>See Also:</dt>
@@ -221,7 +226,8 @@ for this instance.</div>
 <div class="col-first odd-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.html" title="class or interface in java.lang.ref" class="external-link">Cleaner</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#m_Cleaner" class="member-name-link">m_Cleaner</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The cleaner that is used for the instances of this class.</div>
+<div class="block">The cleaner that is used for the instances of this
+class.</div>
 </div>
 <div class="col-first even-row-color"><code>private final <a href="TimeoutSemaphoreImpl.Janitor.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.Janitor</a></code></div>
 <div class="col-second even-row-color"><code><a href="#m_Janitor" class="member-name-link">m_Janitor</a></code></div>
@@ -252,7 +258,8 @@ for this instance.</div>
 <div class="col-first odd-row-color"><code>static final long</code></div>
 <div class="col-second odd-row-color"><code><a href="#REAPER_CYCLE" class="member-name-link">REAPER_CYCLE</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The cycle time for the reaper thread in milliseconds: 1000L ms.</div>
+<div class="block">The cycle time for the reaper thread in milliseconds:
+1000L ms.</div>
 </div>
 </div>
 </section>
@@ -269,14 +276,15 @@ for this instance.</div>
  boolean&nbsp;fair,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;timeout)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number
-of permits, the given timeout duration and the given fairness setting.</div>
+<div class="block">Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number of
+permits, the given timeout duration and the given fairness
+setting.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(int,java.time.Duration)" class="member-name-link">TimeoutSemaphoreImpl</a><wbr>(int&nbsp;permits,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;timeout)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number
-of permits, the given timeout duration and non-fair fairness setting.</div>
+<div class="block">Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number of
+permits, the given timeout duration and non-fair fairness setting.</div>
 </div>
 </div>
 </section>
@@ -318,17 +326,32 @@ used for <code>try-with-resources</code>.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a reference to the raw semaphore.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readObject(java.io.ObjectInputStream)" class="member-name-link">readObject</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectInputStream.html" title="class or interface in java.io" class="external-link">ObjectInputStream</a>&nbsp;ignored)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Prevent deserialisation.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readObjectNoData()" class="member-name-link">readObjectNoData</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Prevent deserialisation.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link">Cleaner.Cleanable</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#registerJanitor(java.lang.Runnable)" class="member-name-link">registerJanitor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;janitor)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Registers the janitor that is doing the housekeeping on garbage
-collection.</div>
+<div class="block">Registers the janitor that is doing the housekeeping on
+garbage collection.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#release(java.util.UUID)" class="member-name-link">release</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;id)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Releases the number of permits associated with the token
 with the given id, returning them to the semaphore.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeObject(java.io.ObjectOutputStream)" class="member-name-link">writeObject</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectOutputStream.html" title="class or interface in java.io" class="external-link">ObjectOutputStream</a>&nbsp;ignored)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Prevent serialisation.</div>
 </div>
 </div>
 </div>
@@ -357,8 +380,9 @@ with the given id, returning them to the semaphore.</div>
 <section class="detail" id="REAPER_CYCLE">
 <h3>REAPER_CYCLE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-240">REAPER_CYCLE</a></span></div>
-<div class="block">The cycle time for the reaper thread in milliseconds: 1000L ms.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-282">REAPER_CYCLE</a></span></div>
+<div class="block"><p>The cycle time for the reaper thread in milliseconds:
+1000L ms.</p></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -374,7 +398,7 @@ with the given id, returning them to the semaphore.</div>
 <section class="detail" id="m_Cleanable">
 <h3>m_Cleanable</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final transient</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link">Cleaner.Cleanable</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-253">m_Cleanable</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link">Cleaner.Cleanable</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-295">m_Cleanable</a></span></div>
 <div class="block"><p>The
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link"><code>Cleaner.Cleanable</code></a>
 for this instance. As instances of this class does not support
@@ -388,8 +412,8 @@ case this changes.</p></div>
 <section class="detail" id="m_Janitor">
 <h3>m_Janitor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final transient</span>&nbsp;<span class="return-type"><a href="TimeoutSemaphoreImpl.Janitor.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.Janitor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-259">m_Janitor</a></span></div>
-<div class="block">The janitor for instances of this class.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="TimeoutSemaphoreImpl.Janitor.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.Janitor</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-301">m_Janitor</a></span></div>
+<div class="block"><p>The janitor for instances of this class.</p></div>
 </div>
 </section>
 </li>
@@ -397,9 +421,9 @@ case this changes.</p></div>
 <section class="detail" id="m_Lock">
 <h3>m_Lock</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final transient</span>&nbsp;<span class="return-type"><a href="../AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-266">m_Lock</a></span></div>
-<div class="block">The lock that guards the access to
-<a href="#m_Registry"><code>m_Registry</code></a>.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-308">m_Lock</a></span></div>
+<div class="block"><p>The lock that guards the access to
+<a href="#m_Registry"><code>m_Registry</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -407,8 +431,8 @@ case this changes.</p></div>
 <section class="detail" id="m_Timeout">
 <h3>m_Timeout</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-273">m_Timeout</a></span></div>
-<div class="block">The timeout duration.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-315">m_Timeout</a></span></div>
+<div class="block"><p>The timeout duration.</p></div>
 </div>
 </section>
 </li>
@@ -416,8 +440,8 @@ case this changes.</p></div>
 <section class="detail" id="m_ReaperExecutor">
 <h3>m_ReaperExecutor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final transient</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ScheduledExecutorService.html" title="class or interface in java.util.concurrent" class="external-link">ScheduledExecutorService</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-278">m_ReaperExecutor</a></span></div>
-<div class="block">The executor for the reaper.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ScheduledExecutorService.html" title="class or interface in java.util.concurrent" class="external-link">ScheduledExecutorService</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-320">m_ReaperExecutor</a></span></div>
+<div class="block"><p>The executor for the reaper.</p></div>
 </div>
 </section>
 </li>
@@ -425,8 +449,8 @@ case this changes.</p></div>
 <section class="detail" id="m_Registry">
 <h3>m_Registry</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final transient</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>, <a href="TimeoutSemaphoreImpl.TokenImpl.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.TokenImpl</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-283">m_Registry</a></span></div>
-<div class="block">The permit registry.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>, <a href="TimeoutSemaphoreImpl.TokenImpl.html" title="class in org.tquadrat.foundation.lang.internal">TimeoutSemaphoreImpl.TokenImpl</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-325">m_Registry</a></span></div>
+<div class="block"><p>The permit registry.</p></div>
 </div>
 </section>
 </li>
@@ -434,8 +458,9 @@ case this changes.</p></div>
 <section class="detail" id="m_Cleaner">
 <h3>m_Cleaner</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.html" title="class or interface in java.lang.ref" class="external-link">Cleaner</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-299">m_Cleaner</a></span></div>
-<div class="block">The cleaner that is used for the instances of this class.</div>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.html" title="class or interface in java.lang.ref" class="external-link">Cleaner</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-334">m_Cleaner</a></span></div>
+<div class="block"><p>The cleaner that is used for the instances of this
+class.</p></div>
 </div>
 </section>
 </li>
@@ -451,10 +476,10 @@ case this changes.</p></div>
 <section class="detail" id="&lt;init&gt;(int,java.time.Duration)">
 <h3>TimeoutSemaphoreImpl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-318">TimeoutSemaphoreImpl</a></span><wbr><span class="parameters">(int&nbsp;permits,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-353">TimeoutSemaphoreImpl</a></span><wbr><span class="parameters">(int&nbsp;permits,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;timeout)</span></div>
-<div class="block">Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number
-of permits, the given timeout duration and non-fair fairness setting.</div>
+<div class="block"><p>Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number of
+permits, the given timeout duration and non-fair fairness setting.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The initial number of permits available. This value may
@@ -469,11 +494,12 @@ of permits, the given timeout duration and non-fair fairness setting.</div>
 <section class="detail" id="&lt;init&gt;(int,boolean,java.time.Duration)">
 <h3>TimeoutSemaphoreImpl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-334">TimeoutSemaphoreImpl</a></span><wbr><span class="parameters">(int&nbsp;permits,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-370">TimeoutSemaphoreImpl</a></span><wbr><span class="parameters">(int&nbsp;permits,
  boolean&nbsp;fair,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a>&nbsp;timeout)</span></div>
-<div class="block">Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number
-of permits, the given timeout duration and the given fairness setting.</div>
+<div class="block"><p>Creates an <code>TimeoutSemaphoreImpl</code> instance with the given number of
+permits, the given timeout duration and the given fairness
+setting.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The initial number of permits available. This value may
@@ -498,7 +524,7 @@ of permits, the given timeout duration and the given fairness setting.</div>
 <section class="detail" id="acquireToken(int)">
 <h3>acquireToken</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-353">acquireToken</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-389">acquireToken</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
                                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/InterruptedException.html" title="class or interface in java.lang" class="external-link">InterruptedException</a>,
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Acquires the given number of permits from this semaphore,
@@ -556,7 +582,7 @@ available by a call to
 <section class="detail" id="acquireTokenUninterruptibly(int)">
 <h3>acquireTokenUninterruptibly</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-367">acquireTokenUninterruptibly</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-402">acquireTokenUninterruptibly</a></span><wbr><span class="parameters">(int&nbsp;permits)</span>
                                                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Acquires the given number of permits from this semaphore,
 blocking until all are available, and returns a token object that is
@@ -595,8 +621,8 @@ from this method its interrupt status will be set.</div>
 <section class="detail" id="createToken(int)">
 <h3>createToken</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-384">createToken</a></span><wbr><span class="parameters">(int&nbsp;permits)</span></div>
-<div class="block">Creates a token and adds to the registry.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../AutoSemaphore.Token.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore.Token</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-418">createToken</a></span><wbr><span class="parameters">(int&nbsp;permits)</span></div>
+<div class="block"><p>Creates a token and adds to the registry.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>permits</code> - The number of permits to acquire.</dd>
@@ -610,8 +636,8 @@ from this method its interrupt status will be set.</div>
 <section class="detail" id="getSemaphore()">
 <h3>getSemaphore</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-397">getSemaphore</a></span>()</div>
-<div class="block">Returns a reference to the raw semaphore.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/Semaphore.html" title="class or interface in java.util.concurrent" class="external-link">Semaphore</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-431">getSemaphore</a></span>()</div>
+<div class="block"><p>Returns a reference to the raw semaphore.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../AutoSemaphore.html#getSemaphore()">getSemaphore</a></code>&nbsp;in interface&nbsp;<code><a href="../AutoSemaphore.html" title="interface in org.tquadrat.foundation.lang">AutoSemaphore</a></code></dd>
@@ -622,12 +648,44 @@ from this method its interrupt status will be set.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="readObject(java.io.ObjectInputStream)">
+<h3>readObject</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-440">readObject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectInputStream.html" title="class or interface in java.io" class="external-link">ObjectInputStream</a>&nbsp;ignored)</span>
+                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block"><p>Prevent deserialisation.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ignored</code> - The input stream.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="readObjectNoData()">
+<h3>readObjectNoData</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-451">readObjectNoData</a></span>()
+                       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectStreamException.html" title="class or interface in java.io" class="external-link">ObjectStreamException</a></span></div>
+<div class="block"><p>Prevent deserialisation.</p></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectStreamException.html" title="class or interface in java.io" class="external-link">ObjectStreamException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="registerJanitor(java.lang.Runnable)">
 <h3>registerJanitor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link">Cleaner.Cleanable</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-409">registerJanitor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;janitor)</span></div>
-<div class="block">Registers the janitor that is doing the housekeeping on garbage
-collection.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/Cleaner.Cleanable.html" title="class or interface in java.lang.ref" class="external-link">Cleaner.Cleanable</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-466">registerJanitor</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;janitor)</span></div>
+<div class="block"><p>Registers the janitor that is doing the housekeeping on
+garbage collection.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>janitor</code> - The janitor.</dd>
@@ -643,7 +701,7 @@ collection.</div>
 <section class="detail" id="release(java.util.UUID)">
 <h3>release</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-426">release</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;id)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-483">release</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;id)</span></div>
 <div class="block"><p>Releases the number of permits associated with the token
 with the given id, returning them to the semaphore.</p>
 <p>Releases that number of permits, increasing the number of available
@@ -652,6 +710,22 @@ permits by that amount.</p>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - The id of the token.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeObject(java.io.ObjectOutputStream)">
+<h3>writeObject</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/TimeoutSemaphoreImpl.html#line-496">writeObject</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/ObjectOutputStream.html" title="class or interface in java.io" class="external-link">ObjectOutputStream</a>&nbsp;ignored)</span>
+                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></span></div>
+<div class="block"><p>Prevent serialisation.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>ignored</code> - The output stream.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/NotSerializableException.html" title="class or interface in java.io" class="external-link">NotSerializableException</a></code> - Always.</dd>
 </dl>
 </div>
 </section>

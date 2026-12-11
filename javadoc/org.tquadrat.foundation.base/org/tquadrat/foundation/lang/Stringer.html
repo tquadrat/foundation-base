@@ -35,7 +35,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-11-24T01:11:20.033988285Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -115,11 +115,11 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Stringer.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Stringer.java 1316 2026-12-03 08:03:00Z tquadrat $")
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-102">Stringer</a>&lt;T&gt;</span></div>
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-103">Stringer</a>&lt;T&gt;</span></div>
 <div class="block"><p>This interface defines a method to compose a String
 representation from arbitrary objects.</p>
 <p>It will also provide several convenience implementations for the
@@ -156,7 +156,8 @@ for instances of
 provides a sufficient implementation of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link"><code>Object.toString()</code></a>)</li>
 </ul>
-<p>There are no explicit stringers for the classes from the <code>java.time</code>
+<p>There are no explicit stringers for the classes from the
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/package-summary.html" class="external-link"><code>java.time</code></a>
 package as instances of these classes have sufficient implementations of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link"><code>Object.toString()</code></a>
 and are therefore already well covered by
@@ -177,10 +178,11 @@ and are therefore already well covered by
     <code>null</code> for a <code>null</code> argument.</li>
     </ul>
   </dd>
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Stringer.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: Stringer.java 1316 2026-12-03 08:03:00Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 <dt>See Also:</dt>
@@ -270,9 +272,7 @@ for instances of
 implementation that calls
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format( "%s", o )</code></a>
 for an object <code>o</code> if that implements the interface
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>,
-otherwise it delegates to
-<a href="Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a><wbr>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#OBJECTCLASS_STRINGER" class="member-name-link">OBJECTCLASS_STRINGER</a></code></div>
@@ -348,7 +348,8 @@ if the given <code>value</code> is <code>null</code>.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static &lt;A&gt;&nbsp;<a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a><wbr>&lt;A&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#wrapFunction(java.util.function.Function)" class="member-name-link">wrapFunction</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super A, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;function)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Wraps a function that returns a String to an argument stringer.</div>
+<div class="block">Wraps a function that returns a String to an argument
+stringer.</div>
 </div>
 </div>
 </div>
@@ -370,7 +371,7 @@ if the given <code>value</code> is <code>null</code>.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-119">BASE_STRINGER</a></span></div>
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-120">BASE_STRINGER</a></span></div>
 <div class="block"><p>An implementation of
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 that produces an output that looks like that from the default
@@ -387,7 +388,7 @@ it returns</p>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;byte[]&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-131">BYTEARRAY_STRINGER</a></span></div>
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;byte[]&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-132">BYTEARRAY_STRINGER</a></span></div>
 <div class="block"><p>An implementation of
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for <code>byte</code> arrays.</p>
@@ -404,11 +405,11 @@ argument.</p></div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-140">CLASS_STRINGER</a></span></div>
-<div class="block">An implementation of
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-141">CLASS_STRINGER</a></span></div>
+<div class="block"><p>An implementation of
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for instances of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link"><code>Class</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link"><code>Class</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -418,11 +419,11 @@ for instances of
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-149">DEFAULT_STRINGER</a></span></div>
-<div class="block">A generic
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-150">DEFAULT_STRINGER</a></span></div>
+<div class="block"><p>A generic
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 implementation that delegates to
-<a href="Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</div>
+<a href="Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -432,11 +433,11 @@ implementation that delegates to
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-158">FILEOBJECT_STRINGER</a></span></div>
-<div class="block">An implementation of
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-159">FILEOBJECT_STRINGER</a></span></div>
+<div class="block"><p>An implementation of
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for instances of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link"><code>File</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link"><code>File</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -446,15 +447,15 @@ for instances of
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-173">OBJECT_STRINGER</a></span></div>
-<div class="block">A
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-174">OBJECT_STRINGER</a></span></div>
+<div class="block"><p>A
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 implementation that calls
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html#format(java.lang.String,java.lang.Object...)" title="class or interface in java.lang" class="external-link"><code>String.format( "%s", o )</code></a>
 for an object <code>o</code> if that implements the interface
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>,
-otherwise it delegates to
-<a href="Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link"><code>Formattable</code></a>.
+Otherwise this implementation delegates to
+<a href="Objects.html#toString(java.lang.Object)"><code>Objects.toString(Object)</code></a>.</p></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -472,11 +473,11 @@ otherwise it delegates to
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-182">OBJECTCLASS_STRINGER</a></span></div>
-<div class="block">An implementation of
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-183">OBJECTCLASS_STRINGER</a></span></div>
+<div class="block"><p>An implementation of
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 that returns the name of the object's class instead of a representation
-of the object's value.</div>
+of the object's value.</p></div>
 </div>
 </section>
 </li>
@@ -486,7 +487,7 @@ of the object's value.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;?&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-195">OPTIONAL_STRINGER</a></span></div>
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;?&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-196">OPTIONAL_STRINGER</a></span></div>
 <div class="block"><p>An implementation of
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for instances of
@@ -504,11 +505,11 @@ with the value of the <code>Optional</code> and the text
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-204">STRING_STRINGER</a></span></div>
-<div class="block">An implementation for
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-205">STRING_STRINGER</a></span></div>
+<div class="block"><p>An implementation for
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for instances of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -518,11 +519,11 @@ for instances of
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-213">URL_STRINGER</a></span></div>
-<div class="block">An implementation for
+</span><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-214">URL_STRINGER</a></span></div>
+<div class="block"><p>An implementation for
 <a href="Stringer.html" title="interface in org.tquadrat.foundation.lang"><code>Stringer</code></a>
 for instances of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link"><code>URL</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link"><code>URL</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -540,9 +541,9 @@ for instances of
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-227">asFunction</a></span><wbr><span class="parameters">(<a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super A&gt;&nbsp;stringer)</span></div>
-<div class="block">Returns the given <code>Stringer</code> as an instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link"><code>Function</code></a>.</div>
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-228">asFunction</a></span><wbr><span class="parameters">(<a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;? super A&gt;&nbsp;stringer)</span></div>
+<div class="block"><p>Returns the given <code>Stringer</code> as an instance of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link"><code>Function</code></a>.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="asFunction(org.tquadrat.foundation.lang.Stringer)-type-param-A"><code>A</code> - The type of the input for the stringer.</span></dd>
@@ -560,7 +561,7 @@ for instances of
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;A&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-254">fromStringConverter</a></span><wbr><span class="parameters">(<a href="StringConverter.html" title="interface in org.tquadrat.foundation.lang">StringConverter</a>&lt;? super A&gt;&nbsp;stringConverter)</span></div>
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;A&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-255">fromStringConverter</a></span><wbr><span class="parameters">(<a href="StringConverter.html" title="interface in org.tquadrat.foundation.lang">StringConverter</a>&lt;? super A&gt;&nbsp;stringConverter)</span></div>
 <div class="block"><p>Creates a <code>Stringer</code> for the given instance of
 <a href="StringConverter.html" title="interface in org.tquadrat.foundation.lang"><code>StringConverter</code></a>.</p>
 <p>A String converter cannot be used directly as a <code>Stringer</code>
@@ -571,7 +572,7 @@ method will never return <code>null</code> (in case the argument is
 <a href="CommonConstants.html#NULL_STRING"><code>NULL_STRING</code></a>),
 while
 <a href="StringConverter.html#toString(T)"><code>StringConverter.toString()</code></a>
-returns <code>null</code> for a <code>null</code> argument.</div>
+returns <code>null</code> for a <code>null</code> argument.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="fromStringConverter(org.tquadrat.foundation.lang.StringConverter)-type-param-A"><code>A</code> - The type of the input for the stringer.</span></dd>
@@ -589,9 +590,9 @@ returns <code>null</code> for a <code>null</code> argument.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="#type-param-T" title="type parameter in Stringer">T</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-270">toFunction</a></span>()</div>
-<div class="block">Returns this <code>Stringer</code> instance as an instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link"><code>Function</code></a>.</div>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="#type-param-T" title="type parameter in Stringer">T</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-271">toFunction</a></span>()</div>
+<div class="block"><p>Returns this <code>Stringer</code> instance as an instance of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link"><code>Function</code></a>.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The function.</dd>
@@ -603,10 +604,10 @@ returns <code>null</code> for a <code>null</code> argument.</div>
 <section class="detail" id="toString(T)">
 <h3 id="toString(java.lang.Object)">toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-287">toString</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in Stringer">T</a>&nbsp;value)</span></div>
-<div class="block">Returns a String representation of the given argument, or
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-288">toString</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in Stringer">T</a>&nbsp;value)</span></div>
+<div class="block"><p>Returns a String representation of the given argument, or
 <a href="CommonConstants.html#NULL_STRING"><code>"null"</code></a>
-if the given <code>value</code> is <code>null</code>.</div>
+if the given <code>value</code> is <code>null</code>.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>value</code> - The value.</dd>
@@ -622,8 +623,9 @@ if the given <code>value</code> is <code>null</code>.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;A&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-296">wrapFunction</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super A, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;function)</span></div>
-<div class="block">Wraps a function that returns a String to an argument stringer.</div>
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type"><a href="Stringer.html" title="interface in org.tquadrat.foundation.lang">Stringer</a>&lt;A&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Stringer.html#line-298">wrapFunction</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super A, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;function)</span></div>
+<div class="block"><p>Wraps a function that returns a String to an argument
+stringer.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="wrapFunction(java.util.function.Function)-type-param-A"><code>A</code> - The type of the input for the function.</span></dd>
