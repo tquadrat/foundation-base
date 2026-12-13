@@ -38,13 +38,13 @@ import org.tquadrat.foundation.lang.internal.ThreadFactoryBuilderImpl;
  *  <div class="source-container"><pre>final var threadFactory = ThreadFactoryBuilder.obtainBuilder()
  *    .build();</pre></div>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ThreadFactoryBuilder.java 1303 2026-11-24 01:38:28Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: ThreadFactoryBuilder.java 1337 2026-12-13 16:04:22Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: ThreadFactoryBuilder.java 1303 2026-11-24 01:38:28Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ThreadFactoryBuilder.java 1337 2026-12-13 16:04:22Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public sealed interface ThreadFactoryBuilder
     permits ThreadFactoryBuilderImpl
@@ -53,15 +53,15 @@ public sealed interface ThreadFactoryBuilder
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Creates the instance of
-     *  {@link java.util.concurrent.ThreadFactory}.
+     *  <p>{@summary Creates the instance of
+     *  {@link java.util.concurrent.ThreadFactory}.}</p>
      *
      *  @return The thread factory.
      */
     public ThreadFactory build();
 
     /**
-     *  Returns an instance of the builder.
+     *  <p>{@summary Returns a new instance of the builder.}</p>
      *
      *  @return A thread factory builder.
      */

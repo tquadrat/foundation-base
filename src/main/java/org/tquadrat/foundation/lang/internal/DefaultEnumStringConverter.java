@@ -18,21 +18,21 @@
 
 package org.tquadrat.foundation.lang.internal;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.annotation.MountPoint;
-import org.tquadrat.foundation.lang.StringConverter;
-
-import java.io.Serial;
-import java.util.Collection;
-import java.util.List;
-
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.nonNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+
+import java.io.Serial;
+import java.util.Collection;
+import java.util.List;
+
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.annotation.MountPoint;
+import org.tquadrat.foundation.lang.StringConverter;
 
 /**
  *  <p>{@summary The default implementation of
@@ -58,13 +58,13 @@ import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
  *  @param  <T> The concrete data type that is handled by this string converter
  *      implementation.
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DefaultEnumStringConverter.java 1163 2026-03-20 15:28:33Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: DefaultEnumStringConverter.java 1337 2026-12-13 16:04:22Z tquadrat $
  *  @since 0.1.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: DefaultEnumStringConverter.java 1163 2026-03-20 15:28:33Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DefaultEnumStringConverter.java 1337 2026-12-13 16:04:22Z tquadrat $" )
 @API( status = INTERNAL, since = "0.1.0" )
 public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConverter<T>
 {
@@ -72,8 +72,8 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     ====** Constants **========================================================
         \*-----------*/
     /**
-     *  The error message for the name of an unknown class on the command line:
-     *  {@value}.
+     *  <p>{@summary The error message for the name of an unknown class on the
+     *  command line: {@value}.}</p>
      */
     public static final String MSG_UnknownValue = "Unknown/invalid value: %1$s";
 
@@ -81,7 +81,7 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The data type of the property to set.
+     *  <p>{@summary The data type of the property to set.}</p>
      *
      *  @serial
      */
@@ -91,7 +91,8 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -102,14 +103,14 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code EnumValueHandler} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  enumType    The data type for the property.
      */
     public DefaultEnumStringConverter( final Class<T> enumType )
     {
         m_EnumType = requireNonNullArgument( enumType, "enumType" );
-    }   //  EnumValueHandler()
+    }   //  DefaultEnumStringConverter()
 
         /*---------*\
     ====** Methods **==========================================================
@@ -117,7 +118,7 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     /**
      *  {@inheritDoc}
      */
-    @MountPoint
+    @MountPoint( shouldCallSuper = false )
     @Override
     public T fromString( final CharSequence source ) throws IllegalArgumentException
     {
@@ -136,7 +137,7 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     }   //  fromString()
 
     /**
-     *  Provides the subject class for this converter.
+     *  <p>{@summary Provides the subject class for this converter.}</p>
      *
      * @return The subject class.
      */
@@ -146,7 +147,7 @@ public class DefaultEnumStringConverter<T extends Enum<T>> implements StringConv
     /**
      *  {@inheritDoc}
      */
-    @MountPoint
+    @MountPoint( shouldCallSuper = false )
     @Override
     public String toString( final T source )
     {

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2023 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -26,21 +26,22 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.internal.SoftLazyImpl;
 
 /**
- *  Instances of the class {@code SoftLazy} allow to lazy load data that may be
- *  needed more than once, but not permanently. An example might be data that
- *  is needed during the startup phase of a program, but never again later.<br>
- *  <br>The initializer method that is provided to
+ *  <p>{@summary Instances of the class {@code SoftLazy} allow to lazy load
+ *  data that may be needed more than once, but not permanently.} An example
+ *  might be data that is needed during the startup phase of a program, but
+ *  never again later.</p>
+ *  <p>The initializer method that is provided to
  *  {@link #use(Supplier)}
  *  must return the same result for each invocation, and this may not be
- *  {@null}.
+ *  {@null}.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: SoftLazy.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: SoftLazy.java 1337 2026-12-13 16:04:22Z tquadrat $
  *  @since 0.0.5
  *
  *  @param  <T> The type of the cached data.
  */
-@ClassVersion( sourceVersion = "$Id: SoftLazy.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SoftLazy.java 1337 2026-12-13 16:04:22Z tquadrat $" )
 @API( status = STABLE, since = "0.0.5" )
 public sealed interface SoftLazy<T>
     permits org.tquadrat.foundation.lang.internal.SoftLazyImpl
@@ -49,14 +50,14 @@ public sealed interface SoftLazy<T>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns the value from this instance of {@code SoftLazy}.
+     *  <p>{@summary Returns the value from this instance of {@class}.}</p>
      *
      *  @return The value.
      */
     public T get();
 
     /**
-     *  Creates an instance of {@code SoftLazy}.
+     *  <p>{@summary Creates an instance of {@class}.}</p>
      *
      *  @param  <D> The type of the cached data.
      *  @param  initializer The initializer method.

@@ -29,7 +29,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T20:22:14.648506321Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -113,7 +113,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: LazyImpl.java 1258 2026-06-04 18:33:06Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: LazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.5")
 </span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-65">LazyImpl</a>&lt;T&gt;</span>
@@ -140,10 +140,10 @@ and
 force the initialisation.</p>
 <p><a href="#toString()"><code>toString()</code></a> do not force the initialisation.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: LazyImpl.java 1258 2026-06-04 18:33:06Z tquadrat $</dd>
+<dd>$Id: LazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.0.5</dd>
 
@@ -191,8 +191,7 @@ force the initialisation.</p>
 <div class="col-first even-row-color"><code>private <a href="#type-param-T" title="type parameter in LazyImpl">T</a></code></div>
 <div class="col-second even-row-color"><code><a href="#m_Value" class="member-name-link">m_Value</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The value of this <code>Lazy</code> instance; it is <code>null</code> if it was
-not yet initialised.</div>
+<div class="block">The value of this <code>Lazy</code> instance.</div>
 </div>
 </div>
 </section>
@@ -207,11 +206,11 @@ not yet initialised.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.function.Supplier)" class="member-name-link">LazyImpl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;&nbsp;supplier)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>Lazy</code> instance.</div>
+<div class="block">Creates a new instance of <code>LazyImpl</code>.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(T)" class="member-name-link">LazyImpl</a><wbr>(<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Creates a new <code>Lazy</code> instance that is already
+<div class="block">Creates a new <code>LazyImpl</code> instance that is already
 initialised.</div>
 </div>
 </div>
@@ -248,8 +247,8 @@ initialised already.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;X extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&gt;<br><a href="#type-param-T" title="type parameter in LazyImpl">T</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#orElseThrow(java.util.function.Supplier)" class="member-name-link">orElseThrow</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;? extends X&gt;&nbsp;exceptionSupplier)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value or throws the exception that is created by the
-given
+<div class="block">Returns the value or throws the exception that is created
+by the given
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link"><code>Supplier</code></a>
 when not yet initialised.</div>
 </div>
@@ -280,11 +279,12 @@ when not yet initialised.</div>
 <section class="detail" id="m_Lock">
 <h3>m_Lock</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-78">m_Lock</a></span></div>
-<div class="block">The lock that protects the value creation. It will be set to
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../AutoLock.html" title="interface in org.tquadrat.foundation.lang">AutoLock</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-79">m_Lock</a></span></div>
+<div class="block"><p>The lock that protects the value creation. It will be set
+to
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html#empty()" title="class or interface in java.util" class="external-link">empty</a>
 after
-<a href="#m_Value"><code>m_Value</code></a> is initialised.</div>
+<a href="#m_Value"><code>m_Value</code></a> is initialised.</p></div>
 </div>
 </section>
 </li>
@@ -292,11 +292,11 @@ after
 <section class="detail" id="m_Supplier">
 <h3>m_Supplier</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-87">m_Supplier</a></span></div>
-<div class="block">The supplier for the value of this <code>Lazy</code> instance. It will be
-set to <code>null</code> after
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-88">m_Supplier</a></span></div>
+<div class="block"><p>The supplier for the value of this <code>Lazy</code> instance.
+It will be set to <code>null</code> after
 <a href="#m_Value"><code>m_Value</code></a>
-is initialised.</div>
+is initialised.</p></div>
 </div>
 </section>
 </li>
@@ -304,9 +304,9 @@ is initialised.</div>
 <section class="detail" id="m_Value">
 <h3>m_Value</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in LazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-93">m_Value</a></span></div>
-<div class="block">The value of this <code>Lazy</code> instance; it is <code>null</code> if it was
-not yet initialised.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in LazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-94">m_Value</a></span></div>
+<div class="block"><p>The value of this <code>Lazy</code> instance. It is <code>null</code> if
+it was not yet initialised.</p></div>
 </div>
 </section>
 </li>
@@ -322,8 +322,8 @@ not yet initialised.</div>
 <section class="detail" id="&lt;init&gt;(java.util.function.Supplier)">
 <h3>LazyImpl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-105">LazyImpl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;&nbsp;supplier)</span></div>
-<div class="block">Creates a new <code>Lazy</code> instance.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-106">LazyImpl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;&nbsp;supplier)</span></div>
+<div class="block"><p>Creates a new instance of <code>LazyImpl</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>supplier</code> - The supplier that initialises the value for this
@@ -337,10 +337,10 @@ not yet initialised.</div>
 <section class="detail" id="&lt;init&gt;(T)">
 <h3 id="&lt;init&gt;(java.lang.Object)">LazyImpl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-124">LazyImpl</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&nbsp;value)</span></div>
-<div class="block"><p>Creates a new <code>Lazy</code> instance that is already
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-125">LazyImpl</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&nbsp;value)</span></div>
+<div class="block"><p>Creates a new <code>LazyImpl</code> instance that is already
 initialised.</p>
-<p>This allows to use <code>Lazy</code> instances also for
+<p>This allows to use <code>LazyImpl</code> instances also for
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html" title="class or interface in java.lang" class="external-link">cloneable</a>
 objects, given that <code>T</code> is either cloneable itself or
 immutable.</p></div>
@@ -369,7 +369,7 @@ immutable.</p></div>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-137">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;obj)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-138">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;obj)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../Lazy.html#equals(java.lang.Object)">equals</a></code>&nbsp;in interface&nbsp;<code><a href="../Lazy.html" title="interface in org.tquadrat.foundation.lang">Lazy</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</code></dd>
@@ -383,8 +383,8 @@ immutable.</p></div>
 <section class="detail" id="get()">
 <h3>get</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in LazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-160">get</a></span>()</div>
-<div class="block">Returns the value for this instance of <code>Lazy</code>.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in LazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-161">get</a></span>()</div>
+<div class="block"><p>Returns the value for this instance of <code>Lazy</code>.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../Lazy.html#get()">get</a></code>&nbsp;in interface&nbsp;<code><a href="../Lazy.html" title="interface in org.tquadrat.foundation.lang">Lazy</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</code></dd>
@@ -398,7 +398,7 @@ immutable.</p></div>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-190">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-191">hashCode</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../Lazy.html#hashCode()">hashCode</a></code>&nbsp;in interface&nbsp;<code><a href="../Lazy.html" title="interface in org.tquadrat.foundation.lang">Lazy</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</code></dd>
@@ -412,7 +412,7 @@ immutable.</p></div>
 <section class="detail" id="isPresent()">
 <h3>isPresent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-196">isPresent</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-197">isPresent</a></span>()</div>
 <div class="block"><p>Checks whether this <code>Lazy</code> instance has been
 initialised already. But even it was initialised,
 <a href="../Lazy.html#get()"><code>Lazy.get()</code></a>
@@ -431,12 +431,12 @@ may still return <code>null</code>.</p></div>
 <section class="detail" id="orElseThrow(java.util.function.Supplier)">
 <h3>orElseThrow</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;X extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&gt;</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in LazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-202">orElseThrow</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;? extends X&gt;&nbsp;exceptionSupplier)</span>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;X extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&gt;</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in LazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-203">orElseThrow</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;? extends X&gt;&nbsp;exceptionSupplier)</span>
                                     throws <span class="exceptions">X</span></div>
-<div class="block">Returns the value or throws the exception that is created by the
-given
+<div class="block"><p>Returns the value or throws the exception that is created
+by the given
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link"><code>Supplier</code></a>
-when not yet initialised.</div>
+when not yet initialised.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../Lazy.html#orElseThrow(java.util.function.Supplier)">orElseThrow</a></code>&nbsp;in interface&nbsp;<code><a href="../Lazy.html" title="interface in org.tquadrat.foundation.lang">Lazy</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</code></dd>
@@ -459,7 +459,7 @@ when not yet initialised.</div>
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-214">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#line-215">toString</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../Lazy.html#toString()">toString</a></code>&nbsp;in interface&nbsp;<code><a href="../Lazy.html" title="interface in org.tquadrat.foundation.lang">Lazy</a>&lt;<a href="#type-param-T" title="type parameter in LazyImpl">T</a>&gt;</code></dd>

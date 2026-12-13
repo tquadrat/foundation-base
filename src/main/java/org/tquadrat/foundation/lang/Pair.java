@@ -21,6 +21,7 @@ import static org.apiguardian.api.API.Status.STABLE;
 
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.function.BiFunction;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -34,13 +35,13 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  @param  left    The left value of the pair.
  *  @param  right   The right value of the pair.
  *
- *  @version $Id: Pair.java 1318 2026-12-03 11:21:34Z tquadrat $
+ *  @version $Id: Pair.java 1337 2026-12-13 16:04:22Z tquadrat $
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @UMLGraph.link
  *  @since 0.1.0
  */
 @SuppressWarnings( "NewClassNamingConvention" )
-@ClassVersion( sourceVersion = "$Id: Pair.java 1318 2026-12-03 11:21:34Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Pair.java 1337 2026-12-13 16:04:22Z tquadrat $" )
 @API( status = STABLE, since = "0.1.0" )
 public record Pair<L,R>( L left, R right )
 {
@@ -96,6 +97,24 @@ public record Pair<L,R>( L left, R right )
      *  @return A new instance of {@class}.
      */
     public final Pair<L,R> left( final L newLeft ) { return new Pair<>( newLeft, right ); }
+
+    /**
+     *  <p>{@summary Combines the two parts of the pair to something new.}</p>
+     *
+     *  @param  <C> The result of the combination.
+     *  @param  mapper  The mapper function.
+     *  @return The result of the combination.
+     *
+     *  @since "0.25.17"
+     */
+    @API( status = STABLE, since = "0.25.17" )
+    public final <C> C map( final BiFunction<? super L,? super R,C> mapper )
+    {
+        final var retValue = mapper.apply( left, right );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  map()
 
     /**
      *  <p>{@summary Creates a new instance of {@class} with the left value

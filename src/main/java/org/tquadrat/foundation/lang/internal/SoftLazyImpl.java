@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2021 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -30,39 +30,30 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.SoftLazy;
 
 /**
- *  The implementation for the
+ *  <p>{@summary The implementation for the
  *  {@link SoftLazy}
- *  interface.
+ *  interface.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: SoftLazyImpl.java 1031 2022-04-07 22:43:02Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: SoftLazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $
  *  @since 0.1.0
  *
  *  @param  <T> The type of the cached data.
  */
 @API( status = INTERNAL, since = "0.1.0" )
-@ClassVersion( sourceVersion = "$Id: SoftLazyImpl.java 1031 2022-04-07 22:43:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SoftLazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $" )
 public final class SoftLazyImpl<T> implements SoftLazy<T>
 {
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-    /**
-     *  An empty array of {@code SoftLazyImpl<T>} objects.
-     */
-    @SuppressWarnings( "rawtypes" )
-    public static final SoftLazyImpl [] EMPTY_SoftLazyImpl_ARRAY = new SoftLazyImpl [0];
-
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The initializer method.
+     *  <p>{@summary The initializer method.}</p>
      */
     private final Supplier<T> m_Initializer;
 
     /**
-     *  The data reference.
+     *  <p>{@summary The data reference.}</p>
      */
     @SuppressWarnings( "OptionalUsedAsFieldOrParameterType" )
     private Optional<SoftReference<T>> m_Reference = Optional.empty();
@@ -71,7 +62,7 @@ public final class SoftLazyImpl<T> implements SoftLazy<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code SoftLazyImpl<T>} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  initializer The initializer method.
      */
@@ -84,7 +75,7 @@ public final class SoftLazyImpl<T> implements SoftLazy<T>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Creates the reference to the data.
+     *  <p>{@summary Creates the reference to the data.}</p>
      *
      *  @return The reference.
      */

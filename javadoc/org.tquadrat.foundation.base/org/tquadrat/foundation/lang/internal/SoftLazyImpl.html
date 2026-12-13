@@ -8,7 +8,6 @@
 <meta name="description" content="declaration: module: org.tquadrat.foundation.base, package: org.tquadrat.foundation.lang.internal, class: SoftLazyImpl">
 <meta name="generator" content="javadoc/ClassWriter">
 <meta name="keywords" content="org.tquadrat.foundation.lang.internal.SoftLazyImpl class">
-<meta name="keywords" content="EMPTY_SoftLazyImpl_ARRAY">
 <meta name="keywords" content="m_Initializer">
 <meta name="keywords" content="m_Reference">
 <meta name="keywords" content="createReference()">
@@ -25,7 +24,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T20:22:14.648506321Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -67,7 +66,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#EMPTY_SoftLazyImpl_ARRAY" tabindex="0">EMPTY_SoftLazyImpl_ARRAY</a></li>
 <li><a href="#m_Initializer" tabindex="0">m_Initializer</a></li>
 <li><a href="#m_Reference" tabindex="0">m_Reference</a></li>
 </ol>
@@ -106,18 +104,18 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-<a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: SoftLazyImpl.java 1031 2022-04-07 22:43:02Z tquadrat $")
+<a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: SoftLazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $")
 </span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-43">SoftLazyImpl</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="../SoftLazy.html" title="interface in org.tquadrat.foundation.lang">SoftLazy</a>&lt;T&gt;</span></div>
-<div class="block">The implementation for the
+<div class="block"><p>The implementation for the
 <a href="../SoftLazy.html" title="interface in org.tquadrat.foundation.lang"><code>SoftLazy</code></a>
-interface.</div>
+interface.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: SoftLazyImpl.java 1031 2022-04-07 22:43:02Z tquadrat $</dd>
+<dd>$Id: SoftLazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 </dl>
@@ -134,19 +132,14 @@ interface.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="SoftLazyImpl.html" title="class in org.tquadrat.foundation.lang.internal">SoftLazyImpl</a>[]</code></div>
-<div class="col-second even-row-color"><code><a href="#EMPTY_SoftLazyImpl_ARRAY" class="member-name-link">EMPTY_SoftLazyImpl_ARRAY</a></code></div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#m_Initializer" class="member-name-link">m_Initializer</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">An empty array of <code>SoftLazyImpl&lt;T&gt;</code> objects.</div>
-</div>
-<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#m_Initializer" class="member-name-link">m_Initializer</a></code></div>
-<div class="col-last odd-row-color">
 <div class="block">The initializer method.</div>
 </div>
-<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html" title="class or interface in java.lang.ref" class="external-link">SoftReference</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#m_Reference" class="member-name-link">m_Reference</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html" title="class or interface in java.lang.ref" class="external-link">SoftReference</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#m_Reference" class="member-name-link">m_Reference</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The data reference.</div>
 </div>
 </div>
@@ -162,7 +155,7 @@ interface.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.function.Supplier)" class="member-name-link">SoftLazyImpl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&nbsp;initializer)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>SoftLazyImpl&lt;T&gt;</code> instance.</div>
+<div class="block">Creates a new instance of <code>SoftLazyImpl</code>.</div>
 </div>
 </div>
 </section>
@@ -206,20 +199,11 @@ interface.</div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="EMPTY_SoftLazyImpl_ARRAY">
-<h3>EMPTY_SoftLazyImpl_ARRAY</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SoftLazyImpl.html" title="class in org.tquadrat.foundation.lang.internal">SoftLazyImpl</a>[]</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-53">EMPTY_SoftLazyImpl_ARRAY</a></span></div>
-<div class="block">An empty array of <code>SoftLazyImpl&lt;T&gt;</code> objects.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="m_Initializer">
 <h3>m_Initializer</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-62">m_Initializer</a></span></div>
-<div class="block">The initializer method.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-53">m_Initializer</a></span></div>
+<div class="block"><p>The initializer method.</p></div>
 </div>
 </section>
 </li>
@@ -227,8 +211,8 @@ interface.</div>
 <section class="detail" id="m_Reference">
 <h3>m_Reference</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html" title="class or interface in java.lang.ref" class="external-link">SoftReference</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-67">m_Reference</a></span></div>
-<div class="block">The data reference.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html" title="class or interface in java.lang.ref" class="external-link">SoftReference</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-58">m_Reference</a></span></div>
+<div class="block"><p>The data reference.</p></div>
 </div>
 </section>
 </li>
@@ -244,8 +228,8 @@ interface.</div>
 <section class="detail" id="&lt;init&gt;(java.util.function.Supplier)">
 <h3>SoftLazyImpl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-78">SoftLazyImpl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&nbsp;initializer)</span></div>
-<div class="block">Creates a new <code>SoftLazyImpl&lt;T&gt;</code> instance.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-69">SoftLazyImpl</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;&nbsp;initializer)</span></div>
+<div class="block"><p>Creates a new instance of <code>SoftLazyImpl</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>initializer</code> - The initializer method.</dd>
@@ -265,8 +249,8 @@ interface.</div>
 <section class="detail" id="createReference()">
 <h3>createReference</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html" title="class or interface in java.lang.ref" class="external-link">SoftReference</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-91">createReference</a></span>()</div>
-<div class="block">Creates the reference to the data.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html" title="class or interface in java.lang.ref" class="external-link">SoftReference</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-82">createReference</a></span>()</div>
+<div class="block"><p>Creates the reference to the data.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The reference.</dd>
@@ -278,8 +262,8 @@ interface.</div>
 <section class="detail" id="get()">
 <h3>get</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-103">get</a></span>()</div>
-<div class="block">Returns the value from this instance of <code>SoftLazy</code>.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/SoftLazyImpl.html#line-94">get</a></span>()</div>
+<div class="block"><p>Returns the value from this instance of <code>SoftLazy</code>.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../SoftLazy.html#get()">get</a></code>&nbsp;in interface&nbsp;<code><a href="../SoftLazy.html" title="interface in org.tquadrat.foundation.lang">SoftLazy</a>&lt;<a href="#type-param-T" title="type parameter in SoftLazyImpl">T</a>&gt;</code></dd>

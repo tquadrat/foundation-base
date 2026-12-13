@@ -54,15 +54,15 @@ import org.tquadrat.foundation.lang.Objects;
  *  force the initialisation.</p>
  *  <p>{@link #toString()} do not force the initialisation.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: LazyImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: LazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  *
  *  @param  <T> The type of the value for this instance of {@code Lazy}.
  */
-@ClassVersion( sourceVersion = "$Id: LazyImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: LazyImpl.java 1337 2026-12-13 16:04:22Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.5" )
 public final class LazyImpl<T> implements Lazy<T>
 {
@@ -70,25 +70,26 @@ public final class LazyImpl<T> implements Lazy<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The lock that protects the value creation. It will be set to
+     *  <p>{@summary The lock that protects the value creation.} It will be set
+     *  to
      *  {@linkplain Optional#empty() empty}
      *  after
-     *  {@link #m_Value} is initialised.
+     *  {@link #m_Value} is initialised.</p>
      */
     @SuppressWarnings( "OptionalUsedAsFieldOrParameterType" )
     private Optional<AutoLock> m_Lock;
 
     /**
-     *  The supplier for the value of this {@code Lazy} instance. It will be
-     *  set to {@null} after
+     *  <p>{@summary The supplier for the value of this {@code Lazy} instance.}
+     *  It will be set to {@null} after
      *  {@link #m_Value}
-     *  is initialised.
+     *  is initialised.</p>
      */
     private Supplier<T> m_Supplier;
 
     /**
-     *  The value of this {@code Lazy} instance; it is {@null} if it was
-     *  not yet initialised.
+     *  <p>{@summary The value of this {@code Lazy} instance.} It is {@null} if
+     *  it was not yet initialised.</p>
      */
     private T m_Value;
 
@@ -96,7 +97,7 @@ public final class LazyImpl<T> implements Lazy<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Lazy} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  supplier    The supplier that initialises the value for this
      *      instance on the first call to
@@ -110,9 +111,9 @@ public final class LazyImpl<T> implements Lazy<T>
     }   //  LazyImpl()
 
     /**
-     *  <p>{@summary Creates a new {@code Lazy} instance that is already
+     *  <p>{@summary Creates a new {@class} instance that is already
      *  initialised.}</p>
-     *  <p>This allows to use {@code Lazy} instances also for
+     *  <p>This allows to use {@class} instances also for
      *  {@linkplain java.lang.Cloneable cloneable}
      *  objects, given that {@code T} is either cloneable itself or
      *  immutable.</p>

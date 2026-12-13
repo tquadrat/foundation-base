@@ -26,7 +26,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T20:22:14.648506321Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -106,7 +106,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: DefaultEnumStringConverter.java 1163 2026-03-20 15:28:33Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: DefaultEnumStringConverter.java 1337 2026-12-13 16:04:22Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
 </span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-67">DefaultEnumStringConverter</a>&lt;T extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;T&gt;&gt;</span>
@@ -132,10 +132,10 @@ T result = stream( m_EnumType.getEnumConstants() )
 in this class will return the value of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html#name()" title="class or interface in java.lang" class="external-link"><code>Enum.name()</code></a>.</p></div>
 <dl class="notes">
-<dt>Extauthor:</dt>
-<dd>Thomas Thrien - thomas.thrien@tquadrat.org</dd>
+<dt><span class="simpleTagLabel">Author:</span></dt>
+  <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: DefaultEnumStringConverter.java 1163 2026-03-20 15:28:33Z tquadrat $</dd>
+<dd>$Id: DefaultEnumStringConverter.java 1337 2026-12-13 16:04:22Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 <dt>See Also:</dt>
@@ -184,8 +184,8 @@ in this class will return the value of
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#MSG_UnknownValue" class="member-name-link">MSG_UnknownValue</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The error message for the name of an unknown class on the command line:
-"Unknown/invalid value: %1$s".</div>
+<div class="block">The error message for the name of an unknown class on the
+command line: "Unknown/invalid value: %1$s".</div>
 </div>
 </div>
 <div class="inherited-list">
@@ -203,7 +203,7 @@ in this class will return the value of
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.Class)" class="member-name-link">DefaultEnumStringConverter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&gt;&nbsp;enumType)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>EnumValueHandler</code> instance.</div>
+<div class="block">Creates a new instance of <code>DefaultEnumStringConverter</code>.</div>
 </div>
 </div>
 </section>
@@ -256,8 +256,8 @@ in this class will return the value of
 <h3>MSG_UnknownValue</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-78">MSG_UnknownValue</a></span></div>
-<div class="block">The error message for the name of an unknown class on the command line:
-"Unknown/invalid value: %1$s".</div>
+<div class="block"><p>The error message for the name of an unknown class on the
+command line: "Unknown/invalid value: %1$s".</p></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -274,7 +274,7 @@ in this class will return the value of
 <h3>m_EnumType</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a> extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-88">m_EnumType</a></span></div>
-<div class="block">The data type of the property to set.</div>
+<div class="block"><p>The data type of the property to set.</p></div>
 </div>
 </section>
 </li>
@@ -290,8 +290,8 @@ in this class will return the value of
 <section class="detail" id="&lt;init&gt;(java.lang.Class)">
 <h3>DefaultEnumStringConverter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-109">DefaultEnumStringConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&gt;&nbsp;enumType)</span></div>
-<div class="block">Creates a new <code>EnumValueHandler</code> instance.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-110">DefaultEnumStringConverter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&gt;&nbsp;enumType)</span></div>
+<div class="block"><p>Creates a new instance of <code>DefaultEnumStringConverter</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>enumType</code> - The data type for the property.</dd>
@@ -311,8 +311,8 @@ in this class will return the value of
 <section class="detail" id="fromString(java.lang.CharSequence)">
 <h3>fromString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="annotations"><a href="../../annotation/MountPoint.html" title="annotation interface in org.tquadrat.foundation.annotation">@MountPoint</a>
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-120">fromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;source)</span>
+<div class="member-signature"><span class="annotations"><a href="../../annotation/MountPoint.html" title="annotation interface in org.tquadrat.foundation.annotation">@MountPoint</a>(<a href="../../annotation/MountPoint.html#shouldCallSuper()">shouldCallSuper</a>=false)
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-121">fromString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&nbsp;source)</span>
              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block">Converts the given String to an object instance.</div>
 <dl class="notes">
@@ -335,8 +335,8 @@ in this class will return the value of
 <section class="detail" id="getSubjectClass()">
 <h3>getSubjectClass</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-143">getSubjectClass</a></span>()</div>
-<div class="block">Provides the subject class for this converter.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-144">getSubjectClass</a></span>()</div>
+<div class="block"><p>Provides the subject class for this converter.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The subject class.</dd>
@@ -348,8 +348,8 @@ in this class will return the value of
 <section class="detail" id="toString(T)">
 <h3 id="toString(java.lang.Enum)">toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="annotations"><a href="../../annotation/MountPoint.html" title="annotation interface in org.tquadrat.foundation.annotation">@MountPoint</a>
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-149">toString</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&nbsp;source)</span></div>
+<div class="member-signature"><span class="annotations"><a href="../../annotation/MountPoint.html" title="annotation interface in org.tquadrat.foundation.annotation">@MountPoint</a>(<a href="../../annotation/MountPoint.html#shouldCallSuper()">shouldCallSuper</a>=false)
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#line-150">toString</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in DefaultEnumStringConverter">T</a>&nbsp;source)</span></div>
 <div class="block">Converts the given object instance to a String.</div>
 <dl class="notes">
 <dt>Specified by:</dt>

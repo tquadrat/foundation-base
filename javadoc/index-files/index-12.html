@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T20:22:14.648506321Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -330,8 +330,7 @@ for this thread group.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html#m_Value" class="member-name-link">m_Value</a> - Variable in class org.tquadrat.foundation.lang.internal.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/LazyImpl.html" title="class in org.tquadrat.foundation.lang.internal">LazyImpl</a></dt>
 <dd>
-<div class="block">The value of this <code>Lazy</code> instance; it is <code>null</code> if it was
-not yet initialised.</div>
+<div class="block">The value of this <code>Lazy</code> instance.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#m_Value" class="member-name-link">m_Value</a> - Variable in class org.tquadrat.foundation.lang.value.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html" title="class in org.tquadrat.foundation.lang.value">ValueBase</a></dt>
 <dd>
@@ -345,6 +344,10 @@ not yet initialised.</div>
 <dd>
 <div class="block">The wrapped stream.</div>
 </dd>
+<dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#map(java.util.function.BiFunction)" class="member-name-link">map(BiFunction)</a> - Method in record class org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a></dt>
+<dd>
+<div class="block">Combines the two parts of the pair to something new.</div>
+</dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#map(java.util.function.BiFunction)" class="member-name-link">map(BiFunction)</a> - Method in interface org.tquadrat.foundation.stream.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a></dt>
 <dd>
 <div class="block">Returns a stream consisting of the results of applying the given
@@ -354,8 +357,8 @@ not yet initialised.</div>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/DefaultMapStream.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in class org.tquadrat.foundation.stream.internal.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/DefaultMapStream.html" title="class in org.tquadrat.foundation.stream.internal">DefaultMapStream</a></dt>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Lazy.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in interface org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Lazy.html" title="interface in org.tquadrat.foundation.lang">Lazy</a></dt>
 <dd>
-<div class="block">If this instance of <code>Lazy</code> is initialised, the provided mapper
-function will be executed on the value.</div>
+<div class="block">If this instance of <code>Lazy</code> is initialised, the
+provided mapper function will be executed on the value.</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/StreamAdapter.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in class org.tquadrat.foundation.stream.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/stream/StreamAdapter.html" title="class in org.tquadrat.foundation.stream">StreamAdapter</a></dt>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html#map(java.util.function.Function)" class="member-name-link">map(Function)</a> - Method in record class org.tquadrat.foundation.lang.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Status.html" title="class in org.tquadrat.foundation.lang">Status</a></dt>
@@ -508,8 +511,8 @@ with an explanation: "Illegal attempt to perform the operation \'%s\' (Reason: %
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html#MSG_UnknownValue" class="member-name-link">MSG_UnknownValue</a> - Static variable in class org.tquadrat.foundation.lang.internal.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/lang/internal/DefaultEnumStringConverter.html" title="class in org.tquadrat.foundation.lang.internal">DefaultEnumStringConverter</a></dt>
 <dd>
-<div class="block">The error message for the name of an unknown class on the command line:
-"Unknown/invalid value: %1$s".</div>
+<div class="block">The error message for the name of an unknown class on the
+command line: "Unknown/invalid value: %1$s".</div>
 </dd>
 <dt><a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/exception/ValidationException.html#MSG_ValidationFailed" class="member-name-link">MSG_ValidationFailed</a> - Static variable in exception class org.tquadrat.foundation.exception.<a href="../org.tquadrat.foundation.base/org/tquadrat/foundation/exception/ValidationException.html" title="class in org.tquadrat.foundation.exception">ValidationException</a></dt>
 <dd>

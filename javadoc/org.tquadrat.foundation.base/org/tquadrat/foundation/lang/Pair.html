@@ -12,6 +12,7 @@
 <meta name="keywords" content="right">
 <meta name="keywords" content="asEntry()">
 <meta name="keywords" content="left()">
+<meta name="keywords" content="map()">
 <meta name="keywords" content="right()">
 <meta name="keywords" content="toString()">
 <meta name="keywords" content="hashCode()">
@@ -28,7 +29,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-11T19:44:32.259299201Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T20:22:14.648506321Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -83,6 +84,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#asEntry()" tabindex="0">asEntry()</a></li>
 <li><a href="#left(L)" tabindex="0">left(L)</a></li>
+<li><a href="#map(java.util.function.BiFunction)" tabindex="0">map(BiFunction)</a></li>
 <li><a href="#right(R)" tabindex="0">right(R)</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
@@ -114,10 +116,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Pair.java 1318 2026-12-03 11:21:34Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: Pair.java 1337 2026-12-13 16:04:22Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.1.0")
-</span><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-42">Pair</a>&lt;L,<wbr>R&gt;</span>(<a href="#type-param-L" title="type parameter in Pair">L</a>&nbsp;left, <a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;right)
+</span><span class="modifiers">public record </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-43">Pair</a>&lt;L,<wbr>R&gt;</span>(<a href="#type-param-L" title="type parameter in Pair">L</a>&nbsp;left, <a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;right)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block"><p>The implementation of a tupel.</p>
 <p>Both values are allowed to be <code>null</code>.</p></div>
@@ -125,7 +127,7 @@ loadScripts(document, 'script');</script>
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: Pair.java 1318 2026-12-03 11:21:34Z tquadrat $</dd>
+<dd>$Id: Pair.java 1337 2026-12-13 16:04:22Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.1.0</dd>
 
@@ -227,20 +229,25 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a new instance of <code>Pair</code> with the right value
 from this one and the given new left value.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type-param-R" title="type parameter in Pair">R</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#right()" class="member-name-link">right</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final &lt;C&gt;&nbsp;C</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#map(java.util.function.BiFunction)" class="member-name-link">map</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;? super <a href="#type-param-L" title="type parameter in Pair">L</a>, ? super <a href="#type-param-R" title="type parameter in Pair">R</a>, C&gt;&nbsp;mapper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Combines the two parts of the pair to something new.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type-param-R" title="type parameter in Pair">R</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#right()" class="member-name-link">right</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-right"><code>right</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a><wbr>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#right(R)" class="member-name-link">right</a><wbr>(<a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;newRight)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a><wbr>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#right(R)" class="member-name-link">right</a><wbr>(<a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;newRight)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Creates a new instance of <code>Pair</code> with the left value
 from this one and the given new right value.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
 </div>
@@ -264,7 +271,7 @@ from this one and the given new right value.</div>
 <section class="detail" id="left">
 <h3>left</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="#type-param-L" title="type parameter in Pair">L</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-45">left</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="#type-param-L" title="type parameter in Pair">L</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-46">left</a></span></div>
 <div class="block">The field for the <a href="#param-left"><code>left</code></a> record component.</div>
 </div>
 </section>
@@ -273,7 +280,7 @@ from this one and the given new right value.</div>
 <section class="detail" id="right">
 <h3>right</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="#type-param-R" title="type parameter in Pair">R</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-45">right</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="#type-param-R" title="type parameter in Pair">R</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-46">right</a></span></div>
 <div class="block">The field for the <a href="#param-right"><code>right</code></a> record component.</div>
 </div>
 </section>
@@ -290,7 +297,7 @@ from this one and the given new right value.</div>
 <section class="detail" id="&lt;init&gt;(L,R)">
 <h3 id="&lt;init&gt;(java.lang.Object,java.lang.Object)">Pair</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-45">Pair</a></span><wbr><span class="parameters">(<a href="#type-param-L" title="type parameter in Pair">L</a>&nbsp;left,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-46">Pair</a></span><wbr><span class="parameters">(<a href="#type-param-L" title="type parameter in Pair">L</a>&nbsp;left,
  <a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;right)</span></div>
 <div class="block">Creates an instance of a <code>Pair</code> record class.</div>
 <dl class="notes">
@@ -313,7 +320,7 @@ from this one and the given new right value.</div>
 <section class="detail" id="asEntry()">
 <h3>asEntry</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-63">asEntry</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-64">asEntry</a></span>()</div>
 <div class="block"><p>Returns this instance of <code>Pair</code> as an instance of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link"><code>Map.Entry</code></a>.
 The left value is the
@@ -334,7 +341,7 @@ is not implemented and will throw an exception when called.</p></div>
 <section class="detail" id="left(L)">
 <h3 id="left(java.lang.Object)">left</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-98">left</a></span><wbr><span class="parameters">(<a href="#type-param-L" title="type parameter in Pair">L</a>&nbsp;newLeft)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-99">left</a></span><wbr><span class="parameters">(<a href="#type-param-L" title="type parameter in Pair">L</a>&nbsp;newLeft)</span></div>
 <div class="block"><p>Creates a new instance of <code>Pair</code> with the right value
 from this one and the given new left value.</p></div>
 <dl class="notes">
@@ -347,10 +354,31 @@ from this one and the given new left value.</p></div>
 </section>
 </li>
 <li>
+<section class="detail" id="map(java.util.function.BiFunction)">
+<h3>map</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.17")
+</span><span class="modifiers">public final</span>&nbsp;<span class="type-parameters">&lt;C&gt;</span>&nbsp;<span class="return-type">C</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-110">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;? super <a href="#type-param-L" title="type parameter in Pair">L</a>, ? super <a href="#type-param-R" title="type parameter in Pair">R</a>, C&gt;&nbsp;mapper)</span></div>
+<div class="block"><p>Combines the two parts of the pair to something new.</p></div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="map(java.util.function.BiFunction)-type-param-C"><code>C</code> - The result of the combination.</span></dd>
+<dt>Parameters:</dt>
+<dd><code>mapper</code> - The mapper function.</dd>
+<dt>Returns:</dt>
+<dd>The result of the combination.</dd>
+<dt>Since:</dt>
+<dd>"0.25.17"</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="right(R)">
 <h3 id="right(java.lang.Object)">right</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-107">right</a></span><wbr><span class="parameters">(<a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;newRight)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="Pair.html" title="class in org.tquadrat.foundation.lang">Pair</a>&lt;<a href="#type-param-L" title="type parameter in Pair">L</a>,<wbr><a href="#type-param-R" title="type parameter in Pair">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-126">right</a></span><wbr><span class="parameters">(<a href="#type-param-R" title="type parameter in Pair">R</a>&nbsp;newRight)</span></div>
 <div class="block"><p>Creates a new instance of <code>Pair</code> with the left value
 from this one and the given new right value.</p></div>
 <dl class="notes">
@@ -366,7 +394,7 @@ from this one and the given new right value.</p></div>
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-42">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-43">toString</a></span>()</div>
 <div class="block">Returns a string representation of this record class. The representation contains the name of the class, followed by the name and value of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -381,7 +409,7 @@ from this one and the given new right value.</p></div>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-42">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-43">hashCode</a></span>()</div>
 <div class="block">Returns a hash code value for this object. The value is derived from the hash code of each of the record components.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -396,7 +424,7 @@ from this one and the given new right value.</p></div>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-42">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-43">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
 <div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -413,7 +441,7 @@ from this one and the given new right value.</p></div>
 <section class="detail" id="left()">
 <h3>left</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-L" title="type parameter in Pair">L</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-42">left</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-L" title="type parameter in Pair">L</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-43">left</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-left"><code>left</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -426,7 +454,7 @@ from this one and the given new right value.</p></div>
 <section class="detail" id="right()">
 <h3>right</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-R" title="type parameter in Pair">R</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-42">right</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-R" title="type parameter in Pair">R</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/Pair.html#line-43">right</a></span>()</div>
 <div class="block">Returns the value of the <a href="#param-right"><code>right</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
