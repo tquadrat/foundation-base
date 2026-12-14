@@ -19,7 +19,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T21:09:54.724662652Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-14T14:40:34.095532128Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -86,9 +86,8 @@ in the package <code>com.codepoetics.protonpack</code>.</div>
 <div class="col-first odd-row-color"><code>default <a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#filter(java.util.function.BiPredicate)" class="member-name-link">filter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;? super <a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>, ? super <a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;predicate)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Returns a stream consisting of the elements of this stream that match
-the given predicate.<br>
-<br>This is an intermediate operation.</div>
+<div class="block">Returns a stream consisting of the elements of this stream
+that match the given predicate.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#filter(java.util.function.Predicate)" class="member-name-link">filter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;predicate)</code></div>
@@ -96,7 +95,8 @@ the given predicate.<br>
 <div class="col-first odd-row-color"><code>default <a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>,<wbr><a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#inverseMapping()" class="member-name-link">inverseMapping</a>()</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Returns a <code>MapStream</code> from which the key and values are reversed.</div>
+<div class="block">Returns a <code>MapStream</code> from which the key and values are
+reversed.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#limit(long)" class="member-name-link">limit</a><wbr>(long&nbsp;limit)</code></div>
@@ -126,35 +126,36 @@ map.</div>
 <div class="col-first odd-row-color"><code>default <a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#mergeKeys(java.util.function.BinaryOperator)" class="member-name-link">mergeKeys</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BinaryOperator.html" title="class or interface in java.util.function" class="external-link">BinaryOperator</a>&lt;<a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;mergeFunction)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Merges keys of the stream into a new stream with the provided merge
-function.</div>
+<div class="block">Merges keys of the stream into a new stream with the
+provided merge function.</div>
 </div>
 <div class="col-first even-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(java.util.Collection)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;&gt;&nbsp;nvps)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from a
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link"><code>Collection</code></a>
-of key-value pairs</div>
+of key-value pairs.</div>
 </div>
 <div class="col-first odd-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(java.util.Map.Entry...)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;...&nbsp;nvps)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from some
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from some key-value pairs.</div>
 </div>
 <div class="col-first even-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(java.util.Map)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;&nbsp;map)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from an
-instance of
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from an instance of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</div>
 </div>
 <div class="col-first odd-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key,
  V&nbsp;value)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from a single
-key-value pair.</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from a single key-value pair.</div>
 </div>
 <div class="col-first even-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -162,8 +163,8 @@ key-value pair.</div>
  K&nbsp;key2,
  V&nbsp;value2)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from two
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from two key-value pairs.</div>
 </div>
 <div class="col-first odd-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(K,V,K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -173,8 +174,8 @@ key-value pairs</div>
  K&nbsp;key3,
  V&nbsp;value3)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from three
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from three key-value pairs.</div>
 </div>
 <div class="col-first even-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(K,V,K,V,K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -186,8 +187,8 @@ key-value pairs</div>
  K&nbsp;key4,
  V&nbsp;value4)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from four
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from four key-value pairs.</div>
 </div>
 <div class="col-first odd-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#of(K,V,K,V,K,V,K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -201,14 +202,14 @@ key-value pairs</div>
  K&nbsp;key5,
  V&nbsp;value5)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from five
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from five key-value pairs.</div>
 </div>
 <div class="col-first even-row-color"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">MapStream.</span><code><a href="../MapStream.html#ofMaps(java.util.Map...)" class="member-name-link">ofMaps</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;...&nbsp;maps)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from several
-instances of
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from several instances of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="../MapStream.html#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="../MapStream.html#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>

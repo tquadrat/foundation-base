@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Alexis Cartier, Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -53,8 +54,8 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.internal.DefaultMapStream;
 
 /**
- *  A stream of
- *  {@link java.util.Map.Entry Map.Entry&lt;K,V&gt;}.
+ *  <p>{@summary A stream of
+ *  {@link java.util.Map.Entry Map.Entry&lt;K,V&gt;}.}</p>
  *
  *  @param  <K> The type of the map keys.
  *  @param  <V> The type of the map values.
@@ -76,23 +77,23 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Returns a
+     *  <p>{@summary Returns a
      *  {@link Map}
-     *  from the stream. If there are identical keys in the stream,
+     *  from the stream.} If there are identical keys in the stream,
      *  {@link #mergeKeys()}
      *  should be called before. Alternatively,
      *  {@link #collect(BinaryOperator)}
-     *  could be used.
+     *  could be used.</p>
      *
      *  @return A map from the values of the stream.
      */
     public default Map<K,V> collect() { return collect( toMap( Entry::getKey, Entry::getValue ) ); }
 
     /**
-     *  Returns a
+     *  <p>{@summary Returns a
      *  {@link Map}
-     *  from the stream. If there are similar keys in the stream, the merge
-     *  function will be applied to merge the values of those keys.
+     *  from the stream.} If there are similar keys in the stream, the merge
+     *  function will be applied to merge the values of those keys.</p>
      *
      *  @param  mergeFunction   The function that is used to merge the values
      *      with identical keys.
@@ -107,20 +108,20 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     public MapStream<K,V> distinct();
 
     /**
-     *  Returns a stream consisting only of the values of underlying map for
-     *  this {@code MapStream}.<br>
-     *  <br>This is an intermediate operation.
+     *  <p>{@summary Returns a stream consisting only of the values of
+     *  underlying map for this {@class}.}</p>
+     *  <p>This is an intermediate operation.</p>
      *
-     * @return The new stream.
+     *  @return The new stream.
      */
     public default Stream<V> dropKeys() { return map( Entry::getValue ); }
 
     /**
-     *  Returns a stream consisting only of the keys of underlying map for
-     *  this {@code MapStream}.<br>
-     *  <br>This is an intermediate operation.
+     *  <p>{@summary Returns a stream consisting only of the keys of underlying
+     *  map for this {@class}.}</p>
+     *  <p>This is an intermediate operation.</p>
      *
-     * @return The new stream.
+     *  @return The new stream.
      */
     public default Stream<K> dropValues() { return map( Entry::getKey ); }
 
@@ -131,9 +132,9 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     public MapStream<K,V> filter( Predicate<? super Entry<K,V>> predicate );
 
     /**
-     *  Returns a stream consisting of the elements of this stream that match
-     *  the given predicate.<br>
-     *  <br>This is an intermediate operation.
+     *  <p>{@summary Returns a stream consisting of the elements of this stream
+     *  that match the given predicate.}</p>
+     *  <p>This is an intermediate operation.</p>
      *
      *  @param  predicate   A non-interfering, stateless predicate to apply to
      *      each element to determine if it should be included.
@@ -147,17 +148,17 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  filter()
 
     /**
-     *  Performs an action for each entry of the
+     *  <p>{@summary Performs an action for each entry of the
      *  {@link Map}
-     *  that was used to construct this stream.<br>
-     *  <br>This is a terminal operation.<br>
-     *  <br>The behaviour of this operation is explicitly nondeterministic. For
+     *  that was used to construct this stream.}</p>
+     *  <p>This is a terminal operation.</p>
+     *  <p>The behaviour of this operation is explicitly nondeterministic. For
      *  parallel stream pipelines, this operation does <em>not</em> guarantee
      *  to respect the encounter order of the stream, as doing so would
      *  sacrifice the benefit of parallelism. For any given element, the action
      *  may be performed at whatever time and in whatever thread the library
      *  chooses. If the action accesses shared state, it is responsible for
-     *  providing the required synchronisation.
+     *  providing the required synchronisation.</p>
      *
      *  @param  action  A non-interfering action to perform on the entries.
      */
@@ -167,9 +168,10 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  forEach()
 
     /**
-     * Returns a {@code MapStream} from which the key and values are reversed.
+     *  <p>{@summary Returns a {@class} from which the key and values are
+     *  reversed.}</p>
      *
-     * @return A new map stream.
+     *  @return A new map stream.
      */
     public default MapStream<V,K> inverseMapping()
     {
@@ -186,14 +188,14 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     public MapStream<K,V> limit( final long limit );
 
     /**
-     *  Returns a stream consisting of the results of applying the given
-     *  function to the elements of this stream.<br>
-     *  <br>This is an intermediate operation.
+     *  <p>{@summary Returns a stream consisting of the results of applying the
+     *  given function to the elements of this stream.}</p>
+     *  <p>This is an intermediate operation.</p>
      *
      *  @param  <R> The element type of the new stream.
      *  @param  mapper  A non-interfering, stateless function to apply to each
      *      element.
-     * @return The new stream.
+     *  @return The new stream.
      */
     public default <R> Stream<R> map( final BiFunction<K,V,? extends R> mapper )
     {
@@ -226,14 +228,14 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  mapEntries()
 
     /**
-     *  Applies the mapping for each key in the map. If the mapping function is
-     *  not bijective,
+     *  <p>{@summary Applies the mapping for each key in the map.} If the
+     *  mapping function is not bijective,
      *  {@link #mergeKeys()}
      *  or
      *  {@link #mergeKeys(BinaryOperator)}
      *  needs to be called before, or a merge function has to be provided
      *  when calling
-     *  {@link #collect(BinaryOperator) collect()}.
+     *  {@link #collect(BinaryOperator) collect()}.</p>
      *
      *  @param  <K1> The type of the map keys.
      *  @param  mapper  The key mapping to be applied.
@@ -248,7 +250,7 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  mapKeys()
 
     /**
-     *  Applies the mapping for each value in the map.
+     *  <p>{@summary Applies the mapping for each value in the map.}</p>
      *
      *  @param  <V1> The type of the map values.
      *  @param  mapper  The value mapping to be applied.
@@ -263,15 +265,15 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  mapValues()
 
     /**
-     *  Merges the keys of the stream into a new stream.
+     *  <p>{@summary Merges the keys of the stream into a new stream.}</p>
      *
      *  @return A new map stream.
      */
     public default MapStream<K,List<V>> mergeKeys() { return of( collect( groupingBy( Entry::getKey, mapping( Entry::getValue, Collectors.toList() ) ) ) ); }
 
     /**
-     *  Merges keys of the stream into a new stream with the provided merge
-     *  function.
+     *  <p>{@summary Merges keys of the stream into a new stream with the
+     *  provided merge function.}</p>
      *
      *  @param  mergeFunction   The merge function.
      *  @return A new map stream.
@@ -279,8 +281,8 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     public default MapStream<K,V> mergeKeys( final BinaryOperator<V> mergeFunction ) { return of( collect( mergeFunction ) ); }
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from a single
-     *  key-value pair.
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from a single key-value pair.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -298,8 +300,8 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from two
-     *  key-value pairs
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from two key-value pairs.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -322,8 +324,8 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from three
-     *  key-value pairs
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from three key-value pairs.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -350,8 +352,8 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from four
-     *  key-value pairs
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from four key-value pairs.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -381,8 +383,8 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from five
-     *  key-value pairs
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from five key-value pairs.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -415,8 +417,8 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from some
-     *  key-value pairs
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from some key-value pairs.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -434,9 +436,10 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from a
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from a
      *  {@link Collection}
-     *  of key-value pairs
+     *  of key-value pairs.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -453,9 +456,9 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     }   //  of()
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from an
-     *  instance of
-     *  {@link Map}.
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from an instance of
+     *  {@link Map}.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.
@@ -466,9 +469,9 @@ public interface MapStream<K,V> extends Stream<Entry<K,V>>
     public static <K,V> MapStream<K,V> of( final Map<K,V> map ) { return new DefaultMapStream<>( map.entrySet().stream() ); }
 
     /**
-     *  Factory for a {@code MapStream<K,V>}; constructs a stream from several
-     *  instances of
-     *  {@link Map}.
+     *  <p>{@summary Factory for a {@code MapStream<K,V>}; constructs a stream
+     *  from several instances of
+     *  {@link Map}.}</p>
      *
      *  @param  <K> The type of the map keys.
      *  @param  <V> The type of the map values.

@@ -25,6 +25,7 @@ import java.math.BigDecimal;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
@@ -64,18 +65,19 @@ public final class CommonConstants
         \*-----------*/
     //---* Some character constants *------------------------------------------
     /**
-     *  The horizontal ellipsis: &hellip;
-     *  (&amp;hellip;/&amp;#8230;/&amp;#x2026;/\u2026).
+     *  <p>{@summary The horizontal ellipsis: &hellip;
+     *  (&amp;hellip;/&amp;#8230;/&amp;#x2026;/\u2026).}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char CHAR_ELLIPSIS = '\u2026';
 
     /**
-     *  The hyphen character (&amp;#8208;/&amp;#x2010;/\u2010/HYPHEN).<br>
-     *  <br>This is different from the character '&#x002D;' (HYPHEN-MINUS),
+     *  <p>{@summary The hyphen character
+     *  (&amp;#8208;/&amp;#x2010;/\u2010/HYPHEN).}</p>
+     *  <p>This is different from the character '&#x002D;' (HYPHEN-MINUS),
      *  although it looks similar. This character can be used as a replacement
      *  for the HYPHEN-MINUS in contexts where HYPHEN-MINUS has a special
-     *  meaning.
+     *  meaning.</p>
      */
     /*
      * For some reason, Javadoc refuses to accept both &#8208; and &#x2010;
@@ -85,20 +87,23 @@ public final class CommonConstants
     public static final char CHAR_HYPHEN = '\u2010';
 
     /**
-     *  The non-breaking space character (&amp;#x00A0;/\u00A0).
+     *  <p>{@summary The non-breaking space character
+     *  (&amp;#x00A0;/\u00A0).}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char CHAR_NBSP = '\u00A0';
 
     /**
-     *  The  small non-breaking space character (&amp;#x202F;/\u202F).
+     *  <p>{@summary The  small non-breaking space character
+     *  (&amp;#x202F;/\u202F).}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char CHAR_NNBSP = '\u202F';
 
     /**
-     *  The zero-width non-breaking space character; in fact, the 'word joiner'
-     *  character that should be used instead of the original character.
+     *  <p>{@summary The zero-width non-breaking space character; in fact, the
+     *  'word joiner' character that should be used instead of the original
+     *  character.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char CHAR_ZWNBSP = '\u2060';
@@ -113,31 +118,32 @@ public final class CommonConstants
     public static final Object [] EMPTY_Object_ARRAY = new Object [0];
 
     /**
-     *  An empty array of
+     *  <p>{@summary An empty array of
      *  {@link String}
-     *  instances.
+     *  instances.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String [] EMPTY_String_ARRAY = new String [0];
 
     //---* Numerical constants that are not in Math *--------------------------
     /**
-     *  The Gravity constant:
-     *  6.672E-11&nbsp;(N&nbsp;*&nbsp;m<sup>2</sup>)/(kg<sup>2</sup>). An
+     *  <p>{@summary The Gravity constant:
+     *  6.672E-11&nbsp;(N&nbsp;*&nbsp;m<sup>2</sup>)/(kg<sup>2</sup>).} An
      *  alternative unit for the constant is
-     *  (m<sup>3</sup>)/(kg&nbsp;*&nbsp;s<sup>2</sup>).
+     *  (m<sup>3</sup>)/(kg&nbsp;*&nbsp;s<sup>2</sup>).</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final BigDecimal GRAVITY_CONSTANT = new BigDecimal( "6.672E-11" );
 
     /**
-     *  The speed of light in km per second = 299792.458&nbsp;km/s.
+     *  <p>{@summary The speed of light in km per second =
+     *  299792.458&nbsp;km/s.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final BigDecimal SPEED_OF_LIGHT =  new BigDecimal( "299792.458" );
 
     /**
-     *  The value for 1 G: 9.80665&nbsp;m/(s<sup>2</sup>)
+     *  <p>{@summary The value for 1 G: 9.80665&nbsp;m/(s<sup>2</sup>)}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final BigDecimal STANDARD_G =  new BigDecimal( "9.80665" );
@@ -152,12 +158,13 @@ public final class CommonConstants
      *
      *  @see java.util.UUID
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final long TIME_DELTA_BEGINGREGORIAN2BEGINEPOCH = 12219292800L;
 
     /**
-     *  The length of a (tropical) year in days, according to SI:
-     *  365.242190517&nbsp;d.
+     *  <p>{@summary The length of a (tropical) year in days, according to SI:
+     *  365.242190517&nbsp;d.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final BigDecimal TROPICAL_YEAR =  new BigDecimal( "365.242190517" );
@@ -168,7 +175,7 @@ public final class CommonConstants
      * are commonly used on all operating systems.
      */
     /**
-     *  The Java installation directory: {@value}.
+     *  <p>{@summary The Java installation directory: {@value}.}</p>
      *
      *  @see #PROPERTY_JAVA_HOME
      */
@@ -185,21 +192,22 @@ public final class CommonConstants
     public static final String PROPERTY_APPLICATIONID = "org.tquadrat.logging.applicationId";
 
     /**
-     *  The vested system property for the current class path: {@value}.
+     *  <p>{@summary The vested system property for the current class path:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_CLASSPATH = "java.class.path";
 
     /**
-     *  The vested system property for the architecture of the current CPU:
-     *  {@value}.
+     *  <p>{@summary The vested system property for the architecture of the
+     *  current CPU: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_CPUARCHITECTURE = "os.arch";
 
     /**
-     *  The vested system property for the file encoding used by the JVM:
-     *  {@value}.
+     *  <p>{@summary The vested system property for the default file encoding
+     *  used by the JVM: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.6" )
     public static final String PROPERTY_FILE_ENCODING = "file.encoding";
@@ -240,73 +248,78 @@ public final class CommonConstants
     public static final String PROPERTY_IS_TEST = "isTest";
 
     /**
-     *  The vested system property for the Java installation directory:
-     *  {@value}.
+     *  <p>{@summary The vested system property for the Java installation
+     *  directory: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JAVA_HOME = "java.home";
 
     /**
-     *  The system property for the name of the Java runtime: {@value}.
+     *  <p>{@summary The system property for the name of the Java runtime:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JAVA_RUNTIME = "java.runtime.name";
 
     /**
-     *  The vested system property for the Java vendor: {@value}.
+     *  <p>{@summary The vested system property for the Java vendor:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JAVA_VENDOR = "java.vendor";
 
     /**
-     *  The vested system property for the homepage URL of the Java vendor:
-     *  {@value}.
+     *  <p>{@summary The vested system property for the homepage URL of the
+     *  Java vendor: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JAVA_VENDOR_URL = "java.vendor.url";
 
     /**
-     *  The vested system property for the Java version: {@value}.
+     *  <p>{@summary The vested system property for the Java version:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JAVA_VERSION = "java.version";
 
     /**
-     *  The vested system property for the name of the current JVM: {@value}.
+     *  <p>{@summary The vested system property for the name of the current
+     *  JVM: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JVM_NAME = "java.vm.name";
 
     /**
-     *  The vested system property for the name of the vendor for the current
-     *  JVM: {@value}.
+     *  <p>{@summary The vested system property for the name of the vendor for
+     *  the current JVM: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JVM_VENDOR = "java.vm.vendor";
 
     /**
-     *  The vested system property for the version of the current JVM:
-     *  {@value}.
+     *  <p>{@summary The vested system property for the version of the current
+     *  JVM: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_JVM_VERSION = "java.vm.version";
 
     /**
-     *  The vested system property for the line separator: {@value}.
+     *  <p>{@summary The vested system property for the line separator:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_LINE_SEPARATOR = "line.separator";
 
     /**
-     *  The optional system property for the name of the class that provides
-     *  the configuration the JDK logger: {@value}.
+     *  <p>{@summary The optional system property for the name of the class
+     *  that provides the configuration the JDK logger: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_LOGGING_CONFIG_CLASS = "java.util.logging.config.class";
 
     /**
-     *  The optional system property for the name of the configuration file for
-     *  the JDK logger: {@value}.
+     *  <p>{@summary The optional system property for the name of the
+     *  configuration file for the JDK logger: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_LOGGING_CONFIG_FILE = "java.util.logging.config.file";
@@ -321,75 +334,78 @@ public final class CommonConstants
     public static final String PROPERTY_MAIL_SESSION_DEBUG = "javax.mail.Session.debug";
 
     /**
-     *  The (vested [?]) system property for the current module path: {@value}.
+     *  <p>{@summary The (vested [?]) system property for the current module
+     *  path: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_MODULEPATH = "jdk.module.path";
 
     /**
-     *  The system property for the name of the packages with URL protocol
-     *  handlers: {@value}.
+     *  <p>{@summary The system property for the name of the packages with URL
+     *  protocol handlers: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_NET_PROTOCOL_PKGS = "java.protocol.handler.pkgs";
 
     /**
-     *  The vested system property for the name of the current operating
-     *  system: {@value}.
+     *  <p>{@summary The vested system property for the name of the current
+     *  operating system: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_OSNAME = "os.name";
 
     /**
-     *  The vested system property for the version of the current operating
-     *  system: {@value}.
+     *  <p>{@summary The vested system property for the version of the current
+     *  operating system: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_OSVERSION = "os.version";
 
     /**
-     *  The system property for the location of the system preferences files on
-     *  a UNIX/Linux system: {@value}.<br>
-     *  <br>If not set, the location is {@code /etc/}, resulting to
-     *  {@code /etc/.java/.systemPrefs}.<br>
-     *  <br>If the default location is used, the respective folder has to be
+     *  <p>{@summary The system property for the location of the system
+     *  preferences files on a UNIX/Linux system: {@value}.}</p>
+     *  <p>If not set, the location is {@code /etc/}, resulting to
+     *  {@code /etc/.java/.systemPrefs}.</p>
+     *  <p>If the default location is used, the respective folder has to be
      *  created by a user with {@code root} permissions; the files in there
      *  should have the rights 544, while the folder and its sub-folders should
-     *  have 755.
+     *  have 755.</p>
      */
     @API( status = STABLE, since = "0.0.6" )
     public static final String PROPERTY_PREFS_ROOT_SYSTEM = "java.util.prefs.systemRoot";
 
     /**
-     *  The system property for the location of the user preferences files on
-     *  a UNIX/Linux system: {@value}.<br>
-     *  <br>If not set, the location is {@code ~/}, resulting to
-     *  {@code ~/.java/.userPrefs/}.
+     *  <p>{@summary The system property for the location of the user
+     *  preferences files on a UNIX/Linux system: {@value}.}</p>
+     *  <p>If not set, the location is {@code ~/}, resulting to
+     *  {@code ~/.java/.userPrefs/}.</p>
      */
     @API( status = STABLE, since = "0.0.6" )
     public static final String PROPERTY_PREFS_ROOT_USER = "java.util.prefs.userRoot";
 
     /**
-     *  The system property for the synchronisation interval of the preferences
-     *  on a UNIX/Linux system, in seconds: {@value}.<br>
-     *  <br>If not set, the interval is 30 seconds. The minimum value is one
-     *  second.
+     *  <p>{@summary The system property for the synchronisation interval of
+     *  the preferences on a UNIX/Linux system, in seconds: {@value}.}</p>
+     *  <p>If not set, the interval is 30 seconds. The minimum value is one
+     *  second.</p>
      */
     @API( status = STABLE, since = "0.0.6" )
     public static final String PROPERTY_PREFS_SYNC = "java.util.prefs.syncInterval";
 
     /**
-     *  <p>{@summary The system property that is used to force the encoding for a
+     *  <p>{@summary The system property that is used to force the encoding for
+     *  a
      *  {@link PropertyResourceBundle}:
      *  {@value}.} Valid values are &quot;{@code UTF-8}&quot; and
-     *  &quot;{@code ISO-8859-1}&quot;.
+     *  &quot;{@code ISO-8859-1}&quot;.</p>
      */
     @API( status = STABLE, since = "0.1.0" )
     public static final String PROPERTY_RESOURCEBUNDLE_ENCODING = "java.util.PropertyResourceBundle.encoding";
 
     /**
-     *  The system property for the class name of the SAX XML parser factory:
-     *  {@value}.<br>
+     *  <p>{@summary The system property for the class name of the SAX XML
+     *  parser factory:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.7" )
     public static final String PROPERTY_SAX_PARSER_FACTORY = "javax.xml.parsers.SAXParserFactory";
@@ -402,7 +418,8 @@ public final class CommonConstants
     public static final String PROPERTY_SSL_KEYSTORE = "javax.net.ssl.keyStore";
 
     /**
-     *  The system property for the password for the SSL key store: {@value}.
+     *  <p>{@summary The system property for the password for the SSL key
+     *  store: {@value}.}</p>
      *
      *  @see #PROPERTY_SSL_KEYSTORE
      */
@@ -410,8 +427,8 @@ public final class CommonConstants
     public static final String PROPERTY_SSL_KEYSTORE_PASSWORD = "javax.net.ssl.keyStorePassword";
 
     /**
-     *  The vested system property for the name of the {@code temp} folder that
-     *  is used by the current user: {@value}.
+     *  <p>{@summary The vested system property for the name of the
+     *  {@code temp} folder that is used by the current user: {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String PROPERTY_TEMPFOLDER = "java.io.tmpdir";
@@ -463,6 +480,7 @@ public final class CommonConstants
      *
      *  @see StandardCharsets
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final Charset ASCII = StandardCharsets.US_ASCII;
 
@@ -489,6 +507,7 @@ public final class CommonConstants
      *
      *  @see StandardCharsets
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final Charset UTF8 = StandardCharsets.UTF_8;
 
@@ -506,7 +525,8 @@ public final class CommonConstants
     public static final TimeZone UTC;
 
     /**
-     *  The basic time zone (the time zone for the 'Universal Time Code').
+     *  <p>{@summary The basic time zone (the time zone for the 'Universal Time
+     *  Code').}</p>
      *
      *  @deprecated Use
      *      {@link ZoneOffset#UTC}
@@ -776,58 +796,68 @@ public final class CommonConstants
 
     //---* Other useful constants *--------------------------------------------
     /**
-     *  The line terminator as defined by the underlying operating system.
+     *  <p>{@summary The line terminator as defined by the underlying operating
+     *  system.}</p>
+     *
+     *  @see #PROPERTY_LINE_SEPARATOR
+     *  @see System#lineSeparator()
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final String CR;
 
     /**
-     *  The decimal separator for the current locale.
+     *  <p>{@summary The decimal separator for the current locale.}</p>
+     *
+     *  @see DecimalFormatSymbols#getDecimalSeparator()
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char DECIMAL_SEPARATOR;
 
     /**
-     *  The default application id if nothing else could be used: {@value}.
+     *  <p>{@summary The default application id if nothing else could be used:
+     *  {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String DEFAULT_APPLICATION_ID = "Default Program Main";
 
     /**
-     *  The empty string.
+     *  <p>{@summary The empty string.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String EMPTY_STRING;
 
     /**
-     *  An empty char sequence.
+     *  <p>{@summary An empty char sequence.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final CharSequence EMPTY_CHARSEQUENCE;
 
     /**
-     *  The End-Of-File marker for streams: {@value}.
+     *  <p>{@summary The End-Of-File marker for IO streams: {@value}.}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final int EOF = -1;
 
     /**
-     *  The index value indicating that nothing was found: {@value}. See for
-     *  example
-     *  {@link String#indexOf(int)}.
+     *  <p>{@summary The index value indicating that nothing was found:
+     *  {@value}.} See for example
+     *  {@link String#indexOf(int)}.</p>
      */
     @API( status = STABLE, since = "0.1.0" )
     public static final int NOT_FOUND = -1;
 
     /**
-     *  A String containing only {@code NUL} (the
-     *  {@link #NULL_CHAR}).
+     *  <p>{@summary A String containing only {@code NUL} (the
+     *  {@link #NULL_CHAR}).}</p>
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.1.0" )
     public static final String NUL;
 
     /**
-     *  The null character.
+     *  <p>{@summary The null character.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char NULL_CHAR;
@@ -839,14 +869,14 @@ public final class CommonConstants
     public static final String NULL_STRING;
 
     /**
-     *  The grouping separator for the current locale, used with large numbers
-     *  to separate thousands.
+     *  <p>{@summary The grouping separator for the current locale, used with
+     *  large numbers to separate thousands.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final char THOUSANDS_SEPARATOR;
 
     /**
-     *  A String containing the sequence {@value}.
+     *  <p>{@summary A String containing the sequence {@value}.}</p>
      */
     @API( status = STABLE, since = "0.0.5" )
     public static final String UNKNOWN_STRING = "<UNKNOWN>";

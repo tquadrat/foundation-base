@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -26,20 +27,21 @@
 
 package org.tquadrat.foundation.stream.internal;
 
-import org.apiguardian.api.API;
-import org.tquadrat.foundation.annotation.ClassVersion;
+import static org.apiguardian.api.API.Status.INTERNAL;
+import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
 import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import static org.apiguardian.api.API.Status.INTERNAL;
-import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import org.apiguardian.api.API;
+import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Spliterator}
- *  that skips elements on the stream that do not match the provided condition.
+ *  that skips elements on the stream that do not match the provided
+ *  condition.}</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -58,17 +60,18 @@ public final class SkipUntilSpliterator<T> implements Spliterator<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The condition.
+     *  <p>{@summary The condition.}</p>
      */
     private final Predicate<T> m_Condition;
 
     /**
-     *  The flag that indicates whether the condition was met or not.
+     *  <p>{@summary The flag that indicates whether the condition was met or
+     *  not.}</p>
      */
     private boolean m_ConditionMet = false;
 
     /**
-     *  The source.
+     *  <p>{@summary The source.}</p>
      */
     private final Spliterator<T> m_Source;
 
@@ -76,7 +79,7 @@ public final class SkipUntilSpliterator<T> implements Spliterator<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code SkipUntilSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  source  The source stream.
      *  @param  condition   The condition to apply to elements of the source
@@ -92,7 +95,7 @@ public final class SkipUntilSpliterator<T> implements Spliterator<T>
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Factory method for instances of {@code SkipUntilSpliterator}-
+     *  <p>{@summary Factory method for instances of {@class}.}</p>
      *
      *  @param  <T> The type of elements for the source spliterators.
      *  @param  source  The source stream.

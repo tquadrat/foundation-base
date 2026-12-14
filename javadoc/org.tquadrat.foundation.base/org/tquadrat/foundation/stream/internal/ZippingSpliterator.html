@@ -29,7 +29,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T21:09:54.724662652Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-14T14:40:34.095532128Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -120,12 +120,12 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: ZippingSpliterator.java 1060 2023-09-24 19:21:40Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-57">ZippingSpliterator</a>&lt;L,<wbr>R,<wbr>O&gt;</span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-58">ZippingSpliterator</a>&lt;L,<wbr>R,<wbr>O&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;O&gt;</span></div>
-<div class="block">An implementation of
+<div class="block"><p>An implementation of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link"><code>Spliterator</code></a>
-that zips two streams into one.</div>
+that zips two streams into one.</p></div>
 <dl class="notes">
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Dominic Fox</dd>
@@ -190,7 +190,8 @@ that zips two streams into one.</div>
 <div class="col-first even-row-color"><code>private boolean</code></div>
 <div class="col-second even-row-color"><code><a href="#m_RightHadNext" class="member-name-link">m_RightHadNext</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Flag the indicates whether the right-hand source has the next value.</div>
+<div class="block">Flag that indicates whether the right-hand source has the
+next value.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a><wbr>&lt;<a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#m_Rights" class="member-name-link">m_Rights</a></code></div>
@@ -217,7 +218,7 @@ that zips two streams into one.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>&gt;&nbsp;rights,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>,<wbr><a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>,<wbr><a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;&nbsp;combiner)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>ZippingSpliterator</code> instance.</div>
+<div class="block">Creates a new instance of <code>ZippingSpliterator</code>.</div>
 </div>
 </div>
 </section>
@@ -276,8 +277,8 @@ that zips two streams into one.</div>
 <section class="detail" id="m_Combiner">
 <h3>m_Combiner</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>,<wbr><a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>,<wbr><a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-67">m_Combiner</a></span></div>
-<div class="block">The combiner function.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>,<wbr><a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>,<wbr><a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-68">m_Combiner</a></span></div>
+<div class="block"><p>The combiner function.</p></div>
 </div>
 </section>
 </li>
@@ -285,8 +286,8 @@ that zips two streams into one.</div>
 <section class="detail" id="m_Lefts">
 <h3>m_Lefts</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-72">m_Lefts</a></span></div>
-<div class="block">The left-hand source.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-73">m_Lefts</a></span></div>
+<div class="block"><p>The left-hand source.</p></div>
 </div>
 </section>
 </li>
@@ -294,8 +295,9 @@ that zips two streams into one.</div>
 <section class="detail" id="m_RightHadNext">
 <h3>m_RightHadNext</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-77">m_RightHadNext</a></span></div>
-<div class="block">Flag the indicates whether the right-hand source has the next value.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-79">m_RightHadNext</a></span></div>
+<div class="block"><p>Flag that indicates whether the right-hand source has the
+next value.</p></div>
 </div>
 </section>
 </li>
@@ -303,8 +305,8 @@ that zips two streams into one.</div>
 <section class="detail" id="m_Rights">
 <h3>m_Rights</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-82">m_Rights</a></span></div>
-<div class="block">The right-hand source.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-84">m_Rights</a></span></div>
+<div class="block"><p>The right-hand source.</p></div>
 </div>
 </section>
 </li>
@@ -320,10 +322,10 @@ that zips two streams into one.</div>
 <section class="detail" id="&lt;init&gt;(java.util.Spliterator,java.util.Spliterator,java.util.function.BiFunction)">
 <h3>ZippingSpliterator</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-94">ZippingSpliterator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;&nbsp;lefts,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-96">ZippingSpliterator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;&nbsp;lefts,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>&gt;&nbsp;rights,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>,<wbr><a href="#type-param-R" title="type parameter in ZippingSpliterator">R</a>,<wbr><a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;&nbsp;combiner)</span></div>
-<div class="block">Creates a new <code>ZippingSpliterator</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>ZippingSpliterator</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>lefts</code> - The left-hand source.</dd>
@@ -345,7 +347,7 @@ that zips two streams into one.</div>
 <section class="detail" id="characteristics()">
 <h3>characteristics</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-107">characteristics</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-109">characteristics</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#characteristics()" title="class or interface in java.util" class="external-link">characteristics</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;</code></dd>
@@ -357,7 +359,7 @@ that zips two streams into one.</div>
 <section class="detail" id="estimateSize()">
 <h3>estimateSize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-120">estimateSize</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-122">estimateSize</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#estimateSize()" title="class or interface in java.util" class="external-link">estimateSize</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;</code></dd>
@@ -369,7 +371,7 @@ that zips two streams into one.</div>
 <section class="detail" id="tryAdvance(java.util.function.Consumer)">
 <h3>tryAdvance</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-126">tryAdvance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-128">tryAdvance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;&nbsp;action)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#tryAdvance(java.util.function.Consumer)" title="class or interface in java.util" class="external-link">tryAdvance</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;</code></dd>
@@ -381,7 +383,7 @@ that zips two streams into one.</div>
 <section class="detail" id="trySplit()">
 <h3>trySplit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-144">trySplit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-O" title="type parameter in ZippingSpliterator">O</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-146">trySplit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#trySplit()" title="class or interface in java.util" class="external-link">trySplit</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-L" title="type parameter in ZippingSpliterator">L</a>&gt;</code></dd>
@@ -393,10 +395,10 @@ that zips two streams into one.</div>
 <section class="detail" id="zipping(java.util.Spliterator,java.util.Spliterator,java.util.function.BiFunction)">
 <h3>zipping</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="type-parameters">&lt;L,<wbr>R,<wbr>O&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;O&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-162">zipping</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;L&gt;&nbsp;lefts,
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="type-parameters">&lt;L,<wbr>R,<wbr>O&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;O&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/ZippingSpliterator.html#line-164">zipping</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;L&gt;&nbsp;lefts,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;R&gt;&nbsp;rights,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;L,<wbr>R,<wbr>O&gt;&nbsp;combiner)</span></div>
-<div class="block">Factory for instances of <code>ZippingSpliterator</code>.</div>
+<div class="block"><p>Factory for instances of <code>ZippingSpliterator</code>.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="zipping(java.util.Spliterator,java.util.Spliterator,java.util.function.BiFunction)-type-param-L"><code>L</code> - The type over which the &quot;left&quot; stream is

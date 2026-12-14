@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -38,13 +39,13 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Spliterator}
  *  that which takes a seed value and applies a generator to create the next
  *  value, feeding each new value back into the generator to create subsequent
- *  values. If the generator returns
+ *  values.} If the generator returns
  *  {@link Optional#empty()},
- *  then there are no more values.
+ *  then there are no more values.</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -63,13 +64,13 @@ public final class UnfoldSpliterator<T> implements Spliterator<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The current value.
+     *  <p>{@summary The current value.}</p>
      */
     @SuppressWarnings( "OptionalUsedAsFieldOrParameterType" )
     private Optional<T> m_Current;
 
     /**
-     *  The generator.
+     *  <p>{@summary The generator.}</p>
      */
     private final Function<T,Optional<T>> m_Generator;
 
@@ -77,7 +78,7 @@ public final class UnfoldSpliterator<T> implements Spliterator<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code UnfoldSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  seed    The initial value;may be {@null}.
      *  @param  generator   The generator.
@@ -111,7 +112,7 @@ public final class UnfoldSpliterator<T> implements Spliterator<T>
     public final long estimateSize() { return Long.MAX_VALUE; }
 
     /**
-     *  Factory for instances of {@code UnfoldSpliterator}.
+     *  <p>{@summary Factory for instances of {@class}.}</p>
      *
      *  @param  <T> The type of the stream elements.
      *  @param  seed    The initial value;may be {@null}.

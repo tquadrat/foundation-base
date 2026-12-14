@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -40,12 +41,13 @@ import java.util.stream.Stream;
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.Selector;
+import org.tquadrat.foundation.stream.Selectors;
 
 /**
- *  A selector function takes an array of values and returns the respective
- *  array index for the selected value. See
- *  {@link org.tquadrat.foundation.stream.Selectors}
- *  for some implementations of this interface.
+ *  <p>{@summary A selector function takes an array of values and returns the
+ *  respective array index for the selected value.} See
+ *  {@link Selectors}
+ *  for some implementations of this interface.</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -64,22 +66,22 @@ public final class InterleavingSpliterator<T> implements Spliterator<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The element buffer.
+     *  <p>{@summary The element buffer.}</p>
      */
     private T [] m_Buffer = null;
 
     /**
-     *  The supplier for the element buffer.
+     *  <p>{@summary The supplier for the element buffer.}</p>
      */
     private final Supplier<T []> m_BufferSupplier;
 
     /**
-     *  The selector function.
+     *  <p>{@summary The selector function.}</p>
      */
     private final Function<T [],Integer> m_Selector;
 
     /**
-     *  The source spliterators.
+     *  <p>{@summary The source spliterators.}</p>
      */
     private final Spliterator<T> [] m_Spliterators;
 
@@ -87,7 +89,7 @@ public final class InterleavingSpliterator<T> implements Spliterator<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code InterleavingSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  spliterators    The source spliterators.
      *  @param  bufferSupplier  The supplier for the element buffer.
@@ -145,7 +147,7 @@ public final class InterleavingSpliterator<T> implements Spliterator<T>
     }   //  getExactSizeIfKnown()
 
     /**
-     *  Factory method for instances of {@code InterleavingSpliterator}.
+     *  <p>{@summary Factory method for instances of {@class}.}</p>
      *
      *  @param  <T> The type of the values to select from.
      *  @param  spliterators    The source spliterators.
@@ -172,7 +174,7 @@ public final class InterleavingSpliterator<T> implements Spliterator<T>
 
         //---* Done *----------------------------------------------------------
         return retValue;
-    }
+    }   //  interleaving()
 
     /**
      *  {@inheritDoc}

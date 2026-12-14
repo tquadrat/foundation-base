@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -39,10 +40,10 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Spliterator}
  *  that aggregates the elements of the stream based on a provided
- *  {@link BiPredicate Predicate}.
+ *  {@link BiPredicate Predicate}.}</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -61,17 +62,17 @@ public class AggregatingSpliterator<I> implements Spliterator<List<I>>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The predicate.
+     *  <p>{@summary The predicate.}</p>
      */
     private final BiPredicate<List<I>,I> m_Condition;
 
     /**
-     *  The current slide.
+     *  <p>{@summary The current slide.}</p>
      */
     private List<I> m_CurrentSlide = new ArrayList<>();
 
     /**
-     *  The source.
+     *  <p>{@summary The source.}</p>
      */
     private final Spliterator<I> m_Source;
 
@@ -79,7 +80,7 @@ public class AggregatingSpliterator<I> implements Spliterator<List<I>>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code AggregatingSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  source  The source.
      *  @param  predicate   The predicate.
@@ -113,7 +114,8 @@ public class AggregatingSpliterator<I> implements Spliterator<List<I>>
     public final long estimateSize() { return m_Source.estimateSize(); }
 
     /**
-     *  Checks whether the current element is on the current slide.
+     *  <p>{@summary Checks whether the current element is on the current
+     *  slide.}</p>
      *
      *  @param  currentElement  The current element.
      *  @return {@true} if the current element is on the current slide.

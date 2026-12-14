@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -34,10 +35,10 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  A selector function takes an array of values and returns the respective
- *  array index for the selected value. See
+ *  <p>{@summary A selector function takes an array of values and returns the
+ *  respective array index for the selected value.} See
  *  {@link Selectors}
- *  for some implementations of this interface.
+ *  for some implementations of this interface.</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org

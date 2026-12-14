@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -42,9 +43,9 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.annotation.NotRecord;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Spliterator}
- *  that merges streams.
+ *  that merges streams.}</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -66,17 +67,17 @@ public final class MergingSpliterator<T,O> implements Spliterator<O>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The merger function.
+     *  <p>{@summary The merger function.}</p>
      */
     private final BiFunction<O,T,O> m_Merger;
 
     /**
-     *  The sources.
+     *  <p>{@summary The sources.}</p>
      */
     private final Spliterator<T> [] m_Sources;
 
     /**
-     *  The unit supplier.
+     *  <p>{@summary The unit supplier.}</p>
      */
     private final Supplier<O> m_UnitSupplier;
 
@@ -84,7 +85,7 @@ public final class MergingSpliterator<T,O> implements Spliterator<O>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code MergingSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  sources The sources.
      *  @param  unitSupplier    Supplies the initial &quot;zero&quot; or
@@ -131,7 +132,7 @@ public final class MergingSpliterator<T,O> implements Spliterator<O>
     }   //  estimateSize()
 
     /**
-     *  Factory method for instances of {@code MergingSpliterator}.
+     *  <p>{@summary Factory method for instances of {@class}.}</p>
      *
      *  @param  <O> The type of the elements in the resulting spliterator.
      *  @param  <T> The type of the elements in the source spliterators.

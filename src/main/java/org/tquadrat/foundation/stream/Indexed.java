@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -38,8 +39,8 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  A value combined with an index, indicating its position in an ordered
- *  sequence.
+ *  <p>{@summary A value combined with an index, indicating its position in an
+ *  ordered sequence.}</p>
  *
  *  @param  <T> The type of the indexed value.
  *
@@ -58,14 +59,14 @@ public final class Indexed<T> implements Map.Entry<Long,T>, Serializable
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The index.
+     *  <p>{@summary The index.}</p>
      *
      *  @serial
      */
     private final long m_Index;
 
     /**
-     *  The value.
+     *  <p>{@summary The value.}</p>
      *
      *  @serial
      */
@@ -75,7 +76,7 @@ public final class Indexed<T> implements Map.Entry<Long,T>, Serializable
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code Indexed} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  index   The index.
      *  @param  value   The value.
@@ -90,7 +91,8 @@ public final class Indexed<T> implements Map.Entry<Long,T>, Serializable
     ====** Static Initialisations **===========================================
         \*------------------------*/
     /**
-     *  The serial version UID for objects of this class: {@value}.
+     *  <p>{@summary The serial version UID for objects of this class:
+     *  {@value}.}</p>
      *
      *  @hidden
      */
@@ -101,8 +103,8 @@ public final class Indexed<T> implements Map.Entry<Long,T>, Serializable
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Factory method for instances of {@code Indexed}; it combines an index
-     *  and a value into an indexed value.
+     *  <p>{@summary Factory method for instances of {@class}; it combines an
+     *  index and a value into an indexed value.}</p>
      *
      *  @param  <T> The type of the value.
      *  @param  index   The index of the value.
@@ -136,7 +138,7 @@ public final class Indexed<T> implements Map.Entry<Long,T>, Serializable
     }   //  equals()
 
     /**
-     *  Returns the index.
+     *  <p>{@summary Returns the index.}</p>
      *
      *  @return The index.
      */
@@ -149,7 +151,7 @@ public final class Indexed<T> implements Map.Entry<Long,T>, Serializable
     public final Long getKey() { return Long.valueOf( m_Index ); }
 
     /**
-     *  The indexed value.
+     *  <p>{@summary The indexed value.}</p>
      *
      *  @return The value.
      */

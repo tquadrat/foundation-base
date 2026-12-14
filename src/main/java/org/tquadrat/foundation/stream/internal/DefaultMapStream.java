@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Alexis Cartier, Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -57,8 +58,8 @@ import org.tquadrat.foundation.annotation.NotRecord;
 import org.tquadrat.foundation.stream.MapStream;
 
 /**
- *  The default implementation for
- *  {@link MapStream MapStream}.
+ *  <p>{@summary The default implementation for
+ *  {@link MapStream MapStream}.}</p>
  *
  *  @param  <K> The type of the map keys.
  *  @param  <V> The type of the map values.
@@ -80,7 +81,7 @@ public final class DefaultMapStream<K,V> implements MapStream<K,V>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The wrapped stream.
+     *  <p>{@summary The wrapped stream.}</p>
      */
     private final Stream<Entry<K,V>> m_Delegate;
 
@@ -88,8 +89,8 @@ public final class DefaultMapStream<K,V> implements MapStream<K,V>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code DefaultMapStream} instance from the provided
-     *  stream.
+     *  <p>{@summary Creates a new {@class} instance from the provided
+     *  stream.}</p>
      *
      *  @param  stream  The stream to wrap.
      */

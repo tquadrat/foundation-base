@@ -42,7 +42,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T21:09:54.724662652Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-14T14:40:34.095532128Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -144,10 +144,10 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: MapStream.java 1060 2023-09-24 19:21:40Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-70">MapStream</a>&lt;K,<wbr>V&gt;</span><span class="extends-implements">
+</span><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-71">MapStream</a>&lt;K,<wbr>V&gt;</span><span class="extends-implements">
 extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;&gt;</span></div>
-<div class="block">A stream of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link"><code>Map.Entry&lt;K,V&gt;</code></a>.</div>
+<div class="block"><p>A stream of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link"><code>Map.Entry&lt;K,V&gt;</code></a>.</p></div>
 <dl class="notes">
 <dt><span class="simpleTagLabel">Authors:</span></dt>
   <dd>Alexis Cartier (alexcrt), Dominic Fox</dd>
@@ -221,23 +221,20 @@ from the stream.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a><wbr>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#dropKeys()" class="member-name-link">dropKeys</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns a stream consisting only of the values of underlying map for
- this <code>MapStream</code>.<br>
- <br>This is an intermediate operation.</div>
+<div class="block">Returns a stream consisting only of the values of
+underlying map for this <code>MapStream</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a><wbr>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#dropValues()" class="member-name-link">dropValues</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns a stream consisting only of the keys of underlying map for
- this <code>MapStream</code>.<br>
- <br>This is an intermediate operation.</div>
+<div class="block">Returns a stream consisting only of the keys of underlying
+map for this <code>MapStream</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#filter(java.util.function.BiPredicate)" class="member-name-link">filter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? super <a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;predicate)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns a stream consisting of the elements of this stream that match
-the given predicate.<br>
-<br>This is an intermediate operation.</div>
+<div class="block">Returns a stream consisting of the elements of this stream
+that match the given predicate.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#filter(java.util.function.Predicate)" class="member-name-link">filter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;predicate)</code></div>
@@ -247,14 +244,13 @@ the given predicate.<br>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Performs an action for each entry of the
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>
-that was used to construct this stream.<br>
-<br>This is a terminal operation.<br>
-<br>The behaviour of this operation is explicitly nondeterministic.</div>
+that was used to construct this stream.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>,<wbr><a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#inverseMapping()" class="member-name-link">inverseMapping</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns a <code>MapStream</code> from which the key and values are reversed.</div>
+<div class="block">Returns a <code>MapStream</code> from which the key and values are
+reversed.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#limit(long)" class="member-name-link">limit</a><wbr>(long&nbsp;limit)</code></div>
@@ -262,9 +258,8 @@ that was used to construct this stream.<br>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;R&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a><wbr>&lt;R&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#map(java.util.function.BiFunction)" class="member-name-link">map</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>, <a href="#type-param-V" title="type parameter in MapStream">V</a>, ? extends R&gt;&nbsp;mapper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns a stream consisting of the results of applying the given
- function to the elements of this stream.<br>
- <br>This is an intermediate operation.</div>
+<div class="block">Returns a stream consisting of the results of applying the
+given function to the elements of this stream.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;K1,<wbr>V1&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K1,<wbr>V1&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#mapEntries(java.util.function.Function,java.util.function.Function)" class="member-name-link">mapEntries</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? extends K1&gt;&nbsp;keyMapper,
@@ -291,35 +286,36 @@ map.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#mergeKeys(java.util.function.BinaryOperator)" class="member-name-link">mergeKeys</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BinaryOperator.html" title="class or interface in java.util.function" class="external-link">BinaryOperator</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;mergeFunction)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Merges keys of the stream into a new stream with the provided merge
-function.</div>
+<div class="block">Merges keys of the stream into a new stream with the
+provided merge function.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(java.util.Collection)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;&gt;&nbsp;nvps)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from a
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link"><code>Collection</code></a>
-of key-value pairs</div>
+of key-value pairs.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(java.util.Map.Entry...)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;...&nbsp;nvps)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from some
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from some key-value pairs.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(java.util.Map)" class="member-name-link">of</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;&nbsp;map)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from an
-instance of
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from an instance of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key,
  V&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from a single
-key-value pair.</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from a single key-value pair.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -327,8 +323,8 @@ key-value pair.</div>
  K&nbsp;key2,
  V&nbsp;value2)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from two
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from two key-value pairs.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(K,V,K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -338,8 +334,8 @@ key-value pairs</div>
  K&nbsp;key3,
  V&nbsp;value3)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from three
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from three key-value pairs.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(K,V,K,V,K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -351,8 +347,8 @@ key-value pairs</div>
  K&nbsp;key4,
  V&nbsp;value4)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from four
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from four key-value pairs.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#of(K,V,K,V,K,V,K,V,K,V)" class="member-name-link">of</a><wbr>(K&nbsp;key1,
@@ -366,14 +362,14 @@ key-value pairs</div>
  K&nbsp;key5,
  V&nbsp;value5)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from five
-key-value pairs</div>
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from five key-value pairs.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1"><code>static &lt;K,<wbr>V&gt;&nbsp;<a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;K,<wbr>V&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1"><code><a href="#ofMaps(java.util.Map...)" class="member-name-link">ofMaps</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;...&nbsp;maps)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from several
-instances of
+<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from several instances of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a><wbr>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></div>
@@ -424,14 +420,14 @@ instances of
 <section class="detail" id="collect()">
 <h3>collect</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-89">collect</a></span>()</div>
-<div class="block">Returns a
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-90">collect</a></span>()</div>
+<div class="block"><p>Returns a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>
 from the stream. If there are identical keys in the stream,
 <a href="#mergeKeys()"><code>mergeKeys()</code></a>
 should be called before. Alternatively,
 <a href="#collect(java.util.function.BinaryOperator)"><code>collect(BinaryOperator)</code></a>
-could be used.</div>
+could be used.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A map from the values of the stream.</dd>
@@ -443,11 +439,11 @@ could be used.</div>
 <section class="detail" id="collect(java.util.function.BinaryOperator)">
 <h3>collect</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-101">collect</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BinaryOperator.html" title="class or interface in java.util.function" class="external-link">BinaryOperator</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;mergeFunction)</span></div>
-<div class="block">Returns a
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-102">collect</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BinaryOperator.html" title="class or interface in java.util.function" class="external-link">BinaryOperator</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;mergeFunction)</span></div>
+<div class="block"><p>Returns a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>
 from the stream. If there are similar keys in the stream, the merge
-function will be applied to merge the values of those keys.</div>
+function will be applied to merge the values of those keys.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>mergeFunction</code> - The function that is used to merge the values
@@ -462,7 +458,7 @@ function will be applied to merge the values of those keys.</div>
 <section class="detail" id="distinct()">
 <h3>distinct</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-106">distinct</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-107">distinct</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#distinct()" title="class or interface in java.util.stream" class="external-link">distinct</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -474,10 +470,10 @@ function will be applied to merge the values of those keys.</div>
 <section class="detail" id="dropKeys()">
 <h3>dropKeys</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-116">dropKeys</a></span>()</div>
-<div class="block">Returns a stream consisting only of the values of underlying map for
- this <code>MapStream</code>.<br>
- <br>This is an intermediate operation.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-117">dropKeys</a></span>()</div>
+<div class="block"><p>Returns a stream consisting only of the values of
+underlying map for this <code>MapStream</code>.</p>
+<p>This is an intermediate operation.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The new stream.</dd>
@@ -489,10 +485,10 @@ function will be applied to merge the values of those keys.</div>
 <section class="detail" id="dropValues()">
 <h3>dropValues</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-125">dropValues</a></span>()</div>
-<div class="block">Returns a stream consisting only of the keys of underlying map for
- this <code>MapStream</code>.<br>
- <br>This is an intermediate operation.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-126">dropValues</a></span>()</div>
+<div class="block"><p>Returns a stream consisting only of the keys of underlying
+map for this <code>MapStream</code>.</p>
+<p>This is an intermediate operation.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>The new stream.</dd>
@@ -504,7 +500,7 @@ function will be applied to merge the values of those keys.</div>
 <section class="detail" id="filter(java.util.function.Predicate)">
 <h3>filter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-130">filter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;predicate)</span></div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-131">filter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;predicate)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#filter(java.util.function.Predicate)" title="class or interface in java.util.stream" class="external-link">filter</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -516,10 +512,10 @@ function will be applied to merge the values of those keys.</div>
 <section class="detail" id="filter(java.util.function.BiPredicate)">
 <h3>filter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-144">filter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? super <a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;predicate)</span></div>
-<div class="block">Returns a stream consisting of the elements of this stream that match
-the given predicate.<br>
-<br>This is an intermediate operation.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-145">filter</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? super <a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;predicate)</span></div>
+<div class="block"><p>Returns a stream consisting of the elements of this stream
+that match the given predicate.</p>
+<p>This is an intermediate operation.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>predicate</code> - A non-interfering, stateless predicate to apply to
@@ -540,18 +536,18 @@ the given predicate.<br>
 <section class="detail" id="forEach(java.util.function.BiConsumer)">
 <h3>forEach</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-164">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiConsumer.html" title="class or interface in java.util.function" class="external-link">BiConsumer</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;action)</span></div>
-<div class="block">Performs an action for each entry of the
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-165">forEach</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiConsumer.html" title="class or interface in java.util.function" class="external-link">BiConsumer</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;action)</span></div>
+<div class="block"><p>Performs an action for each entry of the
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>
-that was used to construct this stream.<br>
-<br>This is a terminal operation.<br>
-<br>The behaviour of this operation is explicitly nondeterministic. For
+that was used to construct this stream.</p>
+<p>This is a terminal operation.</p>
+<p>The behaviour of this operation is explicitly nondeterministic. For
 parallel stream pipelines, this operation does <em>not</em> guarantee
 to respect the encounter order of the stream, as doing so would
 sacrifice the benefit of parallelism. For any given element, the action
 may be performed at whatever time and in whatever thread the library
 chooses. If the action accesses shared state, it is responsible for
-providing the required synchronisation.</div>
+providing the required synchronisation.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>action</code> - A non-interfering action to perform on the entries.</dd>
@@ -563,8 +559,9 @@ providing the required synchronisation.</div>
 <section class="detail" id="inverseMapping()">
 <h3>inverseMapping</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>,<wbr><a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-174">inverseMapping</a></span>()</div>
-<div class="block">Returns a <code>MapStream</code> from which the key and values are reversed.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>,<wbr><a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-176">inverseMapping</a></span>()</div>
+<div class="block"><p>Returns a <code>MapStream</code> from which the key and values are
+reversed.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A new map stream.</dd>
@@ -576,7 +573,7 @@ providing the required synchronisation.</div>
 <section class="detail" id="limit(long)">
 <h3>limit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-185">limit</a></span><wbr><span class="parameters">(long&nbsp;limit)</span></div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-187">limit</a></span><wbr><span class="parameters">(long&nbsp;limit)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#limit(long)" title="class or interface in java.util.stream" class="external-link">limit</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -588,16 +585,16 @@ providing the required synchronisation.</div>
 <section class="detail" id="map(java.util.function.BiFunction)">
 <h3>map</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-198">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>, <a href="#type-param-V" title="type parameter in MapStream">V</a>, ? extends R&gt;&nbsp;mapper)</span></div>
-<div class="block">Returns a stream consisting of the results of applying the given
- function to the elements of this stream.<br>
- <br>This is an intermediate operation.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;R&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-200">map</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>, <a href="#type-param-V" title="type parameter in MapStream">V</a>, ? extends R&gt;&nbsp;mapper)</span></div>
+<div class="block"><p>Returns a stream consisting of the results of applying the
+given function to the elements of this stream.</p>
+<p>This is an intermediate operation.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="map(java.util.function.BiFunction)-type-param-R"><code>R</code> - The element type of the new stream.</span></dd>
 <dt>Parameters:</dt>
 <dd><code>mapper</code> - A non-interfering, stateless function to apply to each
-     element.</dd>
+    element.</dd>
 <dt>Returns:</dt>
 <dd>The new stream.</dd>
 </dl>
@@ -608,7 +605,7 @@ providing the required synchronisation.</div>
 <section class="detail" id="mapEntries(java.util.function.Function,java.util.function.Function)">
 <h3>mapEntries</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;K1,<wbr>V1&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K1,<wbr>V1&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-220">mapEntries</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? extends K1&gt;&nbsp;keyMapper,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;K1,<wbr>V1&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K1,<wbr>V1&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-222">mapEntries</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? extends K1&gt;&nbsp;keyMapper,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in MapStream">V</a>, ? extends V1&gt;&nbsp;valueMapper)</span></div>
 <div class="block"><p>Applies the mapping for each key and value in the
 map.</p>
@@ -636,15 +633,15 @@ when calling
 <section class="detail" id="mapKeys(java.util.function.Function)">
 <h3>mapKeys</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;K1&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K1,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-242">mapKeys</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? extends K1&gt;&nbsp;mapper)</span></div>
-<div class="block">Applies the mapping for each key in the map. If the mapping function is
-not bijective,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;K1&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K1,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-244">mapKeys</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-K" title="type parameter in MapStream">K</a>, ? extends K1&gt;&nbsp;mapper)</span></div>
+<div class="block"><p>Applies the mapping for each key in the map. If the
+mapping function is not bijective,
 <a href="#mergeKeys()"><code>mergeKeys()</code></a>
 or
 <a href="#mergeKeys(java.util.function.BinaryOperator)"><code>mergeKeys(BinaryOperator)</code></a>
 needs to be called before, or a merge function has to be provided
 when calling
-<a href="#collect(java.util.function.BinaryOperator)"><code>collect()</code></a>.</div>
+<a href="#collect(java.util.function.BinaryOperator)"><code>collect()</code></a>.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="mapKeys(java.util.function.Function)-type-param-K1"><code>K1</code> - The type of the map keys.</span></dd>
@@ -660,8 +657,8 @@ when calling
 <section class="detail" id="mapValues(java.util.function.Function)">
 <h3>mapValues</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;V1&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr>V1&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-257">mapValues</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in MapStream">V</a>, ? extends V1&gt;&nbsp;mapper)</span></div>
-<div class="block">Applies the mapping for each value in the map.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;V1&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr>V1&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-259">mapValues</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-V" title="type parameter in MapStream">V</a>, ? extends V1&gt;&nbsp;mapper)</span></div>
+<div class="block"><p>Applies the mapping for each value in the map.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="mapValues(java.util.function.Function)-type-param-V1"><code>V1</code> - The type of the map values.</span></dd>
@@ -677,8 +674,8 @@ when calling
 <section class="detail" id="mergeKeys()">
 <h3>mergeKeys</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-270">mergeKeys</a></span>()</div>
-<div class="block">Merges the keys of the stream into a new stream.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-272">mergeKeys</a></span>()</div>
+<div class="block"><p>Merges the keys of the stream into a new stream.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A new map stream.</dd>
@@ -690,9 +687,9 @@ when calling
 <section class="detail" id="mergeKeys(java.util.function.BinaryOperator)">
 <h3>mergeKeys</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-279">mergeKeys</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BinaryOperator.html" title="class or interface in java.util.function" class="external-link">BinaryOperator</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;mergeFunction)</span></div>
-<div class="block">Merges keys of the stream into a new stream with the provided merge
-function.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-281">mergeKeys</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BinaryOperator.html" title="class or interface in java.util.function" class="external-link">BinaryOperator</a>&lt;<a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&nbsp;mergeFunction)</span></div>
+<div class="block"><p>Merges keys of the stream into a new stream with the
+provided merge function.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>mergeFunction</code> - The merge function.</dd>
@@ -708,10 +705,10 @@ function.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-291">of</a></span><wbr><span class="parameters">(K&nbsp;key,
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-293">of</a></span><wbr><span class="parameters">(K&nbsp;key,
  V&nbsp;value)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from a single
-key-value pair.</div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from a single key-value pair.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(K,V)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -731,12 +728,12 @@ key-value pair.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-312">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-314">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
  V&nbsp;value1,
  K&nbsp;key2,
  V&nbsp;value2)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from two
-key-value pairs</div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from two key-value pairs.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(K,V,K,V)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -758,14 +755,14 @@ key-value pairs</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-338">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-340">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
  V&nbsp;value1,
  K&nbsp;key2,
  V&nbsp;value2,
  K&nbsp;key3,
  V&nbsp;value3)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from three
-key-value pairs</div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from three key-value pairs.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(K,V,K,V,K,V)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -789,7 +786,7 @@ key-value pairs</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-368">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-370">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
  V&nbsp;value1,
  K&nbsp;key2,
  V&nbsp;value2,
@@ -797,8 +794,8 @@ key-value pairs</div>
  V&nbsp;value3,
  K&nbsp;key4,
  V&nbsp;value4)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from four
-key-value pairs</div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from four key-value pairs.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(K,V,K,V,K,V,K,V)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -824,7 +821,7 @@ key-value pairs</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-401">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-403">of</a></span><wbr><span class="parameters">(K&nbsp;key1,
  V&nbsp;value1,
  K&nbsp;key2,
  V&nbsp;value2,
@@ -834,8 +831,8 @@ key-value pairs</div>
  V&nbsp;value4,
  K&nbsp;key5,
  V&nbsp;value5)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from five
-key-value pairs</div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from five key-value pairs.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(K,V,K,V,K,V,K,V,K,V)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -864,9 +861,9 @@ key-value pairs</div>
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/SafeVarargs.html" title="class or interface in java.lang" class="external-link">@SafeVarargs</a>
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-426">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;...&nbsp;nvps)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from some
-key-value pairs</div>
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-428">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;...&nbsp;nvps)</span></div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from some key-value pairs.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(java.util.Map.Entry...)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -885,10 +882,11 @@ key-value pairs</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-446">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;&gt;&nbsp;nvps)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from a
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-449">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;K,<wbr>V&gt;&gt;&nbsp;nvps)</span></div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from a
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link"><code>Collection</code></a>
-of key-value pairs</div>
+of key-value pairs.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(java.util.Collection)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -907,10 +905,10 @@ of key-value pairs</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-465">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;&nbsp;map)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from an
-instance of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</div>
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-468">of</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;&nbsp;map)</span></div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from an instance of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="of(java.util.Map)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -930,10 +928,10 @@ instance of
 <div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.4")
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/SafeVarargs.html" title="class or interface in java.lang" class="external-link">@SafeVarargs</a>
-</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-478">ofMaps</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;...&nbsp;maps)</span></div>
-<div class="block">Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream from several
-instances of
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</div>
+</span><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;K,<wbr>V&gt;</span>&nbsp;<span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;K,<wbr>V&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-481">ofMaps</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;K,<wbr>V&gt;...&nbsp;maps)</span></div>
+<div class="block"><p>Factory for a <code>MapStream&lt;K,V&gt;</code>; constructs a stream
+from several instances of
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link"><code>Map</code></a>.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="ofMaps(java.util.Map...)-type-param-K"><code>K</code> - The type of the map keys.</span></dd>
@@ -950,7 +948,7 @@ instances of
 <section class="detail" id="onClose(java.lang.Runnable)">
 <h3>onClose</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-491">onClose</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;closeHandler)</span></div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-494">onClose</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;closeHandler)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html#onClose(java.lang.Runnable)" title="class or interface in java.util.stream" class="external-link">onClose</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html" title="class or interface in java.util.stream" class="external-link">BaseStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></dd>
@@ -962,7 +960,7 @@ instances of
 <section class="detail" id="parallel()">
 <h3>parallel</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-497">parallel</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-500">parallel</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html#parallel()" title="class or interface in java.util.stream" class="external-link">parallel</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html" title="class or interface in java.util.stream" class="external-link">BaseStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></dd>
@@ -974,7 +972,7 @@ instances of
 <section class="detail" id="peek(java.util.function.Consumer)">
 <h3>peek</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-503">peek</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-506">peek</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;action)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#peek(java.util.function.Consumer)" title="class or interface in java.util.stream" class="external-link">peek</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -986,7 +984,7 @@ instances of
 <section class="detail" id="sequential()">
 <h3>sequential</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-509">sequential</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-512">sequential</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html#sequential()" title="class or interface in java.util.stream" class="external-link">sequential</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html" title="class or interface in java.util.stream" class="external-link">BaseStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></dd>
@@ -998,7 +996,7 @@ instances of
 <section class="detail" id="skip(long)">
 <h3>skip</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-515">skip</a></span><wbr><span class="parameters">(long&nbsp;n)</span></div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-518">skip</a></span><wbr><span class="parameters">(long&nbsp;n)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#skip(long)" title="class or interface in java.util.stream" class="external-link">skip</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -1010,7 +1008,7 @@ instances of
 <section class="detail" id="sorted()">
 <h3>sorted</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-521">sorted</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-524">sorted</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#sorted()" title="class or interface in java.util.stream" class="external-link">sorted</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -1022,7 +1020,7 @@ instances of
 <section class="detail" id="sorted(java.util.Comparator)">
 <h3>sorted</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-527">sorted</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;comparator)</span></div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-530">sorted</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.Entry.html" title="class or interface in java.util" class="external-link">Map.Entry</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;&gt;&nbsp;comparator)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html#sorted(java.util.Comparator)" title="class or interface in java.util.stream" class="external-link">sorted</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html" title="class or interface in java.util.stream" class="external-link">Stream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>&gt;</code></dd>
@@ -1034,7 +1032,7 @@ instances of
 <section class="detail" id="unordered()">
 <h3>unordered</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-533">unordered</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="MapStream.html" title="interface in org.tquadrat.foundation.stream">MapStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/MapStream.html#line-536">unordered</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html#unordered()" title="class or interface in java.util.stream" class="external-link">unordered</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/BaseStream.html" title="class or interface in java.util.stream" class="external-link">BaseStream</a>&lt;<a href="#type-param-K" title="type parameter in MapStream">K</a>,<wbr><a href="#type-param-V" title="type parameter in MapStream">V</a>&gt;</code></dd>

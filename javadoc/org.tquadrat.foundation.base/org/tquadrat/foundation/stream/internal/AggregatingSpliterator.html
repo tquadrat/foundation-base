@@ -28,7 +28,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T21:09:54.724662652Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-14T14:40:34.095532128Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -114,13 +114,13 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: AggregatingSpliterator.java 1258 2026-06-04 18:33:06Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-56">AggregatingSpliterator</a>&lt;I&gt;</span>
+</span><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-57">AggregatingSpliterator</a>&lt;I&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;I&gt;&gt;</span></div>
-<div class="block">An implementation of
+<div class="block"><p>An implementation of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link"><code>Spliterator</code></a>
 that aggregates the elements of the stream based on a provided
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link"><code>Predicate</code></a>.</div>
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link"><code>Predicate</code></a>.</p></div>
 <dl class="notes">
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Dominic Fox</dd>
@@ -204,7 +204,7 @@ that aggregates the elements of the stream based on a provided
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.Spliterator,java.util.function.BiPredicate)" class="member-name-link">AggregatingSpliterator</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;,<wbr><a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&nbsp;predicate)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>AggregatingSpliterator</code> instance.</div>
+<div class="block">Creates a new instance of <code>AggregatingSpliterator</code>.</div>
 </div>
 </div>
 </section>
@@ -229,7 +229,8 @@ that aggregates the elements of the stream based on a provided
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSameSlide(I)" class="member-name-link">isSameSlide</a><wbr>(<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&nbsp;currentElement)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks whether the current element is on the current slide.</div>
+<div class="block">Checks whether the current element is on the current
+slide.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tryAdvance(java.util.function.Consumer)" class="member-name-link">tryAdvance</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&gt;&nbsp;action)</code></div>
@@ -261,8 +262,8 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="m_Condition">
 <h3>m_Condition</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;,<wbr><a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-66">m_Condition</a></span></div>
-<div class="block">The predicate.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;,<wbr><a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-67">m_Condition</a></span></div>
+<div class="block"><p>The predicate.</p></div>
 </div>
 </section>
 </li>
@@ -270,8 +271,8 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="m_CurrentSlide">
 <h3>m_CurrentSlide</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-71">m_CurrentSlide</a></span></div>
-<div class="block">The current slide.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-72">m_CurrentSlide</a></span></div>
+<div class="block"><p>The current slide.</p></div>
 </div>
 </section>
 </li>
@@ -279,8 +280,8 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="m_Source">
 <h3>m_Source</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-76">m_Source</a></span></div>
-<div class="block">The source.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-77">m_Source</a></span></div>
+<div class="block"><p>The source.</p></div>
 </div>
 </section>
 </li>
@@ -296,9 +297,9 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="&lt;init&gt;(java.util.Spliterator,java.util.function.BiPredicate)">
 <h3>AggregatingSpliterator</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-87">AggregatingSpliterator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&nbsp;source,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-88">AggregatingSpliterator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;,<wbr><a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&nbsp;predicate)</span></div>
-<div class="block">Creates a new <code>AggregatingSpliterator</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>AggregatingSpliterator</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>source</code> - The source.</dd>
@@ -319,7 +320,7 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="characteristics()">
 <h3>characteristics</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-99">characteristics</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-100">characteristics</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#characteristics()" title="class or interface in java.util" class="external-link">characteristics</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</code></dd>
@@ -331,7 +332,7 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="estimateSize()">
 <h3>estimateSize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-112">estimateSize</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-113">estimateSize</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#estimateSize()" title="class or interface in java.util" class="external-link">estimateSize</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</code></dd>
@@ -343,8 +344,9 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="isSameSlide(I)">
 <h3 id="isSameSlide(java.lang.Object)">isSameSlide</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-121">isSameSlide</a></span><wbr><span class="parameters">(<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&nbsp;currentElement)</span></div>
-<div class="block">Checks whether the current element is on the current slide.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-123">isSameSlide</a></span><wbr><span class="parameters">(<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&nbsp;currentElement)</span></div>
+<div class="block"><p>Checks whether the current element is on the current
+slide.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>currentElement</code> - The current element.</dd>
@@ -358,7 +360,7 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="tryAdvance(java.util.function.Consumer)">
 <h3>tryAdvance</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-129">tryAdvance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-131">tryAdvance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&gt;&nbsp;action)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#tryAdvance(java.util.function.Consumer)" title="class or interface in java.util" class="external-link">tryAdvance</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</code></dd>
@@ -370,7 +372,7 @@ that aggregates the elements of the stream based on a provided
 <section class="detail" id="trySplit()">
 <h3>trySplit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-155">trySplit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/AggregatingSpliterator.html#line-157">trySplit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#trySplit()" title="class or interface in java.util" class="external-link">trySplit</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-I" title="type parameter in AggregatingSpliterator">I</a>&gt;</code></dd>

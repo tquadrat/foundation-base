@@ -29,7 +29,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-13T21:09:54.724662652Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.16 API</p></div><p>Build: 2026-12-14T14:40:34.095532128Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -116,12 +116,13 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: SkipUntilSpliterator.java 1119 2024-03-16 09:03:57Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.0.7")
-</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-53">SkipUntilSpliterator</a>&lt;T&gt;</span>
+</span><span class="modifiers">public final class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-55">SkipUntilSpliterator</a>&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;T&gt;</span></div>
-<div class="block">An implementation of
+<div class="block"><p>An implementation of
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link"><code>Spliterator</code></a>
-that skips elements on the stream that do not match the provided condition.</div>
+that skips elements on the stream that do not match the provided
+condition.</p></div>
 <dl class="notes">
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Dominic Fox</dd>
@@ -181,7 +182,8 @@ that skips elements on the stream that do not match the provided condition.</div
 <div class="col-first odd-row-color"><code>private boolean</code></div>
 <div class="col-second odd-row-color"><code><a href="#m_ConditionMet" class="member-name-link">m_ConditionMet</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The flag that indicates whether the condition was met or not.</div>
+<div class="block">The flag that indicates whether the condition was met or
+not.</div>
 </div>
 <div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a><wbr>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#m_Source" class="member-name-link">m_Source</a></code></div>
@@ -207,7 +209,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.Spliterator,java.util.function.Predicate)" class="member-name-link">SkipUntilSpliterator</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;condition)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a new <code>SkipUntilSpliterator</code> instance.</div>
+<div class="block">Creates a new instance of <code>SkipUntilSpliterator</code>.</div>
 </div>
 </div>
 </section>
@@ -236,7 +238,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#over(java.util.Spliterator,java.util.function.Predicate)" class="member-name-link">over</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;T&gt;&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;T&gt;&nbsp;condition)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Factory method for instances of <code>SkipUntilSpliterator</code>-</div>
+<div class="block">Factory method for instances of <code>SkipUntilSpliterator</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tryAdvance(java.util.function.Consumer)" class="member-name-link">tryAdvance</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;action)</code></div>
@@ -268,8 +270,8 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="m_Condition">
 <h3>m_Condition</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-63">m_Condition</a></span></div>
-<div class="block">The condition.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-65">m_Condition</a></span></div>
+<div class="block"><p>The condition.</p></div>
 </div>
 </section>
 </li>
@@ -277,8 +279,9 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="m_ConditionMet">
 <h3>m_ConditionMet</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-68">m_ConditionMet</a></span></div>
-<div class="block">The flag that indicates whether the condition was met or not.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-71">m_ConditionMet</a></span></div>
+<div class="block"><p>The flag that indicates whether the condition was met or
+not.</p></div>
 </div>
 </section>
 </li>
@@ -286,8 +289,8 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="m_Source">
 <h3>m_Source</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-73">m_Source</a></span></div>
-<div class="block">The source.</div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-76">m_Source</a></span></div>
+<div class="block"><p>The source.</p></div>
 </div>
 </section>
 </li>
@@ -303,9 +306,9 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="&lt;init&gt;(java.util.Spliterator,java.util.function.Predicate)">
 <h3>SkipUntilSpliterator</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-85">SkipUntilSpliterator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;source,
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-88">SkipUntilSpliterator</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;condition)</span></div>
-<div class="block">Creates a new <code>SkipUntilSpliterator</code> instance.</div>
+<div class="block"><p>Creates a new instance of <code>SkipUntilSpliterator</code>.</p>&gt;</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>source</code> - The source stream.</dd>
@@ -327,9 +330,9 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="over(java.util.Spliterator,java.util.function.Predicate)">
 <h3>over</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SkipUntilSpliterator.html" title="class in org.tquadrat.foundation.stream.internal">SkipUntilSpliterator</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-103">over</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;T&gt;&nbsp;source,
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type"><a href="SkipUntilSpliterator.html" title="class in org.tquadrat.foundation.stream.internal">SkipUntilSpliterator</a>&lt;T&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-106">over</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;T&gt;&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;T&gt;&nbsp;condition)</span></div>
-<div class="block">Factory method for instances of <code>SkipUntilSpliterator</code>-</div>
+<div class="block"><p>Factory method for instances of <code>SkipUntilSpliterator</code>.</p></div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="over(java.util.Spliterator,java.util.function.Predicate)-type-param-T"><code>T</code> - The type of elements for the source spliterators.</span></dd>
@@ -347,7 +350,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="characteristics()">
 <h3>characteristics</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-114">characteristics</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-117">characteristics</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#characteristics()" title="class or interface in java.util" class="external-link">characteristics</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</code></dd>
@@ -359,7 +362,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="estimateSize()">
 <h3>estimateSize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-127">estimateSize</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-130">estimateSize</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#estimateSize()" title="class or interface in java.util" class="external-link">estimateSize</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</code></dd>
@@ -371,7 +374,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="forEachRemaining(java.util.function.Consumer)">
 <h3>forEachRemaining</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-133">forEachRemaining</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-136">forEachRemaining</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;action)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#forEachRemaining(java.util.function.Consumer)" title="class or interface in java.util" class="external-link">forEachRemaining</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</code></dd>
@@ -383,7 +386,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="tryAdvance(java.util.function.Consumer)">
 <h3>tryAdvance</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-149">tryAdvance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;action)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-152">tryAdvance</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;&nbsp;action)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#tryAdvance(java.util.function.Consumer)" title="class or interface in java.util" class="external-link">tryAdvance</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</code></dd>
@@ -395,7 +398,7 @@ that skips elements on the stream that do not match the provided condition.</div
 <section class="detail" id="trySplit()">
 <h3>trySplit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-178">trySplit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/stream/internal/SkipUntilSpliterator.html#line-181">trySplit</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html#trySplit()" title="class or interface in java.util" class="external-link">trySplit</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Spliterator.html" title="class or interface in java.util" class="external-link">Spliterator</a>&lt;<a href="#type-param-T" title="type parameter in SkipUntilSpliterator">T</a>&gt;</code></dd>

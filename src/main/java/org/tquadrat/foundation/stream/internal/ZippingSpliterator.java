@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -37,9 +38,9 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Spliterator}
- *  that zips two streams into one.
+ *  that zips two streams into one.}</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -62,22 +63,23 @@ public final class ZippingSpliterator<L,R,O> implements Spliterator<O>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The combiner function.
+     *  <p>{@summary The combiner function.}</p>
      */
     private final BiFunction<L,R,O> m_Combiner;
 
     /**
-     *  The left-hand source.
+     *  <p>{@summary The left-hand source.}</p>
      */
     private final Spliterator<L> m_Lefts;
 
     /**
-     *  Flag the indicates whether the right-hand source has the next value.
+     *  <p>{@summary Flag that indicates whether the right-hand source has the
+     *  next value.}</p>
      */
     private boolean m_RightHadNext = false;
 
     /**
-     *  The right-hand source.
+     *  <p>{@summary The right-hand source.}</p>
      */
     private final Spliterator<R> m_Rights;
 
@@ -85,7 +87,7 @@ public final class ZippingSpliterator<L,R,O> implements Spliterator<O>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code ZippingSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  lefts   The left-hand source.
      *  @param  rights  The right-hand source.
@@ -145,7 +147,7 @@ public final class ZippingSpliterator<L,R,O> implements Spliterator<O>
     public final Spliterator<O> trySplit() { return null; }
 
     /**
-     *  Factory for instances of {@code ZippingSpliterator}.
+     *  <p>{@summary Factory for instances of {@class}.}</p>
      *
      *  @param  <L> The type over which the &quot;left&quot; stream is
      *      streaming.

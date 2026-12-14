@@ -1,6 +1,7 @@
 /*
  * ============================================================================
  * Copyright © 2014 by Dominic Fox.
+ * Copyright for the modifications © 2018-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * The MIT License (MIT)
@@ -37,11 +38,11 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Spliterator}
  *  that takes elements from a stream while the given
  *  {@link Predicate Predicate}
- *  returns {@true}.
+ *  returns {@true}.}</p>
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
@@ -60,17 +61,18 @@ public final class TakeWhileSpliterator<T> implements Spliterator<T>
     ====** Attributes **=======================================================
         \*------------*/
     /**
-     *  The condition for the spliterator.
+     *  <p>{@summary The condition for the spliterator.}</p>
      */
     private final Predicate<T> m_Condition;
 
     /**
-     *  Flag that indicates whether the condition still returns {@true}.
+     *  <p>{@summary Flag that indicates whether the condition still returns
+     *  {@true}.}</p>
      */
     private boolean m_ConditionHolds = true;
 
     /**
-     *  The source.
+     *  <p>{@summary The source.}</p>
      */
     private final Spliterator<T> m_Source;
 
@@ -78,7 +80,7 @@ public final class TakeWhileSpliterator<T> implements Spliterator<T>
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     *  Creates a new {@code TakeWhileSpliterator} instance.
+     *  <p>{@summary {@constructor}}</p>>
      *
      *  @param  source  The source.
      *  @param  condition   The condition for the new instance.
@@ -112,7 +114,7 @@ public final class TakeWhileSpliterator<T> implements Spliterator<T>
     public final long estimateSize() { return m_ConditionHolds ? m_Source.estimateSize() : 0; }
 
     /**
-     *  Factory method for instances of {@code TakeWhileSpliterator}.
+     *  <p>{@summary Factory method for instances of {@class}.}</p>
      *
      *  @param  <T> The type of the stream elements.
      *  @param  source  The source.
