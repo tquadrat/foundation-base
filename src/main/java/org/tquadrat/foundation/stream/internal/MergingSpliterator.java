@@ -49,7 +49,7 @@ import org.tquadrat.foundation.annotation.NotRecord;
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: MergingSpliterator.java 1151 2025-10-01 21:32:15Z tquadrat $
+ *  @version $Id: MergingSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $
  *  @since 0.0.7
  *
  *  @param  <T> The type over which the merged streams stream.
@@ -58,7 +58,7 @@ import org.tquadrat.foundation.annotation.NotRecord;
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: MergingSpliterator.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: MergingSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.7" )
 @NotRecord
 public final class MergingSpliterator<T,O> implements Spliterator<O>

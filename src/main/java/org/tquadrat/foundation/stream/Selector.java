@@ -42,7 +42,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Selector.java 1031 2022-04-07 22:43:02Z tquadrat $
+ *  @version $Id: Selector.java 1339 2026-12-14 15:08:00Z tquadrat $
  *  @since 0.0.7
  *
  *  @param  <T> The type of the values to select from.
@@ -50,7 +50,7 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  @UMLGraph.link
  */
 @FunctionalInterface
-@ClassVersion( sourceVersion = "$Id: Selector.java 1031 2022-04-07 22:43:02Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Selector.java 1339 2026-12-14 15:08:00Z tquadrat $" )
 @API( status = STABLE, since = "0.0.7" )
 public interface Selector<T> extends Function<T [],Integer>
 {

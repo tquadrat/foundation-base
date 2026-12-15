@@ -45,14 +45,14 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: SkipUntilSpliterator.java 1119 2024-03-16 09:03:57Z tquadrat $
+ *  @version $Id: SkipUntilSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $
  *  @since 0.0.7
  *
  *  @param  <T> The type over which the given streams stream.
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: SkipUntilSpliterator.java 1119 2024-03-16 09:03:57Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SkipUntilSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.7" )
 public final class SkipUntilSpliterator<T> implements Spliterator<T>
 {

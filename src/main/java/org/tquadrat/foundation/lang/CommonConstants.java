@@ -50,13 +50,13 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
  *  </ul>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CommonConstants.java 1313 2026-12-01 08:46:42Z tquadrat $
+ *  @version $Id: CommonConstants.java 1339 2026-12-14 15:08:00Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"UnnecessaryUnicodeEscape"} )
-@ClassVersion( sourceVersion = "$Id: CommonConstants.java 1313 2026-12-01 08:46:42Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CommonConstants.java 1339 2026-12-14 15:08:00Z tquadrat $" )
 @UtilityClass
 public final class CommonConstants
 {

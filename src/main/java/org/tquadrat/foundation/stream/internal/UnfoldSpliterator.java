@@ -49,14 +49,14 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: UnfoldSpliterator.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: UnfoldSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $
  *  @since 0.0.7
  *
  *  @param  <T> The type of the stream elements.
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: UnfoldSpliterator.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: UnfoldSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.7" )
 public final class UnfoldSpliterator<T> implements Spliterator<T>
 {

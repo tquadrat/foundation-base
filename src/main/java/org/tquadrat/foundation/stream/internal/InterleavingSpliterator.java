@@ -51,14 +51,14 @@ import org.tquadrat.foundation.stream.Selectors;
  *
  *  @author Dominic Fox
  *  @modified Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: InterleavingSpliterator.java 1151 2025-10-01 21:32:15Z tquadrat $
+ *  @version $Id: InterleavingSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $
  *  @since 0.0.7
  *
  *  @param  <T> The type of the values to select from.
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: InterleavingSpliterator.java 1151 2025-10-01 21:32:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: InterleavingSpliterator.java 1339 2026-12-14 15:08:00Z tquadrat $" )
 @API( status = INTERNAL, since = "0.0.7" )
 public final class InterleavingSpliterator<T> implements Spliterator<T>
 {
