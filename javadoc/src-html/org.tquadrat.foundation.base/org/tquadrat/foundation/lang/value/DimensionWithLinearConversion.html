@@ -31,7 +31,7 @@
 <span class="source-line-no">018</span><span id="line-18">package org.tquadrat.foundation.lang.value;</span>
 <span class="source-line-no">019</span><span id="line-19"></span>
 <span class="source-line-no">020</span><span id="line-20">import static org.apiguardian.api.API.Status.STABLE;</span>
-<span class="source-line-no">021</span><span id="line-21">import static org.tquadrat.foundation.lang.value.DimensionedValue.MATH_CONTEXT;</span>
+<span class="source-line-no">021</span><span id="line-21">import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;</span>
 <span class="source-line-no">022</span><span id="line-22"></span>
 <span class="source-line-no">023</span><span id="line-23">import java.math.BigDecimal;</span>
 <span class="source-line-no">024</span><span id="line-24">import java.util.function.UnaryOperator;</span>
@@ -89,7 +89,7 @@
 <span class="source-line-no">076</span><span id="line-76">    @Override</span>
 <span class="source-line-no">077</span><span id="line-77">    public default UnaryOperator&lt;BigDecimal&gt; fromBase()</span>
 <span class="source-line-no">078</span><span id="line-78">    {</span>
-<span class="source-line-no">079</span><span id="line-79">        final UnaryOperator&lt;BigDecimal&gt; retValue = base -&gt; base.divide( factor(), MATH_CONTEXT );</span>
+<span class="source-line-no">079</span><span id="line-79">        final UnaryOperator&lt;BigDecimal&gt; retValue = base -&gt; base.divide( factor(), VALUE_MATH_CONTEXT );</span>
 <span class="source-line-no">080</span><span id="line-80"></span>
 <span class="source-line-no">081</span><span id="line-81">        //---* Done *----------------------------------------------------------</span>
 <span class="source-line-no">082</span><span id="line-82">        return retValue;</span>

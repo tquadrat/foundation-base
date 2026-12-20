@@ -19,7 +19,7 @@ package org.tquadrat.foundation.lang.value;
 
 import static java.lang.Integer.max;
 import static java.lang.String.format;
-import static java.math.RoundingMode.HALF_EVEN;
+import static java.math.RoundingMode.UP;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.isNull;
@@ -78,9 +78,12 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
     /**
      *  <p>{@summary The
      *  {@link MathContext}
-     *  that is used for all the operations with dimensioned values.}</p>
+     *  that is used for the dimensioned value classes.}</p>
+     *  <p>It uses 34 digits and the
+     *  {@link java.math.RoundingMode}
+     *  {@link java.math.RoundingMode#UP}.</p>
      */
-    public static final MathContext MATH_CONTEXT = new MathContext( 128, HALF_EVEN );
+    public static final MathContext VALUE_MATH_CONTEXT = new MathContext( 34, UP );
 
         /*---------*\
     ====** Methods **==========================================================
@@ -179,7 +182,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> divide( final BigDecimal divisor )
     {
-        final var retValue = newInstance( baseUnit(), baseValue().divide( requireNonNullArgument( divisor, "divisor" ), MATH_CONTEXT ) );
+        final var retValue = newInstance( baseUnit(), baseValue().divide( requireNonNullArgument( divisor, "divisor" ), VALUE_MATH_CONTEXT ) );
         retValue.setUnit( getUnit() );
 
         //---* Done *----------------------------------------------------------
@@ -429,7 +432,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> sum( final DimensionedValue<D> summand )
     {
-        final var newValue = baseValue().add( requireNonNullArgument( summand, "summand" ).baseValue(), MATH_CONTEXT );
+        final var newValue = baseValue().add( requireNonNullArgument( summand, "summand" ).baseValue(), VALUE_MATH_CONTEXT );
         final var retValue = newInstance( baseUnit(), newValue );
 
         //---* Done *----------------------------------------------------------

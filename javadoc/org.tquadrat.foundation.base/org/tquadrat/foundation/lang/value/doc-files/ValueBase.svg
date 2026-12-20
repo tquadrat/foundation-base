@@ -290,7 +290,7 @@
                           y2='53.000'
                           class='separator'/>
                     <text y='49.000'
-                          class='static final'>+ MATH_CONTEXT:java.math.MathContext</text>
+                          class='static final'>+ VALUE_MATH_CONTEXT:java.math.MathContext</text>
                     <text x='5.000'
                           y='66.000'>&#x2A22; baseUnit():D</text>
                     <text x='5.000'

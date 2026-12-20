@@ -8,8 +8,8 @@ This library is the base for all the other *Foundation* libraries, although it i
     <dependency>
        <groupId>org.tquadrat.library</groupId>
        <artifactId>org.tquadrat.foundation.base</artifactId>
-       <version>0.25.16</version>
+       <version>0.25.17</version>
     </dependency>
     ```
 ---  
-Last updated: 2026-12-17T10:16:08.886238583+01:00[Europe/Berlin]   
+Last updated: 2026-12-20T13:48:22.183700252+01:00[Europe/Berlin]   

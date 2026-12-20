@@ -136,6 +136,16 @@ public final class CommonConstants
     public static final BigDecimal GRAVITY_CONSTANT = new BigDecimal( "6.672E-11" );
 
     /**
+     *  <p>{@summary &pi; as an instance of
+     *  {@link BigDecimal}.}
+     *  The value is taken from
+     *  {@link StrictMath#PI}.</p>
+     */
+    @SuppressWarnings( "FieldNamingConvention" )
+    @API( status = STABLE, since = "0.25.17" )
+    public static final BigDecimal PI =  BigDecimal.valueOf( StrictMath.PI );
+
+    /**
      *  <p>{@summary The speed of light in km per second =
      *  299792.458&nbsp;km/s.}</p>
      */
@@ -489,6 +499,7 @@ public final class CommonConstants
      *
      *  @see StandardCharsets
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final Charset ISO8859_1 = StandardCharsets.ISO_8859_1;
 
@@ -889,6 +900,7 @@ public final class CommonConstants
      *  @see Objects#isNull(Object)
      *  @see Predicate
      */
+    @SuppressWarnings( "TypeParameterExplicitlyExtendsObject" )
     @API( status = STABLE, since = "0.0.5" )
     public static final Predicate<? extends Object> IS_NULL = Objects::isNull;
 
@@ -899,6 +911,7 @@ public final class CommonConstants
      *  @see Objects#nonNull(Object)
      *  @see Predicate
      */
+    @SuppressWarnings( "TypeParameterExplicitlyExtendsObject" )
     @API( status = STABLE, since = "0.0.5" )
     public static final Predicate<? extends Object> NON_NULL = Objects::nonNull;
 

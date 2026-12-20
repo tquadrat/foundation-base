@@ -18,7 +18,7 @@
 package org.tquadrat.foundation.lang.value;
 
 import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.value.DimensionedValue.MATH_CONTEXT;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;
 
 import java.math.BigDecimal;
 import java.util.function.UnaryOperator;
@@ -76,7 +76,7 @@ public interface DimensionWithLinearConversion extends Dimension
     @Override
     public default UnaryOperator<BigDecimal> fromBase()
     {
-        final UnaryOperator<BigDecimal> retValue = base -> base.divide( factor(), MATH_CONTEXT );
+        final UnaryOperator<BigDecimal> retValue = base -> base.divide( factor(), VALUE_MATH_CONTEXT );
 
         //---* Done *----------------------------------------------------------
         return retValue;
