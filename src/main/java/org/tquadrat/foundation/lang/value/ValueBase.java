@@ -22,7 +22,7 @@ import static java.util.Locale.ROOT;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.hash;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 
 import java.io.Serial;
 import java.math.BigDecimal;
@@ -46,7 +46,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  it returns {@false}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValueBase.java 1336 2026-12-11 19:59:29Z tquadrat $
+ *  @version $Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $
  *  @since 0.25.1
  *
  *  @param  <D> The dimension.
@@ -55,7 +55,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
-@ClassVersion( sourceVersion = "$Id: ValueBase.java 1336 2026-12-11 19:59:29Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public abstract non-sealed class ValueBase<D extends Dimension, I extends DimensionedValue<D>> implements DimensionedValue<D>
 {
@@ -111,8 +111,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      *  <p>{@summary {@constructor}}</p>
      *
      *  @param  unit   The unit.
-     *  @param  value   The value; only absolute (positive) values are allowed,
-     *      a sign will be stripped.
+     *  @param  value   The value.
      *  @param  validator   The validator function; can be {@null}.
      */
     protected ValueBase( final D unit, final BigDecimal value, final BiPredicate<D,BigDecimal> validator )
@@ -121,7 +120,8 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
         setUnit( unit );
         final var conversion = unit.toBase();
         m_Validator = requireNonNullArgument( validator, "validator" );
-        m_Value = validate( conversion.apply( value ) ).abs().stripTrailingZeros();
+        final var converted = conversion.apply( value );
+        m_Value = validate( converted ).stripTrailingZeros();
     }   //  ValueBase()
 
     /**
@@ -137,7 +137,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      */
     protected ValueBase( final D unit, final String value, final BiPredicate<D,BigDecimal> validator ) throws NumberFormatException
     {
-        this( unit, new BigDecimal( requireNotEmptyArgument( value, "value" ) ), validator );
+        this( unit, new BigDecimal( requireNotBlankArgument( value, "value" ) ), validator );
     }   //  ValueBase()
 
     /**
@@ -277,7 +277,9 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
         if( !m_Validator.test( m_Unit, requireNonNullArgument( value, "value" ) ) )
         {
             //noinspection CallToNumericToString
-            throw new IllegalArgumentException( "Value %s is invalid".formatted( value.toString() ) );
+            throw new IllegalArgumentException( """
+                Value %3$ss is invalid for "%2$s" (base unit: %1$s)\
+                """.formatted( m_Unit.baseUnit().name(), m_Unit.name(), value.toString() ) );
         }
 
         //---* Done *----------------------------------------------------------

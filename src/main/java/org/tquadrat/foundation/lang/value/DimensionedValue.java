@@ -59,7 +59,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  {@code final}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValue.java 1336 2026-12-11 19:59:29Z tquadrat $
+ *  @version $Id: DimensionedValue.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.15.1
  *
  *  @param  <D> The dimension.
@@ -67,7 +67,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1336 2026-12-11 19:59:29Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public sealed interface DimensionedValue<D extends Dimension> extends Cloneable, Comparable<DimensionedValue<D>>, Formattable, Serializable
     permits ValueBase
