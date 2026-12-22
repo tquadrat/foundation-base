@@ -12,4 +12,4 @@ This library is the base for all the other *Foundation* libraries, although it i
     </dependency>
     ```
 ---  
-Last updated: 2026-12-22T00:35:55.689255997+01:00[Europe/Berlin]   
+Last updated: 2026-12-22T01:39:33.531531656+01:00[Europe/Berlin]   
