@@ -34,7 +34,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.17 API</p></div><p>Build: 2026-12-24T16:29:01.050662631Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.17 API</p></div><p>Build: 2026-12-25T11:53:28.478641618Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -128,7 +128,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.1")
-</span><span class="modifiers">public abstract non-sealed class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-57">ValueBase</a>&lt;D extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>, I extends <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;D&gt;&gt;</span>
+</span><span class="modifiers">public abstract non-sealed class </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-84">ValueBase</a>&lt;D extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>, I extends <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;D&gt;&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;D&gt;</span></div>
 <div class="block"><p>An abstract base implementation for the interface
@@ -141,7 +141,36 @@ that takes the
 <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">unit</a>
 with that the instance is initialised, and the value, converted to the base
 unit. It returns <code>true</code> if the given combination is valid, otherwise
-it returns <code>false</code>.</p></div>
+it returns <code>false</code>.</p>
+<p>With the implementation of
+<a href="#setUnit(D)"><code>setUnit(Dimension)</code></a>,
+the instances of <code>ValueBase</code>
+are only <i>semantically</i> unmodifiable. This means that the results of
+<a href="#equals(java.lang.Object)"><code>equals(Object)</code></a>,
+<a href="#hashCode()"><code>hashCode()</code></a>}
+and
+<a href="DimensionedValue.html#compareTo(org.tquadrat.foundation.lang.value.DimensionedValue)"><code>DimensionedValue.compareTo(DimensionedValue)</code></a>,
+as well as that of
+<a href="#baseValue()"><code>baseValue()</code></a>
+and
+<a href="DimensionedValue.html#convert(D)"><code>DimensionedValue.convert(Dimension)</code></a>.
+But after a call to <code>setUnit()</code>, the return value of
+<a href="#toString()"><code>toString()</code></a>
+may differ from a previous result.</p>
+<p>If this is not wanted, you can change the implementation of
+<code>setUnit()</code> like this:</p>
+<div class="snippet-container"><button class="copy snippet-copy" aria-label="Copy snippet" onclick="copySnippet(this)"><span data-copied="Copied!">Copy</span><img src="../../../../../../resource-files/copy.svg" alt="Copy snippet"></button>
+<pre class="snippet" id="snippet-org.tquadrat.foundation.lang.value.ValueBase1"><code class="language-java">public final I setUnit( final D dimension )
+{
+    final var value = convert( dimension );
+    final var retValue = newInstance( dimension, value );
+
+    //---* Done *-----------------------------------------------------
+    return retValue;
+}   //  setUnit()
+</code></pre>
+</div>
+</div>
 <dl class="notes">
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
@@ -329,7 +358,7 @@ dimension.</div>
 <section class="detail" id="DEFAULT_VALIDATOR">
 <h3>DEFAULT_VALIDATOR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-68">DEFAULT_VALIDATOR</a></span></div>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-95">DEFAULT_VALIDATOR</a></span></div>
 <div class="block"><p>The default validator.</p></div>
 </div>
 </section>
@@ -338,7 +367,7 @@ dimension.</div>
 <section class="detail" id="m_Unit">
 <h3>m_Unit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in ValueBase">D</a> extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-79">m_Unit</a></span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in ValueBase">D</a> extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-106">m_Unit</a></span></div>
 <div class="block"><p>The unit for the value.</p></div>
 </div>
 </section>
@@ -347,7 +376,7 @@ dimension.</div>
 <section class="detail" id="m_Validator">
 <h3>m_Validator</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="#type-param-D" title="type parameter in ValueBase">D</a> extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-86">m_Validator</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="#type-param-D" title="type parameter in ValueBase">D</a> extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-113">m_Validator</a></span></div>
 <div class="block"><p>The validation function.</p></div>
 </div>
 </section>
@@ -356,7 +385,7 @@ dimension.</div>
 <section class="detail" id="m_Value">
 <h3>m_Value</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-93">m_Value</a></span></div>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-120">m_Value</a></span></div>
 <div class="block"><p>The numerical value for this instance.</p></div>
 </div>
 </section>
@@ -373,7 +402,7 @@ dimension.</div>
 <section class="detail" id="&lt;init&gt;(D,java.math.BigDecimal,java.util.function.BiPredicate)">
 <h3 id="&lt;init&gt;(org.tquadrat.foundation.lang.value.Dimension,java.math.BigDecimal,java.util.function.BiPredicate)">ValueBase</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-117">ValueBase</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-144">ValueBase</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="#type-param-D" title="type parameter in ValueBase">D</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;validator)</span></div>
 <div class="block"><p>Creates a new instance of <code>ValueBase</code>.</p></div>
@@ -390,7 +419,7 @@ dimension.</div>
 <section class="detail" id="&lt;init&gt;(D,java.lang.String,java.util.function.BiPredicate)">
 <h3 id="&lt;init&gt;(org.tquadrat.foundation.lang.value.Dimension,java.lang.String,java.util.function.BiPredicate)">ValueBase</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-138">ValueBase</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-165">ValueBase</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="#type-param-D" title="type parameter in ValueBase">D</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;validator)</span>
              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link">NumberFormatException</a></span></div>
@@ -413,7 +442,7 @@ dimension.</div>
 <section class="detail" id="&lt;init&gt;(D,N,java.util.function.BiPredicate)">
 <h3 id="&lt;init&gt;(org.tquadrat.foundation.lang.value.Dimension,java.lang.Number,java.util.function.BiPredicate)">ValueBase</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-151">ValueBase</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="type-parameters">&lt;N extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-178">ValueBase</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit,
  N&nbsp;value,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiPredicate.html" title="class or interface in java.util.function" class="external-link">BiPredicate</a>&lt;<a href="#type-param-D" title="type parameter in ValueBase">D</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&gt;&nbsp;validator)</span></div>
 <div class="block"><p>Creates a new instance of <code>ValueBase</code>.</p></div>
@@ -440,7 +469,7 @@ dimension.</div>
 <section class="detail" id="baseValue()">
 <h3>baseValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-162">baseValue</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-189">baseValue</a></span>()</div>
 <div class="block"><p>Returns the base value (this value, converted to the base
 unit).</p>
 <p>According to the result, this is the same as calling</p>
@@ -464,7 +493,7 @@ unit).</p>
 <section class="detail" id="clone()">
 <h3>clone</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-168">clone</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-195">clone</a></span>()</div>
 <div class="block"><p>Creates a new copy of this value.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -481,7 +510,7 @@ unit).</p>
 <section class="detail" id="copy()">
 <h3>copy</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-190">copy</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-217">copy</a></span>()</div>
 <div class="block"><p>Creates a new copy of this value.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -502,7 +531,7 @@ unit).</p>
 <section class="detail" id="copy(D)">
 <h3 id="copy(org.tquadrat.foundation.lang.value.Dimension)">copy</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-202">copy</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-229">copy</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;unit)</span></div>
 <div class="block"><p>Creates a new copy of this value.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -525,7 +554,7 @@ unit).</p>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-215">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;obj)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-242">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;obj)</span></div>
 <div class="block">
 <p>Two instances of a class implementing this interface are equals if
 they are of the <i>same</i> class and if their values, converted to the
@@ -553,7 +582,7 @@ base dimension, are equals.</p></div>
 <section class="detail" id="getUnit()">
 <h3>getUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in ValueBase">D</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-234">getUnit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in ValueBase">D</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-261">getUnit</a></span>()</div>
 <div class="block"><p>Returns the unit for the value.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -568,7 +597,7 @@ base dimension, are equals.</p></div>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-240">hashCode</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-267">hashCode</a></span>()</div>
 <div class="block">
 <p>The hash code is based on the
 <a href="DimensionedValue.html#baseValue()">base value</a>
@@ -588,7 +617,7 @@ only.</p></div>
 <section class="detail" id="setUnit(D)">
 <h3 id="setUnit(org.tquadrat.foundation.lang.value.Dimension)">setUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-246">setUnit</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;dimension)</span></div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="#type-param-I" title="type parameter in ValueBase">I</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-273">setUnit</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in ValueBase">D</a>&nbsp;dimension)</span></div>
 <div class="block"><p>Applies another unit for the value. This does not affect
 the results of
 <a href="DimensionedValue.html#equals(java.lang.Object)"><code>DimensionedValue.equals(Object)</code></a>,
@@ -612,7 +641,7 @@ nor that of
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-260">toString</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-287">toString</a></span>()</div>
 <div class="block"><p>Returns the String representation for this value;
 usually, this is in the format</p>
 <pre><code>&lt;<i>numerical value</i>&gt;&nbsp;&lt;<i>unit symbol</i>&gt;</code></pre>
@@ -621,7 +650,7 @@ usually, this is in the format</p>
 provided by the
 <a href="Dimension.html#getPrecision()">unit</a>.</p>
 <p>If more control over the output format is required, see
-<a href="DimensionedValue.html#toString(int,int)"><code>DimensionedValue.toString(int, int)</code></a>.</p></div>
+<a href="DimensionedValue.html#toString(int,int)"><code>DimensionedValue.toString(int,int)</code></a>.</p></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="DimensionedValue.html#toString()">toString</a></code>&nbsp;in interface&nbsp;<code><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in ValueBase">D</a> extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>&gt;</code></dd>
@@ -635,7 +664,7 @@ provided by the
 <section class="detail" id="validate(java.math.BigDecimal)">
 <h3>validate</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-275">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/ValueBase.html#line-302">validate</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span>
                            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></span></div>
 <div class="block"><p>Validates the given value, based on the type of the
 dimension.</p>

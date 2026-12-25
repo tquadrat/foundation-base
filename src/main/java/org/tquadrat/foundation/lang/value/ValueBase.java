@@ -44,6 +44,33 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  with that the instance is initialised, and the value, converted to the base
  *  unit. It returns {@true} if the given combination is valid, otherwise
  *  it returns {@false}.</p>
+ *  <p>With the implementation of
+ *  {@link #setUnit(Dimension)},
+ *  the instances of {@class}
+ *  are only <i>semantically</i> unmodifiable. This means that the results of
+ *  {@link #equals(Object)},
+ *  {@link #hashCode()}}
+ *  and
+ *  {@link #compareTo(DimensionedValue)},
+ *  as well as that of
+ *  {@link #baseValue()}
+ *  and
+ *  {@link #convert(Dimension)}.
+ *  But after a call to {@code setUnit()}, the return value of
+ *  {@link #toString()}
+ *  may differ from a previous result.</p>
+ *  <p>If this is not wanted, you can change the implementation of
+ *  {@code setUnit()} like this:</p>
+ *  {@snippet :
+ *  public final I setUnit( final D dimension )
+ *  {
+ *      final var value = convert( dimension );
+ *      final var retValue = newInstance( dimension, value );
+ *
+ *      //---* Done *-----------------------------------------------------
+ *      return retValue;
+ *  }   //  setUnit()
+ *  }
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version $Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $
@@ -54,7 +81,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *
  *  @UMLGraph.link
  */
-@SuppressWarnings( "SerializableDeserializableClassInSecureContext" )
+@SuppressWarnings( {"SerializableDeserializableClassInSecureContext", "ClassNamePrefixedWithPackageName"} )
 @ClassVersion( sourceVersion = "$Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public abstract non-sealed class ValueBase<D extends Dimension, I extends DimensionedValue<D>> implements DimensionedValue<D>
@@ -117,8 +144,8 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     protected ValueBase( final D unit, final BigDecimal value, final BiPredicate<D,BigDecimal> validator )
     {
         requireNonNullArgument( value, "value" );
-        setUnit( unit );
-        final var conversion = unit.toBase();
+        m_Unit = requireNonNullArgument( unit, "unit" );
+        final var conversion = m_Unit.toBase();
         m_Validator = requireNonNullArgument( validator, "validator" );
         final var converted = conversion.apply( value );
         m_Value = validate( converted ).stripTrailingZeros();

@@ -182,8 +182,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> divide( final BigDecimal divisor )
     {
-        final var retValue = newInstance( baseUnit(), baseValue().divide( requireNonNullArgument( divisor, "divisor" ), VALUE_MATH_CONTEXT ) );
-        retValue.setUnit( getUnit() );
+        final var retValue = newInstance( getUnit(), value().divide( requireNonNullArgument( divisor, "divisor" ), VALUE_MATH_CONTEXT ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -199,7 +198,6 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
     public default DimensionedValue<D> divide( final Number divisor )
     {
         final var retValue = divide( new BigDecimal( requireNonNullArgument( divisor, "divisor" ).toString() ) );
-        retValue.setUnit( getUnit() );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -276,7 +274,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
          * We do not use Formatter.out().append() because we do not know how to
          * handle the IOException that could be thrown from
          * Appendable.append(). Using Formatter.format() assumes that Formatter
-         * knows ...
+         * knows …
          */
         formatter.format( "%s", s );
     }   //  formatTo()
@@ -308,8 +306,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> multiply( final BigDecimal multiplicand )
     {
-        final var retValue = newInstance( baseUnit(), baseValue().multiply( requireNonNullArgument( multiplicand, "multiplicand" ) ) );
-        retValue.setUnit( getUnit() );
+        final var retValue = newInstance( getUnit(), value().multiply( requireNonNullArgument( multiplicand, "multiplicand" ) ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -325,15 +322,14 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
     public default DimensionedValue<D> multiply( final Number multiplicand )
     {
         final var retValue = multiply( new BigDecimal( requireNonNullArgument( multiplicand, "multiplicand" ).toString() ) );
-        retValue.setUnit( getUnit() );
 
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  multiply()
 
     /**
-     *  <p>{@summary Multiplies the value by a dimension-less value and returns the result
-     *  without changing this instance.}</p>
+     *  <p>{@summary Multiplies the value by a dimension-less value and returns
+     *  the result without changing this instance.}</p>
      *
      *  @param  multiplicand The multiplier; it must be possible to parse the
      *      given String into a
@@ -378,7 +374,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
                 throw new IllegalArgumentException( "Invalid type for 'dimension': %s".formatted( dimension.getClass().getName() ) );
             }
 
-            //---* Create the new value *----------------------------------
+            //---* Create the new value *--------------------------------------
             retValue = constructor.newInstance( dimension, requireNonNullArgument( value, "value" ) );
         }
         catch( final NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | InvocationTargetException e )
@@ -415,8 +411,8 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> sum( final D unit, final DimensionedValue<D> summand )
     {
-        final var retValue = sum( summand );
-        retValue.setUnit( unit );
+        final var newValue = sum( summand );
+        final var retValue = newValue.setUnit( unit );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -448,7 +444,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *  provided by the
      *  {@linkplain Dimension#getPrecision() unit}.</p>
      *  <p>If more control over the output format is required, see
-     *  {@link #toString(int, int)}.</p>
+     *  {@link #toString(int,int)}.</p>
      */
     @Override
     public String toString();
@@ -472,7 +468,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *      of characters equals width. The padding is at the beginning, as
      *      numerical values are usually right justified. If {@code width} is
      *      -1 then there is no minimum.
-     *  @param  precision – The number of digits for the mantissa of the value.
+     *  @param  precision   The number of digits for the mantissa of the value.
      *      If {@code precision} is -1 then there is no explicit limit on the
      *      size of the mantissa.
      *  @return The String representation for this value.
@@ -504,7 +500,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *      of characters equals width. The padding is at the beginning, as
      *      numerical values are usually right justified. If {@code width} is
      *      -1 then there is no minimum.
-     *  @param  precision – The number of digits for the mantissa of the value.
+     *  @param  precision   The number of digits for the mantissa of the value.
      *      If {@code precision} is -1 then there is no explicit limit on the
      *      size of the mantissa.
      *  @param  useNiceUnit {@true} if the method
@@ -547,7 +543,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *      of characters equals width. The padding is at the beginning, as
      *      numerical values are usually right justified. If {@code width} is
      *      -1 then there is no minimum.
-     *  @param  precision – The number of digits for the mantissa of the value.
+     *  @param  precision   The number of digits for the mantissa of the value.
      *      If {@code precision} is -1 then there is no explicit limit on the
      *      size of the mantissa.
      *  @return The String representation for this value.
