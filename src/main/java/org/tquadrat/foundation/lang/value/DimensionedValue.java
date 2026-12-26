@@ -19,11 +19,13 @@ package org.tquadrat.foundation.lang.value;
 
 import static java.lang.Integer.max;
 import static java.lang.String.format;
+import static java.math.RoundingMode.HALF_EVEN;
 import static java.math.RoundingMode.UP;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
+import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
 import java.io.Serializable;
@@ -31,6 +33,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.MathContext;
+import java.math.RoundingMode;
 import java.util.Formattable;
 import java.util.Formatter;
 import java.util.IllegalFormatException;
@@ -42,24 +45,33 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
 
 /**
  *  <p>{@summary The definition for a value with a dimension.}</p>
- *  <p>Although the unit for the dimension may be changed, instances of
- *  classes implementing this interface can be assumed to be immutable as the
- *  <i>value</i> remains always the same. So at least the results of the
- *  methods
+ *  <p>Usually, instances of classes implementing this interface can be assumed
+ *  to be immutable as the <i>value</i> remains always the same. Although
+ *  possible, implementors should not add functionality that change that
+ *  behaviour. Nevertheless, the results of the methods
  *  {@link #equals(Object)},
  *  {@link #hashCode()},
  *  and
  *  {@link #compareTo(DimensionedValue)}
- *  will remain always the same
- *  (while the results from
- *  {@link #toString()}
- *  may differ after a call to
- *  {@link #setUnit(Dimension)}).</p>
+ *  as well as from
+ *  {@link #convert(Dimension)}
+ *  remain always stable (while the result from
+ *  {@link #value()}
+ *  and
+ *  {@link #baseValue()}
+ *  will remain always the same).</p>
+ *  <p>The results from
+ *  {@link #toString(Locale,int,int)},
+ *  {@link #toString(Locale,int,int,boolean)},
+ *  {@link #toString(Locale,String,boolean)}
+ *  and
+ *  {@link #toString(int,int)},
+ *  may differ, depending on the concrete implementation.</p>
  *  <p>All concrete (non-abstract) implementations of this interface should be
  *  {@code final}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValue.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: DimensionedValue.java 1360 2026-12-25 17:23:50Z tquadrat $
  *  @since 0.15.1
  *
  *  @param  <D> The dimension.
@@ -67,7 +79,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1360 2026-12-25 17:23:50Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public sealed interface DimensionedValue<D extends Dimension> extends Cloneable, Comparable<DimensionedValue<D>>, Formattable, Serializable
     permits ValueBase
@@ -76,14 +88,43 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
     ====** Constants **========================================================
         \*-----------*/
     /**
+     *  <p>{@summary The rounding mode that is used for the dimensioned
+     *  values.}</p>
+     */
+    public static final RoundingMode ROUNDING_MODE = HALF_EVEN;
+
+    /**
+     *  <p>{@summary The scale for the base values: {@value}.}</p>
+     */
+    public static final int VALUE_SCALE = 30;
+
+        /*------------------------*\
+    ====** Static Initialisations **===========================================
+        \*------------------------*/
+    /**
      *  <p>{@summary The
      *  {@link MathContext}
-     *  that is used for the dimensioned value classes.}</p>
-     *  <p>It uses 34 digits and the
+     *  that is used for the calulations with dimensioned value classes.}</p>
+     *  <p>It uses a precision that uses four times the
+     *  {@linkplain #VALUE_SCALE scale} number of digits and the
      *  {@link java.math.RoundingMode}
-     *  {@link java.math.RoundingMode#UP}.</p>
+     *  given with
+     *  {@link #ROUNDING_MODE}.</p>
      */
-    public static final MathContext VALUE_MATH_CONTEXT = new MathContext( 34, UP );
+    public static final MathContext CALCULATION_MATH_CONTEXT = new MathContext( 4 * VALUE_SCALE, ROUNDING_MODE );
+
+    /**
+     *  <p>{@summary The
+     *  {@link MathContext}
+     *  that is used for rounding dimensioned value classes.}</p>
+     *  <p>It uses the
+     *  {@link #VALUE_SCALE}
+     *  reduced by 1 for the precision and
+     *  {@link #ROUNDING_MODE}
+     *  as the
+     *  {@link java.math.RoundingMode}.</p>
+     */
+    public static final MathContext ROUNDING_MATH_CONTEXT = new MathContext( VALUE_SCALE - 1, ROUNDING_MODE );
 
         /*---------*\
     ====** Methods **==========================================================
@@ -145,14 +186,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *
      *  @see #baseValue()
      */
-    public default BigDecimal convert( final D unit )
-    {
-        final var conversion = requireNonNullArgument( unit, "unit" ).fromBase();
-        final var retValue = conversion.apply( baseValue() ).stripTrailingZeros();
-
-        //---* Done *----------------------------------------------------------
-        return retValue;
-    }   //  convert()
+    public BigDecimal convert( final D unit );
 
     /**
      *  <p>{@summary Creates a new copy of this value.}</p>
@@ -182,7 +216,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> divide( final BigDecimal divisor )
     {
-        final var retValue = newInstance( getUnit(), value().divide( requireNonNullArgument( divisor, "divisor" ), VALUE_MATH_CONTEXT ) );
+        final var retValue = newInstance( getUnit(), value().divide( requireNonNullArgument( divisor, "divisor" ), CALCULATION_MATH_CONTEXT ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -197,7 +231,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> divide( final Number divisor )
     {
-        final var retValue = divide( new BigDecimal( requireNonNullArgument( divisor, "divisor" ).toString() ) );
+        final var retValue = divide( BigDecimal.valueOf( requireNonNullArgument( divisor, "divisor" ).doubleValue() ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -218,7 +252,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> divide( final String divisor )
     {
-        final var retValue = divide( new BigDecimal( requireNonNullArgument( divisor, "divisor" ) ) );
+        final var retValue = divide( new BigDecimal( requireNotBlankArgument( divisor, "divisor" ) ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -321,7 +355,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> multiply( final Number multiplicand )
     {
-        final var retValue = multiply( new BigDecimal( requireNonNullArgument( multiplicand, "multiplicand" ).toString() ) );
+        final var retValue = multiply( BigDecimal.valueOf( requireNonNullArgument( multiplicand, "multiplicand" ).doubleValue() ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -342,7 +376,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      */
     public default DimensionedValue<D> multiply( final String multiplicand )
     {
-        final var retValue = multiply( new BigDecimal( requireNonNullArgument( multiplicand, "multiplicand" ) ) );
+        final var retValue = multiply( new BigDecimal( requireNotBlankArgument( multiplicand, "multiplicand" ) ) );
 
         //---* Done *----------------------------------------------------------
         return retValue;
@@ -355,46 +389,21 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *  @param  value   The value for the new instance.
      *  @return The new instance.
      */
-    public default DimensionedValue<D> newInstance( final D dimension, final BigDecimal value )
-    {
-        final DimensionedValue<D> retValue;
-
-        try
-        {
-            //---* Let's get the constructor *---------------------------------
-            final Constructor<DimensionedValue<D>> constructor;
-            if( requireNonNullArgument( dimension, "dimension" ) instanceof final Enum<?> enumConstant )
-            {
-                final var enumClass = enumConstant.getDeclaringClass();
-                //noinspection unchecked
-                constructor = (Constructor<DimensionedValue<D>>) getClass().getConstructor( enumClass, BigDecimal.class );
-            }
-            else
-            {
-                throw new IllegalArgumentException( "Invalid type for 'dimension': %s".formatted( dimension.getClass().getName() ) );
-            }
-
-            //---* Create the new value *--------------------------------------
-            retValue = constructor.newInstance( dimension, requireNonNullArgument( value, "value" ) );
-        }
-        catch( final NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | InvocationTargetException e )
-        {
-            throw new UnlikelyExceptionError( e );
-        }
-
-        //---* Done *----------------------------------------------------------
-        return retValue;
-    }   //  newInstance()
+    public DimensionedValue<D> newInstance( final D dimension, final BigDecimal value );
 
     /**
-     *  <p>{@summary Applies another unit for the value.} This does not affect
-     *  the results of
-     *  {@link #equals(Object)},
-     *  {@link #hashCode()}}
-     *  and
-     *  {@link #compareTo(DimensionedValue)},
-     *  nor that of
-     *  {@link #baseValue()}.</p>
+     *  <p>{@summary Creates a new instance for {@class}, based on the given
+     *  existing instance.}</p>
+     *
+     *  @param  other   The other instance.
+     *  @param  dimension   The dimension for the new instance.
+     *  @return The new instance.
+     */
+    public DimensionedValue<D> newInstance( final DimensionedValue<D> other, final D dimension );
+
+    /**
+     *  <p>{@summary Applies another unit for the value.} This method returns a
+     *  new instance of {@class} and does not affect the current instance.</p>
      *
      *  @param  unit    The new unit.
      *  @return A reference to this value.
@@ -409,14 +418,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *  @param  summand The value to add.
      *  @return The instance with the sum.
      */
-    public default DimensionedValue<D> sum( final D unit, final DimensionedValue<D> summand )
-    {
-        final var newValue = sum( summand );
-        final var retValue = newValue.setUnit( unit );
-
-        //---* Done *----------------------------------------------------------
-        return retValue;
-    }   //  sum()
+    public DimensionedValue<D> sum( final D unit, final DimensionedValue<D> summand );
 
     /**
      *  <p>{@summary Creates a new instance with the sum of this and the given
@@ -426,14 +428,7 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *  @param  summand The value to add.
      *  @return The instance with the sum.
      */
-    public default DimensionedValue<D> sum( final DimensionedValue<D> summand )
-    {
-        final var newValue = baseValue().add( requireNonNullArgument( summand, "summand" ).baseValue(), VALUE_MATH_CONTEXT );
-        final var retValue = newInstance( baseUnit(), newValue );
-
-        //---* Done *----------------------------------------------------------
-        return retValue;
-    }   // sum()
+    public DimensionedValue<D> sum( final DimensionedValue<D> summand );
 
     /**
      *  <p>{@summary Returns the String representation for this value};

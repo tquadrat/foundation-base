@@ -8,7 +8,10 @@
 <meta name="description" content="declaration: module: org.tquadrat.foundation.base, package: org.tquadrat.foundation.lang.value, interface: DimensionedValue">
 <meta name="generator" content="javadoc/ClassWriter">
 <meta name="keywords" content="org.tquadrat.foundation.lang.value.DimensionedValue interface">
-<meta name="keywords" content="VALUE_MATH_CONTEXT">
+<meta name="keywords" content="ROUNDING_MODE">
+<meta name="keywords" content="VALUE_SCALE">
+<meta name="keywords" content="CALCULATION_MATH_CONTEXT">
+<meta name="keywords" content="ROUNDING_MATH_CONTEXT">
 <meta name="keywords" content="baseUnit()">
 <meta name="keywords" content="baseValue()">
 <meta name="keywords" content="clone()">
@@ -38,7 +41,7 @@ loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
 </noscript>
-<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.17 API</p></div><p>Build: 2026-12-25T11:53:28.478641618Z[UTC]</p>      </div>
+<header role="banner"><div style="overflow:auto;"><img src="../../../../../../resources/tquadrat_logo.jpg" alt="tquadrat.org"style="float:right;"><div style="font-family:sans-serif;font-size:40px;font-weight:bold;padding-left:30px;"><p>tquadrat's <i>Foundation</i> Library<br>org.tquadrat.foundation.base 0.25.17 API</p></div><p>Build: 2026-12-26T16:33:28.436762555Z[UTC]</p>      </div>
 <nav role="navigation">
 <!-- ========= START OF TOP NAVBAR ======= -->
 <div class="top-nav" id="navbar-top">
@@ -79,7 +82,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#VALUE_MATH_CONTEXT" tabindex="0">VALUE_MATH_CONTEXT</a></li>
+<li><a href="#ROUNDING_MODE" tabindex="0">ROUNDING_MODE</a></li>
+<li><a href="#VALUE_SCALE" tabindex="0">VALUE_SCALE</a></li>
+<li><a href="#CALCULATION_MATH_CONTEXT" tabindex="0">CALCULATION_MATH_CONTEXT</a></li>
+<li><a href="#ROUNDING_MATH_CONTEXT" tabindex="0">ROUNDING_MATH_CONTEXT</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -102,6 +108,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#multiply(java.lang.Number)" tabindex="0">multiply(Number)</a></li>
 <li><a href="#multiply(java.lang.String)" tabindex="0">multiply(String)</a></li>
 <li><a href="#newInstance(D,java.math.BigDecimal)" tabindex="0">newInstance(D, BigDecimal)</a></li>
+<li><a href="#newInstance(org.tquadrat.foundation.lang.value.DimensionedValue,D)" tabindex="0">newInstance(DimensionedValue, D)</a></li>
 <li><a href="#setUnit(D)" tabindex="0">setUnit(D)</a></li>
 <li><a href="#sum(D,org.tquadrat.foundation.lang.value.DimensionedValue)" tabindex="0">sum(D, DimensionedValue)</a></li>
 <li><a href="#sum(org.tquadrat.foundation.lang.value.DimensionedValue)" tabindex="0">sum(DimensionedValue)</a></li>
@@ -135,33 +142,42 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: DimensionedValue.java 1354 2026-12-20 16:10:30Z tquadrat $")
+<div class="type-signature"><span class="annotations"><a href="../../annotation/ClassVersion.html" title="annotation interface in org.tquadrat.foundation.annotation">@ClassVersion</a>(<a href="../../annotation/ClassVersion.html#sourceVersion()">sourceVersion</a>="$Id: DimensionedValue.java 1360 2026-12-25 17:23:50Z tquadrat $")
 <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.Status.html#STABLE" title="class or interface in org.apiguardian.api" class="external-link">STABLE</a>,
      <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="0.25.1")
-</span><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-69">DimensionedValue</a>&lt;D extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>&gt;</span><span class="extends-implements">
+</span><span class="modifiers">public sealed interface </span><span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-81">DimensionedValue</a>&lt;D extends <a href="Dimension.html" title="interface in org.tquadrat.foundation.lang.value">Dimension</a>&gt;</span><span class="extends-implements">
 extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Cloneable.html" title="class or interface in java.lang" class="external-link">Cloneable</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Comparable.html" title="class or interface in java.lang" class="external-link">Comparable</a>&lt;<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;D&gt;&gt;, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formattable.html" title="class or interface in java.util" class="external-link">Formattable</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Serializable.html" title="class or interface in java.io" class="external-link">Serializable</a></span>
 <span class="permits">permits <a href="ValueBase.html" title="class in org.tquadrat.foundation.lang.value">ValueBase</a>&lt;D,<wbr>I&gt;</span></div>
 <div class="block"><p>The definition for a value with a dimension.</p>
-<p>Although the unit for the dimension may be changed, instances of
-classes implementing this interface can be assumed to be immutable as the
-<i>value</i> remains always the same. So at least the results of the
-methods
+<p>Usually, instances of classes implementing this interface can be assumed
+to be immutable as the <i>value</i> remains always the same. Although
+possible, implementors should not add functionality that change that
+behaviour. Nevertheless, the results of the methods
 <a href="#equals(java.lang.Object)"><code>equals(Object)</code></a>,
 <a href="#hashCode()"><code>hashCode()</code></a>,
 and
 <a href="#compareTo(org.tquadrat.foundation.lang.value.DimensionedValue)"><code>compareTo(DimensionedValue)</code></a>
-will remain always the same
-(while the results from
-<a href="#toString()"><code>toString()</code></a>
-may differ after a call to
-<a href="#setUnit(D)"><code>setUnit(Dimension)</code></a>).</p>
+as well as from
+<a href="#convert(D)"><code>convert(Dimension)</code></a>
+remain always stable (while the result from
+<a href="#value()"><code>value()</code></a>
+and
+<a href="#baseValue()"><code>baseValue()</code></a>
+will remain always the same).</p>
+<p>The results from
+<a href="#toString(java.util.Locale,int,int)"><code>toString(Locale,int,int)</code></a>,
+<a href="#toString(java.util.Locale,int,int,boolean)"><code>toString(Locale,int,int,boolean)</code></a>,
+<a href="#toString(java.util.Locale,java.lang.String,boolean)"><code>toString(Locale,String,boolean)</code></a>
+and
+<a href="#toString(int,int)"><code>toString(int,int)</code></a>,
+may differ, depending on the concrete implementation.</p>
 <p>All concrete (non-abstract) implementations of this interface should be
 <code>final</code>.</p></div>
 <dl class="notes">
 <dt><span class="simpleTagLabel">Author:</span></dt>
   <dd>Thomas Thrien (<a href="mailto:thomas.thrien@tquadrat.org">thomas.thrien@tquadrat.org</a>)</dd>
 <dt>Version:</dt>
-<dd>$Id: DimensionedValue.java 1354 2026-12-20 16:10:30Z tquadrat $</dd>
+<dd>$Id: DimensionedValue.java 1360 2026-12-25 17:23:50Z tquadrat $</dd>
 <dt>Since:</dt>
 <dd>0.15.1</dd>
 
@@ -197,11 +213,29 @@ may differ after a call to
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link">MathContext</a></code></div>
-<div class="col-second even-row-color"><code><a href="#VALUE_MATH_CONTEXT" class="member-name-link">VALUE_MATH_CONTEXT</a></code></div>
+<div class="col-second even-row-color"><code><a href="#CALCULATION_MATH_CONTEXT" class="member-name-link">CALCULATION_MATH_CONTEXT</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link"><code>MathContext</code></a>
-that is used for the dimensioned value classes.</div>
+that is used for the calulations with dimensioned value classes.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link">MathContext</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#ROUNDING_MATH_CONTEXT" class="member-name-link">ROUNDING_MATH_CONTEXT</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link"><code>MathContext</code></a>
+that is used for rounding dimensioned value classes.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html" title="class or interface in java.math" class="external-link">RoundingMode</a></code></div>
+<div class="col-second even-row-color"><code><a href="#ROUNDING_MODE" class="member-name-link">ROUNDING_MODE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The rounding mode that is used for the dimensioned
+values.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#VALUE_SCALE" class="member-name-link">VALUE_SCALE</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The scale for the base values: 30.</div>
 </div>
 </div>
 </section>
@@ -236,9 +270,9 @@ unit).</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#compareTo(org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">compareTo</a><wbr>(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;other)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"></div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#convert(D)" class="member-name-link">convert</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#convert(D)" class="member-name-link">convert</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Converts this value to the given unit and returns the
 numerical value.</div>
 </div>
@@ -305,67 +339,74 @@ the result without changing this instance.</div>
 <div class="block">Multiplies the value by a dimension-less value and returns
 the result without changing this instance.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#newInstance(D,java.math.BigDecimal)" class="member-name-link">newInstance</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;dimension,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#newInstance(D,java.math.BigDecimal)" class="member-name-link">newInstance</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Creates an instance for the class.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setUnit(D)" class="member-name-link">setUnit</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#newInstance(org.tquadrat.foundation.lang.value.DimensionedValue,D)" class="member-name-link">newInstance</a><wbr>(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;other,
+ <a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;dimension)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Creates a new instance for <code>DimensionedValue</code>, based on the given
+existing instance.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setUnit(D)" class="member-name-link">setUnit</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Applies another unit for the value.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#sum(D,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#sum(D,org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit,
  <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;summand)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Creates a new instance with the sum of this and the given
 value, and returns that.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#sum(org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;summand)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a><wbr>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#sum(org.tquadrat.foundation.lang.value.DimensionedValue)" class="member-name-link">sum</a><wbr>(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;summand)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Creates a new instance with the sum of this and the given
 value, and returns that. The unit for the new instance is that of this
 instance.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the String representation for this value</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(int,int)" class="member-name-link">toString</a><wbr>(int&nbsp;width,
- int&nbsp;precision)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Provides a String representation of this value</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(java.util.Locale,int,int)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
- int&nbsp;width,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(int,int)" class="member-name-link">toString</a><wbr>(int&nbsp;width,
  int&nbsp;precision)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Provides a String representation of this value</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(java.util.Locale,int,int,boolean)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(java.util.Locale,int,int)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+ int&nbsp;width,
+ int&nbsp;precision)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Provides a String representation of this value</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(java.util.Locale,int,int,boolean)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
  int&nbsp;width,
  int&nbsp;precision,
  boolean&nbsp;useNiceUnit)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Provides a String representation of this value</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(java.util.Locale,java.lang.String,boolean)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;format,
- boolean&nbsp;useNiceUnit)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Provides a String representation of this value</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#value()" class="member-name-link">value</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#toString(java.util.Locale,java.lang.String,boolean)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;format,
+ boolean&nbsp;useNiceUnit)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Provides a String representation of this value</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#value()" class="member-name-link">value</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Returns the numerical value.</div>
 </div>
 </div>
@@ -383,16 +424,62 @@ instance.</div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="VALUE_MATH_CONTEXT">
-<h3>VALUE_MATH_CONTEXT</h3>
+<section class="detail" id="ROUNDING_MODE">
+<h3>ROUNDING_MODE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link">MathContext</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-86">VALUE_MATH_CONTEXT</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html" title="class or interface in java.math" class="external-link">RoundingMode</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-94">ROUNDING_MODE</a></span></div>
+<div class="block"><p>The rounding mode that is used for the dimensioned
+values.</p></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="VALUE_SCALE">
+<h3>VALUE_SCALE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-99">VALUE_SCALE</a></span></div>
+<div class="block"><p>The scale for the base values: 30.</p></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../../constant-values.html#org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_SCALE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CALCULATION_MATH_CONTEXT">
+<h3>CALCULATION_MATH_CONTEXT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link">MathContext</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-114">CALCULATION_MATH_CONTEXT</a></span></div>
 <div class="block"><p>The
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link"><code>MathContext</code></a>
-that is used for the dimensioned value classes.</p>
-<p>It uses 34 digits and the
+that is used for the calulations with dimensioned value classes.</p>
+<p>It uses a precision that uses four times the
+<a href="#VALUE_SCALE">scale</a> number of digits and the
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html" title="class or interface in java.math" class="external-link"><code>RoundingMode</code></a>
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html#UP" title="class or interface in java.math" class="external-link"><code>RoundingMode.UP</code></a>.</p></div>
+given with
+<a href="#ROUNDING_MODE"><code>ROUNDING_MODE</code></a>.</p></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ROUNDING_MATH_CONTEXT">
+<h3>ROUNDING_MATH_CONTEXT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link">MathContext</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-127">ROUNDING_MATH_CONTEXT</a></span></div>
+<div class="block"><p>The
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/MathContext.html" title="class or interface in java.math" class="external-link"><code>MathContext</code></a>
+that is used for rounding dimensioned value classes.</p>
+<p>It uses the
+<a href="#VALUE_SCALE"><code>VALUE_SCALE</code></a>
+reduced by 1 for the precision and
+<a href="#ROUNDING_MODE"><code>ROUNDING_MODE</code></a>
+as the
+<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html" title="class or interface in java.math" class="external-link"><code>RoundingMode</code></a>.</p></div>
 </div>
 </section>
 </li>
@@ -408,7 +495,7 @@ that is used for the dimensioned value classes.</p>
 <section class="detail" id="baseUnit()">
 <h3>baseUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in DimensionedValue">D</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-96">baseUnit</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="#type-param-D" title="type parameter in DimensionedValue">D</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-137">baseUnit</a></span>()</div>
 <div class="block"><p>Returns the base unit of the dimension for the value.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -421,7 +508,7 @@ that is used for the dimensioned value classes.</p>
 <section class="detail" id="baseValue()">
 <h3>baseValue</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-115">baseValue</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-156">baseValue</a></span>()</div>
 <div class="block"><p>Returns the base value (this value, converted to the base
 unit).</p>
 <p>According to the result, this is the same as calling</p>
@@ -443,7 +530,7 @@ unit).</p>
 <section class="detail" id="clone()">
 <h3>clone</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-122">clone</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-163">clone</a></span>()</div>
 <div class="block"><p>Creates a new copy of this value.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -456,7 +543,7 @@ unit).</p>
 <section class="detail" id="compareTo(org.tquadrat.foundation.lang.value.DimensionedValue)">
 <h3>compareTo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-129">compareTo</a></span><wbr><span class="parameters">(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;other)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-170">compareTo</a></span><wbr><span class="parameters">(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;other)</span></div>
 <div class="block">
 <p>The comparison is made based on the
 <a href="#baseValue()"><code>baseValue()</code></a>.</p></div>
@@ -471,7 +558,7 @@ unit).</p>
 <section class="detail" id="convert(D)">
 <h3 id="convert(org.tquadrat.foundation.lang.value.Dimension)">convert</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-148">convert</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-189">convert</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</span></div>
 <div class="block"><p>Converts this value to the given unit and returns the
 numerical value.</p></div>
 <dl class="notes">
@@ -494,7 +581,7 @@ numerical value.</p></div>
 <section class="detail" id="copy()">
 <h3>copy</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-164">copy</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-198">copy</a></span>()</div>
 <div class="block"><p>Creates a new copy of this value.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -513,7 +600,7 @@ numerical value.</p></div>
 <section class="detail" id="copy(D)">
 <h3 id="copy(org.tquadrat.foundation.lang.value.Dimension)">copy</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-174">copy</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</span></div>
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-208">copy</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</span></div>
 <div class="block"><p>Creates a new copy of this value.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -534,7 +621,7 @@ numerical value.</p></div>
 <section class="detail" id="divide(java.math.BigDecimal)">
 <h3>divide</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-183">divide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;divisor)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-217">divide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;divisor)</span></div>
 <div class="block"><p>Divides the value by a dimension-less value and returns
 the result without changing this instance.</p></div>
 <dl class="notes">
@@ -550,7 +637,7 @@ the result without changing this instance.</p></div>
 <section class="detail" id="divide(java.lang.Number)">
 <h3>divide</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-198">divide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;divisor)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-232">divide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;divisor)</span></div>
 <div class="block"><p>Divides the value by a dimension-less value and returns
 the result without changing this instance.</p></div>
 <dl class="notes">
@@ -566,7 +653,7 @@ the result without changing this instance.</p></div>
 <section class="detail" id="divide(java.lang.String)">
 <h3>divide</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-219">divide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;divisor)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-253">divide</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;divisor)</span></div>
 <div class="block"><p>Divides the value by a dimension-less value and returns
 the result without changing this instance.</p></div>
 <dl class="notes">
@@ -593,7 +680,7 @@ the result without changing this instance.</p></div>
 <section class="detail" id="equals(java.lang.Object)">
 <h3>equals</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-238">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-272">equals</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
 <div class="block">
 <p>Two instances of a class implementing this interface are equals if
 they are of the <i>same</i> class and if their values, converted to the
@@ -619,7 +706,7 @@ base dimension, are equals.</p></div>
 <section class="detail" id="formatTo(java.util.Formatter,int,int,int)">
 <h3>formatTo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-259">formatTo</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formatter.html" title="class or interface in java.util" class="external-link">Formatter</a>&nbsp;formatter,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-293">formatTo</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formatter.html" title="class or interface in java.util" class="external-link">Formatter</a>&nbsp;formatter,
  int&nbsp;flags,
  int&nbsp;width,
  int&nbsp;precision)</span></div>
@@ -660,7 +747,7 @@ too.</p></div>
 <section class="detail" id="getUnit()">
 <h3>getUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-D" title="type parameter in DimensionedValue">D</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-287">getUnit</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="#type-param-D" title="type parameter in DimensionedValue">D</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-321">getUnit</a></span>()</div>
 <div class="block"><p>Returns the unit for the value.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -673,7 +760,7 @@ too.</p></div>
 <section class="detail" id="hashCode()">
 <h3>hashCode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-297">hashCode</a></span>()</div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-331">hashCode</a></span>()</div>
 <div class="block">
 <p>The hash code is based on the
 <a href="#baseValue()">base value</a>
@@ -691,7 +778,7 @@ only.</p></div>
 <section class="detail" id="multiply(java.math.BigDecimal)">
 <h3>multiply</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-307">multiply</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;multiplicand)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-341">multiply</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;multiplicand)</span></div>
 <div class="block"><p>Multiplies the value by a dimension-less value and returns
 the result without changing this instance.</p></div>
 <dl class="notes">
@@ -707,7 +794,7 @@ the result without changing this instance.</p></div>
 <section class="detail" id="multiply(java.lang.Number)">
 <h3>multiply</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-322">multiply</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;multiplicand)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-356">multiply</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;multiplicand)</span></div>
 <div class="block"><p>Multiplies the value by a dimension-less value and returns
 the result without changing this instance.</p></div>
 <dl class="notes">
@@ -723,7 +810,7 @@ the result without changing this instance.</p></div>
 <section class="detail" id="multiply(java.lang.String)">
 <h3>multiply</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-343">multiply</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;multiplicand)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-377">multiply</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;multiplicand)</span></div>
 <div class="block"><p>Multiplies the value by a dimension-less value and returns
 the result without changing this instance.</p></div>
 <dl class="notes">
@@ -750,7 +837,7 @@ the result without changing this instance.</p></div>
 <section class="detail" id="newInstance(D,java.math.BigDecimal)">
 <h3 id="newInstance(org.tquadrat.foundation.lang.value.Dimension,java.math.BigDecimal)">newInstance</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-358">newInstance</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;dimension,
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-392">newInstance</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;value)</span></div>
 <div class="block"><p>Creates an instance for the class.</p></div>
 <dl class="notes">
@@ -764,18 +851,30 @@ the result without changing this instance.</p></div>
 </section>
 </li>
 <li>
+<section class="detail" id="newInstance(org.tquadrat.foundation.lang.value.DimensionedValue,D)">
+<h3 id="newInstance(org.tquadrat.foundation.lang.value.DimensionedValue,org.tquadrat.foundation.lang.value.Dimension)">newInstance</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-402">newInstance</a></span><wbr><span class="parameters">(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;other,
+ <a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;dimension)</span></div>
+<div class="block"><p>Creates a new instance for <code>DimensionedValue</code>, based on the given
+existing instance.</p></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>other</code> - The other instance.</dd>
+<dd><code>dimension</code> - The dimension for the new instance.</dd>
+<dt>Returns:</dt>
+<dd>The new instance.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="setUnit(D)">
 <h3 id="setUnit(org.tquadrat.foundation.lang.value.Dimension)">setUnit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-402">setUnit</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</span></div>
-<div class="block"><p>Applies another unit for the value. This does not affect
-the results of
-<a href="#equals(java.lang.Object)"><code>equals(Object)</code></a>,
-<a href="#hashCode()"><code>hashCode()</code></a>}
-and
-<a href="#compareTo(org.tquadrat.foundation.lang.value.DimensionedValue)"><code>compareTo(DimensionedValue)</code></a>,
-nor that of
-<a href="#baseValue()"><code>baseValue()</code></a>.</p></div>
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-411">setUnit</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit)</span></div>
+<div class="block"><p>Applies another unit for the value. This method returns a
+new instance of <code>DimensionedValue</code> and does not affect the current instance.</p></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unit</code> - The new unit.</dd>
@@ -789,7 +888,7 @@ nor that of
 <section class="detail" id="sum(D,org.tquadrat.foundation.lang.value.DimensionedValue)">
 <h3 id="sum(org.tquadrat.foundation.lang.value.Dimension,org.tquadrat.foundation.lang.value.DimensionedValue)">sum</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-412">sum</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit,
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-421">sum</a></span><wbr><span class="parameters">(<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&nbsp;unit,
  <a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;summand)</span></div>
 <div class="block"><p>Creates a new instance with the sum of this and the given
 value, and returns that.</p></div>
@@ -807,7 +906,7 @@ value, and returns that.</p></div>
 <section class="detail" id="sum(org.tquadrat.foundation.lang.value.DimensionedValue)">
 <h3>sum</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-429">sum</a></span><wbr><span class="parameters">(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;summand)</span></div>
+<div class="member-signature"><span class="return-type"><a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-431">sum</a></span><wbr><span class="parameters">(<a href="DimensionedValue.html" title="interface in org.tquadrat.foundation.lang.value">DimensionedValue</a>&lt;<a href="#type-param-D" title="type parameter in DimensionedValue">D</a>&gt;&nbsp;summand)</span></div>
 <div class="block"><p>Creates a new instance with the sum of this and the given
 value, and returns that. The unit for the new instance is that of this
 instance.</p></div>
@@ -824,7 +923,7 @@ instance.</p></div>
 <section class="detail" id="toString()">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-449">toString</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-444">toString</a></span>()</div>
 <div class="block"><p>Returns the String representation for this value;
 usually, this is in the format</p>
 <pre><code>&lt;<i>numerical value</i>&gt;&nbsp;&lt;<i>unit symbol</i>&gt;</code></pre>
@@ -845,7 +944,7 @@ provided by the
 <section class="detail" id="toString(java.util.Locale,int,int)">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-476">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-471">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
  int&nbsp;width,
  int&nbsp;precision)</span></div>
 <div class="block"><p>Provides a String representation of this value, in the
@@ -880,7 +979,7 @@ includes the
 <section class="detail" id="toString(java.util.Locale,int,int,boolean)">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-512">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-507">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
  int&nbsp;width,
  int&nbsp;precision,
  boolean&nbsp;useNiceUnit)</span></div>
@@ -920,7 +1019,7 @@ includes the
 <section class="detail" id="toString(int,int)">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-551">toString</a></span><wbr><span class="parameters">(int&nbsp;width,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-546">toString</a></span><wbr><span class="parameters">(int&nbsp;width,
  int&nbsp;precision)</span></div>
 <div class="block"><p>Provides a String representation of this value, in the
 format</p>
@@ -953,7 +1052,7 @@ includes the
 <section class="detail" id="toString(java.util.Locale,java.lang.String,boolean)">
 <h3>toString</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-580">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-575">toString</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;format,
  boolean&nbsp;useNiceUnit)</span>
                  throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/IllegalFormatException.html" title="class or interface in java.util" class="external-link">IllegalFormatException</a></span></div>
@@ -991,7 +1090,7 @@ separator.</p></div>
 <section class="detail" id="value()">
 <h3>value</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-594">value</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/org.tquadrat.foundation.base/org/tquadrat/foundation/lang/value/DimensionedValue.html#line-589">value</a></span>()</div>
 <div class="block"><p>Returns the numerical value.</p></div>
 <dl class="notes">
 <dt>Returns:</dt>

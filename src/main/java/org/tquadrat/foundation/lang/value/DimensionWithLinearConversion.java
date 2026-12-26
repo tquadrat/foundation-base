@@ -18,7 +18,7 @@
 package org.tquadrat.foundation.lang.value;
 
 import static org.apiguardian.api.API.Status.STABLE;
-import static org.tquadrat.foundation.lang.value.DimensionedValue.VALUE_MATH_CONTEXT;
+import static org.tquadrat.foundation.lang.value.DimensionedValue.CALCULATION_MATH_CONTEXT;
 
 import java.math.BigDecimal;
 import java.util.function.UnaryOperator;
@@ -44,12 +44,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  division or multiplication of a factor, as for length or speed.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionWithLinearConversion.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: DimensionWithLinearConversion.java 1360 2026-12-25 17:23:50Z tquadrat $
  *  @since 0.25.1
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: DimensionWithLinearConversion.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionWithLinearConversion.java 1360 2026-12-25 17:23:50Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public interface DimensionWithLinearConversion extends Dimension
 {
@@ -76,7 +76,7 @@ public interface DimensionWithLinearConversion extends Dimension
     @Override
     public default UnaryOperator<BigDecimal> fromBase()
     {
-        final UnaryOperator<BigDecimal> retValue = base -> base.divide( factor(), VALUE_MATH_CONTEXT );
+        final UnaryOperator<BigDecimal> retValue = base -> base.divide( factor(), CALCULATION_MATH_CONTEXT );
 
         //---* Done *----------------------------------------------------------
         return retValue;

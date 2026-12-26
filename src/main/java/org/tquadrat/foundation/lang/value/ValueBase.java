@@ -21,10 +21,13 @@ import static java.lang.String.format;
 import static java.util.Locale.ROOT;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.hash;
+import static org.tquadrat.foundation.lang.Objects.mapFromNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 
 import java.io.Serial;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.util.function.BiPredicate;
 
@@ -44,36 +47,9 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  with that the instance is initialised, and the value, converted to the base
  *  unit. It returns {@true} if the given combination is valid, otherwise
  *  it returns {@false}.</p>
- *  <p>With the implementation of
- *  {@link #setUnit(Dimension)},
- *  the instances of {@class}
- *  are only <i>semantically</i> unmodifiable. This means that the results of
- *  {@link #equals(Object)},
- *  {@link #hashCode()}}
- *  and
- *  {@link #compareTo(DimensionedValue)},
- *  as well as that of
- *  {@link #baseValue()}
- *  and
- *  {@link #convert(Dimension)}.
- *  But after a call to {@code setUnit()}, the return value of
- *  {@link #toString()}
- *  may differ from a previous result.</p>
- *  <p>If this is not wanted, you can change the implementation of
- *  {@code setUnit()} like this:</p>
- *  {@snippet :
- *  public final I setUnit( final D dimension )
- *  {
- *      final var value = convert( dimension );
- *      final var retValue = newInstance( dimension, value );
- *
- *      //---* Done *-----------------------------------------------------
- *      return retValue;
- *  }   //  setUnit()
- *  }
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $
+ *  @version $Id: ValueBase.java 1360 2026-12-25 17:23:50Z tquadrat $
  *  @since 0.25.1
  *
  *  @param  <D> The dimension.
@@ -82,7 +58,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"SerializableDeserializableClassInSecureContext", "ClassNamePrefixedWithPackageName"} )
-@ClassVersion( sourceVersion = "$Id: ValueBase.java 1355 2026-12-21 23:51:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueBase.java 1360 2026-12-25 17:23:50Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public abstract non-sealed class ValueBase<D extends Dimension, I extends DimensionedValue<D>> implements DimensionedValue<D>
 {
@@ -92,8 +68,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     /**
      *  <p>{@summary The default validator.}</p>
      */
-    @SuppressWarnings( "rawtypes" )
-    protected static final BiPredicate DEFAULT_VALIDATOR = ( _, _ ) -> true;
+    protected static final BiPredicate<? extends Dimension,BigDecimal> DEFAULT_VALIDATOR = ( _, _ ) -> true;
 
         /*------------*\
     ====** Attributes **=======================================================
@@ -103,7 +78,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      *
      *  @serial
      */
-    private D m_Unit;
+    private final D m_Unit;
 
     /**
      *  <p>{@summary The validation function.}</p>
@@ -146,9 +121,24 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
         requireNonNullArgument( value, "value" );
         m_Unit = requireNonNullArgument( unit, "unit" );
         final var conversion = m_Unit.toBase();
-        m_Validator = requireNonNullArgument( validator, "validator" );
+        //noinspection unchecked
+        m_Validator = (BiPredicate<D,BigDecimal>) mapFromNull( validator, DEFAULT_VALIDATOR );
         final var converted = conversion.apply( value );
         m_Value = validate( converted ).stripTrailingZeros();
+    }   //  ValueBase()
+
+    /**
+     *  <p>{@summary {@constructor}}</p>
+     *
+     *  @param  other   Another instance of {@class}.
+     *  @param  unit   The unit for the new instance; if {@null}, the unit from
+     *      the provided instance is taken.
+     */
+    protected ValueBase( final ValueBase<D,I> other, final D unit )
+    {
+        m_Value = requireNonNullArgument( other, "other" ).baseValue();
+        m_Unit = mapFromNull( unit, other.getUnit() );
+        m_Validator = other.m_Validator;
     }   //  ValueBase()
 
     /**
@@ -164,7 +154,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      */
     protected ValueBase( final D unit, final String value, final BiPredicate<D,BigDecimal> validator ) throws NumberFormatException
     {
-        this( unit, new BigDecimal( requireNotBlankArgument( value, "value" ) ), validator );
+        this( unit, new BigDecimal( requireNotBlankArgument( value, "value" ), CALCULATION_MATH_CONTEXT ), validator );
     }   //  ValueBase()
 
     /**
@@ -177,7 +167,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      */
     protected <N extends Number> ValueBase( final D unit, final N value, final BiPredicate<D,BigDecimal> validator )
     {
-        this( unit, new BigDecimal( requireNonNullArgument( value, "value" ).toString() ), validator );
+        this( unit, BigDecimal.valueOf( requireNonNullArgument( value, "value" ).doubleValue() ), validator );
     }   //  ValueBase()
 
         /*---------*\
@@ -187,7 +177,13 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      *  {@inheritDoc}
      */
     @Override
-    public final BigDecimal baseValue() { return m_Value; }
+    public final BigDecimal baseValue()
+    {
+        final var retValue = m_Value.setScale( VALUE_SCALE, ROUNDING_MODE );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  baseValue()
 
     /**
      *  {@inheritDoc}
@@ -214,6 +210,18 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     /**
      *  {@inheritDoc}
      */
+    public final BigDecimal convert( final D unit )
+    {
+        final var conversion = requireNonNullArgument( unit, "unit" ).fromBase().andThen( v -> v.setScale( VALUE_SCALE, ROUNDING_MODE ) );
+        final var retValue = conversion.apply( m_Value ).stripTrailingZeros();
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  convert()
+
+    /**
+     *  {@inheritDoc}
+     */
     @Override
     public final I copy()
     {
@@ -229,12 +237,29 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     @Override
     public final I copy( final D unit )
     {
-        final var retValue = copy();
-        retValue.setUnit( unit ); // Does the null check ...
+        @SuppressWarnings( "unchecked" )
+        final var retValue = (I) newInstance( this, unit );
 
         //---* Done *----------------------------------------------------------
         return retValue;
     }   //  copy()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final DimensionedValue<D> divide( final BigDecimal divisor )
+    {
+        if( requireNonNullArgument( divisor, "divisor" ).signum() == 0 ) throw new IllegalArgumentException( """
+            Argument "divisor" is 0\
+            """ );
+        final var conversion = m_Unit.fromBase();
+        final var value = conversion.apply( m_Value );
+        final var retValue = newInstance( m_Unit, value.divide( divisor, CALCULATION_MATH_CONTEXT ) );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  divide()
 
     /**
      *  {@inheritDoc}
@@ -247,7 +272,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
         {
             if( baseUnit() == other.baseUnit() )
             {
-                retValue = baseValue().compareTo( other.baseValue() ) == 0;
+                retValue = baseValue().round( ROUNDING_MATH_CONTEXT ).compareTo( other.baseValue().round( ROUNDING_MATH_CONTEXT ) ) == 0;
             }
         }
 
@@ -271,13 +296,100 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
      *  {@inheritDoc}
      */
     @Override
-    public final I setUnit( final D dimension )
+    public final DimensionedValue<D> multiply( final BigDecimal multiplicand )
     {
-        m_Unit = requireNonNullArgument( dimension, "dimension" );
-        @SuppressWarnings( "unchecked" )
-        final var retValue = (I) this;
+        final var conversion = m_Unit.fromBase();
+        final var value = conversion.apply( m_Value );
+        final var retValue = newInstance( m_Unit, value.multiply( requireNonNullArgument( multiplicand, "multiplicand" ), CALCULATION_MATH_CONTEXT ) );
 
         //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  multiply()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final DimensionedValue<D> newInstance( final D dimension, final BigDecimal value )
+    {
+        final DimensionedValue<D> retValue;
+
+        try
+        {
+            //---* Let's get the constructor *---------------------------------
+            @SuppressWarnings( "rawtypes" )
+            final Constructor constructor;
+            if( requireNonNullArgument( dimension, "dimension" ) instanceof final Enum<?> enumConstant )
+            {
+                final var enumClass = enumConstant.getDeclaringClass();
+                constructor = getClass().getConstructor( enumClass, BigDecimal.class );
+            }
+            else
+            {
+                throw new IllegalArgumentException( "Invalid type for 'dimension': %s".formatted( dimension.getClass().getName() ) );
+            }
+
+            //---* Create the new value *--------------------------------------
+            //noinspection unchecked,JavaReflectionInvocation
+            retValue = (DimensionedValue<D>) constructor.newInstance( dimension, requireNonNullArgument( value, "value" ) );
+        }
+        catch( final NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | InvocationTargetException e )
+        {
+            throw new UnlikelyExceptionError( e );
+        }
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  newInstance()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final DimensionedValue<D> newInstance( final DimensionedValue<D> other, final D dimension )
+    {
+        final DimensionedValue<D> retValue;
+
+        try
+        {
+            //---* Let's get the constructor *---------------------------------
+            @SuppressWarnings( "rawtypes" )
+            final Constructor constructor;
+            if( requireNonNullArgument( dimension, "dimension" ) instanceof final Enum<?> enumConstant )
+            {
+                final var enumClass = enumConstant.getDeclaringClass();
+                constructor = getClass().getDeclaredConstructor( requireNonNullArgument( other, "other" ).getClass(), enumClass );
+                constructor.setAccessible( true );
+            }
+            else
+            {
+                throw new IllegalArgumentException( """
+                    Invalid type for "dimension": %s
+                    """.formatted( dimension.getClass().getName() ) );
+            }
+
+            //---* Create the new value *--------------------------------------
+            //noinspection unchecked,JavaReflectionInvocation
+            retValue = (DimensionedValue<D>) constructor.newInstance( other, dimension );
+        }
+        catch( final NoSuchMethodException | SecurityException | InstantiationException | IllegalAccessException | InvocationTargetException e )
+        {
+            throw new UnlikelyExceptionError( e );
+        }
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  newInstance()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final I setUnit( final D dimension )
+    {
+        final var retValue = copy( dimension );
+
+        //---* Done *-----------------------------------------------------
         return retValue;
     }   //  setUnit()
 
@@ -287,6 +399,31 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     @SuppressWarnings( "CallToNumericToString" )
     @Override
     public final String toString() { return format( ROOT, "%s %s", convert( m_Unit ).toString(), m_Unit.unitSymbol() ); }
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final DimensionedValue<D> sum( final D unit, final DimensionedValue<D> summand )
+    {
+        final var retValue = newInstance( sum( summand ), unit );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  sum()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @Override
+    public final DimensionedValue<D> sum( final DimensionedValue<D> summand )
+    {
+        final var newValue = m_Value.add( ((ValueBase<D,I>) requireNonNullArgument( summand, "summand" )).m_Value, CALCULATION_MATH_CONTEXT );
+        final var retValue = newInstance( baseUnit(), newValue );
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   // sum()
 
     /**
      *  <p>{@summary Validates the given value, based on the type of the
@@ -305,7 +442,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
         {
             //noinspection CallToNumericToString
             throw new IllegalArgumentException( """
-                Value %3$ss is invalid for "%2$s" (base unit: %1$s)\
+                Unit %2$s: Value %3$s is invalid for base unit "%1$s"\
                 """.formatted( m_Unit.baseUnit().name(), m_Unit.name(), value.toString() ) );
         }
 
