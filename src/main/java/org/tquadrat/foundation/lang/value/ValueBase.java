@@ -49,7 +49,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  it returns {@false}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValueBase.java 1360 2026-12-25 17:23:50Z tquadrat $
+ *  @version $Id: ValueBase.java 1364 2026-12-28 22:35:35Z tquadrat $
  *  @since 0.25.1
  *
  *  @param  <D> The dimension.
@@ -58,7 +58,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"SerializableDeserializableClassInSecureContext", "ClassNamePrefixedWithPackageName"} )
-@ClassVersion( sourceVersion = "$Id: ValueBase.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueBase.java 1364 2026-12-28 22:35:35Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public abstract non-sealed class ValueBase<D extends Dimension, I extends DimensionedValue<D>> implements DimensionedValue<D>
 {
@@ -210,6 +210,7 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     /**
      *  {@inheritDoc}
      */
+    @Override
     public final BigDecimal convert( final D unit )
     {
         final var conversion = requireNonNullArgument( unit, "unit" ).fromBase().andThen( v -> v.setScale( VALUE_SCALE, ROUNDING_MODE ) );
@@ -396,9 +397,25 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
     /**
      *  {@inheritDoc}
      */
-    @SuppressWarnings( "CallToNumericToString" )
+    @API( status = STABLE, since = "0.25.18" )
+    @SuppressWarnings( "InstanceofThis" )
     @Override
-    public final String toString() { return format( ROOT, "%s %s", convert( m_Unit ).toString(), m_Unit.unitSymbol() ); }
+    public final int signum()
+    {
+        /*
+         * A dimension with a linear conversion can use the base value
+         * directly, while the value must be calculated first before applying
+         * the signum function if the conversion is non-linear, as for
+         * temperatures.
+         */
+        final var effectiveValue = this instanceof DimensionWithLinearConversion
+            ? m_Value
+            : value();
+        final var retValue = effectiveValue.signum();
+
+        //---* Done *----------------------------------------------------------
+        return retValue;
+    }   //  signum()
 
     /**
      *  {@inheritDoc}
@@ -424,6 +441,13 @@ public abstract non-sealed class ValueBase<D extends Dimension, I extends Dimens
         //---* Done *----------------------------------------------------------
         return retValue;
     }   // sum()
+
+    /**
+     *  {@inheritDoc}
+     */
+    @SuppressWarnings( "CallToNumericToString" )
+    @Override
+    public final String toString() { return format( ROOT, "%s %s", convert( m_Unit ).toString(), m_Unit.unitSymbol() ); }
 
     /**
      *  <p>{@summary Validates the given value, based on the type of the

@@ -7,7 +7,7 @@
      version='1.1'
      baseProfile='full'
      width='1243.000'
-     height='1256.000'>
+     height='1289.000'>
     <defs>
         <style><![CDATA[
             line
@@ -118,7 +118,7 @@
         </marker>
         <clipPath id='ID000001'>
             <rect class='focusClass'
-                  height='326.000'
+                  height='337.000'
                   width='862.000'
                   x='0.000'
                   y='8.000'/>
@@ -130,7 +130,7 @@
                     <rect x='0.000'
                           y='8.000'
                           width='862.000'
-                          height='326.000'
+                          height='337.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='36.000'
@@ -193,13 +193,15 @@
                     <text x='5.000'
                           y='286.000'>+ setUnit(dimension:D):I</text>
                     <text x='5.000'
-                          y='297.000'>+ toString():java.lang.String</text>
+                          y='297.000'>+ signum():int</text>
                     <text x='5.000'
                           y='308.000'>+ sum(unit:D,summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='319.000'>+ sum(summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
-                          y='330.000'>- validate(value:java.math.BigDecimal):java.math.BigDecimal</text>
+                          y='330.000'>+ toString():java.lang.String</text>
+                    <text x='5.000'
+                          y='341.000'>- validate(value:java.math.BigDecimal):java.math.BigDecimal</text>
                 </g>
                 <g transform='translate(837.000 0.000)'>
                     <rect x='0.000'
@@ -277,7 +279,7 @@
         </symbol>
         <clipPath id='ID000003'>
             <rect class='otherClass'
-                  height='392.000'
+                  height='414.000'
                   width='862.000'
                   x='0.000'
                   y='8.000'/>
@@ -288,7 +290,7 @@
                     <rect x='0.000'
                           y='8.000'
                           width='862.000'
-                          height='392.000'
+                          height='414.000'
                           class='otherClass'/>
                     <line x1='0.000'
                           y1='36.000'
@@ -348,42 +350,47 @@
                           y='231.000'
                           class='abstract'>+ getUnit():D</text>
                     <text x='5.000'
-                          y='242.000'
+                          y='242.000'>&#x2A22; isZero():boolean</text>
+                    <text x='5.000'
+                          y='253.000'
                           class='abstract'>+ hashCode():int</text>
                     <text x='5.000'
-                          y='253.000'>&#x2A22; multiply(multiplicand:java.math.BigDecimal):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          y='264.000'>&#x2A22; multiply(multiplicand:java.math.BigDecimal):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
-                          y='264.000'>&#x2A22; multiply(multiplicand:java.lang.Number):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          y='275.000'>&#x2A22; multiply(multiplicand:java.lang.Number):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
-                          y='275.000'>&#x2A22; multiply(multiplicand:java.lang.String):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
-                    <text x='5.000'
-                          y='286.000'
-                          class='abstract'>+ newInstance(dimension:D,value:java.math.BigDecimal):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          y='286.000'>&#x2A22; multiply(multiplicand:java.lang.String):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='297.000'
-                          class='abstract'>+ newInstance(other:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;,dimension:D):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          class='abstract'>+ newInstance(dimension:D,value:java.math.BigDecimal):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='308.000'
-                          class='abstract'>+ setUnit(unit:D):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          class='abstract'>+ newInstance(other:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;,dimension:D):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='319.000'
-                          class='abstract'>+ sum(unit:D,summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          class='abstract'>+ setUnit(unit:D):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
                     <text x='5.000'
                           y='330.000'
-                          class='abstract'>+ sum(summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                          class='abstract'>+ signum():int</text>
                     <text x='5.000'
                           y='341.000'
+                          class='abstract'>+ sum(unit:D,summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                    <text x='5.000'
+                          y='352.000'
+                          class='abstract'>+ sum(summand:org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;):org.tquadrat.foundation.lang.value.DimensionedValue&lt;D&gt;</text>
+                    <text x='5.000'
+                          y='363.000'
                           class='abstract'>+ toString():java.lang.String</text>
                     <text x='5.000'
-                          y='352.000'>&#x2A22; toString(locale:java.util.Locale,width:int,precision:int):java.lang.String</text>
+                          y='374.000'>&#x2A22; toString(locale:java.util.Locale,width:int,precision:int):java.lang.String</text>
                     <text x='5.000'
-                          y='363.000'>&#x2A22; toString(locale:java.util.Locale,width:int,precision:int,useNiceUnit:boolean):java.lang.String</text>
+                          y='385.000'>&#x2A22; toString(locale:java.util.Locale,width:int,precision:int,useNiceUnit:boolean):java.lang.String</text>
                     <text x='5.000'
-                          y='374.000'>&#x2A22; toString(width:int,precision:int):java.lang.String</text>
+                          y='396.000'>&#x2A22; toString(width:int,precision:int):java.lang.String</text>
                     <text x='5.000'
-                          y='385.000'>&#x2A22; toString(locale:java.util.Locale,format:java.lang.String,useNiceUnit:boolean):java.lang.String</text>
+                          y='407.000'>&#x2A22; toString(locale:java.util.Locale,format:java.lang.String,useNiceUnit:boolean):java.lang.String</text>
                     <text x='5.000'
-                          y='396.000'>&#x2A22; value():java.math.BigDecimal</text>
+                          y='418.000'>&#x2A22; value():java.math.BigDecimal</text>
                 </g>
                 <g transform='translate(837.000 0.000)'>
                     <rect x='0.000'
@@ -575,10 +582,10 @@
         </symbol>
     </defs>
     <path class='inheritance'
-          d='M584.000,805.000 c0.000,-593.000,-437.000,0.000,-437.000,-593.000 v-15'
+          d='M584.000,827.000 c0.000,-615.000,-437.000,0.000,-437.000,-615.000 v-15'
           marker-end='url(#inheritance)'/>
     <path class='implementation'
-          d='M634.000,805.000 c0.000,-93.000,-25.000,0.000,-25.000,-93.000 v-15'
+          d='M634.000,827.000 c0.000,-93.000,-25.000,0.000,-25.000,-93.000 v-15'
           marker-end='url(#implementation)'/>
     <path class='inheritance'
           d='M534.000,305.000 c0.000,-203.000,-177.000,0.000,-177.000,-203.000 v-15'
@@ -611,6 +618,6 @@
          y='297.000'
          xlink:href='#org.tquadrat.foundation.lang.value.DimensionedValue'/>
     <use x='178.000'
-         y='797.000'
+         y='819.000'
          xlink:href='#org.tquadrat.foundation.lang.value.ValueBase'/>
 </svg>

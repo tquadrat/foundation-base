@@ -44,12 +44,12 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  division or multiplication of a factor, as for length or speed.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionWithLinearConversion.java 1360 2026-12-25 17:23:50Z tquadrat $
+ *  @version $Id: DimensionWithLinearConversion.java 1361 2026-12-26 17:01:22Z tquadrat $
  *  @since 0.25.1
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: DimensionWithLinearConversion.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionWithLinearConversion.java 1361 2026-12-26 17:01:22Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public interface DimensionWithLinearConversion extends Dimension
 {

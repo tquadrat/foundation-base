@@ -20,7 +20,6 @@ package org.tquadrat.foundation.lang.value;
 import static java.lang.Integer.max;
 import static java.lang.String.format;
 import static java.math.RoundingMode.HALF_EVEN;
-import static java.math.RoundingMode.UP;
 import static java.util.FormattableFlags.LEFT_JUSTIFY;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.tquadrat.foundation.lang.Objects.isNull;
@@ -29,8 +28,6 @@ import static org.tquadrat.foundation.lang.Objects.requireNotBlankArgument;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
 import java.io.Serializable;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -41,7 +38,6 @@ import java.util.Locale;
 
 import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
-import org.tquadrat.foundation.exception.UnlikelyExceptionError;
 
 /**
  *  <p>{@summary The definition for a value with a dimension.}</p>
@@ -71,7 +67,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  {@code final}.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: DimensionedValue.java 1360 2026-12-25 17:23:50Z tquadrat $
+ *  @version $Id: DimensionedValue.java 1364 2026-12-28 22:35:35Z tquadrat $
  *  @since 0.15.1
  *
  *  @param  <D> The dimension.
@@ -79,7 +75,7 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
  *  @UMLGraph.link
  */
 @SuppressWarnings( "ClassWithTooManyMethods" )
-@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1360 2026-12-25 17:23:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: DimensionedValue.java 1364 2026-12-28 22:35:35Z tquadrat $" )
 @API( status = STABLE, since = "0.25.1" )
 public sealed interface DimensionedValue<D extends Dimension> extends Cloneable, Comparable<DimensionedValue<D>>, Formattable, Serializable
     permits ValueBase
@@ -321,6 +317,14 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
     public D getUnit();
 
     /**
+     *  <p>{@summary Checks whether the value is 0.}</p>
+     *
+     *  @return {@true} if the value is 0, {@false} otherwise.
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public default boolean isZero() { return signum() == 0; }
+
+    /**
      *  {@inheritDoc}
      *  <p>The hash code is based on the
      *  {@linkplain #baseValue() base value}
@@ -409,6 +413,23 @@ public sealed interface DimensionedValue<D extends Dimension> extends Cloneable,
      *  @return A reference to this value.
      */
     public DimensionedValue<D> setUnit( D unit );
+
+    /**
+     *  <p>{@summary Returns the result of the {@code signum} function for the
+     *  value.}</p>
+     *  <p>For dimensions that use non-linear conversions (like temperatures)
+     *  it is important to notice that really the
+     *  {@linkplain #value() value for the current unit}
+     *  is used, and not the
+     *  {@linkplain #baseValue() base value}.</p>
+     *
+     *  @return -1 if the value is negative, 0 if it is 0, and 1 if the
+     *      value is positive.
+     *
+     *  @see BigDecimal#signum()
+     */
+    @API( status = STABLE, since = "0.25.18" )
+    public int signum();
 
     /**
      *  <p>{@summary Creates a new instance with the sum of this and the given
