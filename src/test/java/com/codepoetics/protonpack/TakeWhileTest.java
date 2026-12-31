@@ -37,14 +37,14 @@ import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: TakeWhileTest.java 995 2022-01-23 01:09:35Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TakeWhileTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "com.codepoetics.protonpack.TakeWhileTest" )
 public class TakeWhileTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void take_while_takes_items_while_condition_is_met()
     {
@@ -54,7 +54,7 @@ public class TakeWhileTest
         assertThat( finiteIntValues.collect( Collectors.toList() ), hasSize( 10 ) );
     }   //  take_while_takes_items_while_condition_is_met()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void take_until_takes_items_until_condition_is_met()
     {

@@ -40,14 +40,14 @@ import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: TapTest.java 1118 2024-03-15 16:14:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TapTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "com.codepoetics.protonpack.TapTest" )
 public class TapTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void elements_from_a_tapped_stream_are_sent_to_the_tap_as_they_are_released()
     {
@@ -59,7 +59,7 @@ public class TapTest
         assertThat( receivedByTap, equalTo( collected ) );
     }   //  elements_from_a_tapped_stream_are_sent_to_the_tap_as_they_are_released()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void tap_receives_all_elements_from_the_tapped_stream()
     {
@@ -72,7 +72,7 @@ public class TapTest
         assertThat( receivedByTap, contains( "foo", "bar", "baz" ) );
     }   //  tap_receives_all_elements_from_the_tapped_stream()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void tap_receives_modified_elements_from_modified_stream()
     {

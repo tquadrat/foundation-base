@@ -19,10 +19,8 @@
 package org.tquadrat.foundation.lang.objects;
 
 import static java.lang.String.CASE_INSENSITIVE_ORDER;
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.Objects.compare;
 
 import org.junit.jupiter.api.DisplayName;
@@ -36,9 +34,9 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link org.tquadrat.foundation.lang.Objects#compare(Object, Object, java.util.Comparator)}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestCompare.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: TestCompare.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestCompare.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCompare.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestCompare" )
 public class TestCompare extends TestBaseClass
 {
@@ -68,18 +66,8 @@ public class TestCompare extends TestBaseClass
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            compare( "", "null", null ); // Comparator is null
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        //---* Comparator is null *--------------------------------------------
+        assertThrows( NullArgumentException.class, () -> compare( "", "null", null ) );
     }   //  testNullComparator()
 }
 //  class TestCompare

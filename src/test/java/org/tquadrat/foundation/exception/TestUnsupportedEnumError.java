@@ -31,9 +31,9 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  *  {@link UnsupportedEnumError}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestUnsupportedEnumError.java 1305 2026-11-25 13:51:50Z tquadrat $
+ *  @version $Id: TestUnsupportedEnumError.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestUnsupportedEnumError.java 1305 2026-11-25 13:51:50Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestUnsupportedEnumError.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.exception.testUnsupportedEnumError" )
 public class TestUnsupportedEnumError extends TestBaseClass
 {
@@ -44,9 +44,10 @@ public class TestUnsupportedEnumError extends TestBaseClass
      *  <p>{@summary An enum for testing purposes.}</p>
      *
      *  @author Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: TestUnsupportedEnumError.java 1305 2026-11-25 13:51:50Z tquadrat $
+     *  @version $Id: TestUnsupportedEnumError.java 1366 2026-12-31 10:25:45Z tquadrat $
      */
-    @ClassVersion( sourceVersion = "$Id: TestUnsupportedEnumError.java 1305 2026-11-25 13:51:50Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: TestUnsupportedEnumError.java 1366 2026-12-31 10:25:45Z tquadrat $" )
+    @SuppressWarnings( "FieldNamingConvention" )
     public enum Direction
     {
         NORTH,EAST,SOUTH,WEST
@@ -84,6 +85,7 @@ public class TestUnsupportedEnumError extends TestBaseClass
      *  @param  direction   The direction.
      *  @return The opposite direction.
      */
+    @SuppressWarnings( "UnusedReturnValue" )
     public final Direction toOppositeIncomplete( final Direction direction )
     {
         final var retValue = switch( direction )

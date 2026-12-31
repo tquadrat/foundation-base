@@ -18,6 +18,7 @@
 package org.tquadrat.foundation.lang;
 
 import static java.lang.System.lineSeparator;
+import static java.math.RoundingMode.HALF_EVEN;
 import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.apiguardian.api.API.Status.STABLE;
 
@@ -50,13 +51,13 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
  *  </ul>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: CommonConstants.java 1354 2026-12-20 16:10:30Z tquadrat $
+ *  @version $Id: CommonConstants.java 1368 2026-12-31 16:40:29Z tquadrat $
  *  @since 0.0.5
  *
  *  @UMLGraph.link
  */
 @SuppressWarnings( {"UnnecessaryUnicodeEscape"} )
-@ClassVersion( sourceVersion = "$Id: CommonConstants.java 1354 2026-12-20 16:10:30Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: CommonConstants.java 1368 2026-12-31 16:40:29Z tquadrat $" )
 @UtilityClass
 public final class CommonConstants
 {
@@ -143,7 +144,18 @@ public final class CommonConstants
      */
     @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.25.17" )
-    public static final BigDecimal PI =  BigDecimal.valueOf( StrictMath.PI );
+//    public static final BigDecimal PI = BigDecimal.valueOf( StrictMath.PI );
+    public static final BigDecimal PI = new BigDecimal(
+    """
+        3.14159265358979323846264338327950288419716939937510582097494459230781\
+        6406286208998628034825342117067982148086513282306647093844609550582231\
+        7253594081284811174502841027019385211055596446229489549303819644288109\
+        7566593344612847564823378678316527120190914564856692346034861045432664\
+        8213393607260249141273724587006606315588174881520920962829254091715364\
+        3678925903600113305305488204665213841469519415116094330572703657595919\
+        5309218611738193261179310511854807446237996274956735188575272489122793\
+        818301194912\
+        """ ).setScale( 500, HALF_EVEN );
 
     /**
      *  <p>{@summary The speed of light in km per second =
@@ -499,7 +511,6 @@ public final class CommonConstants
      *
      *  @see StandardCharsets
      */
-    @SuppressWarnings( "FieldNamingConvention" )
     @API( status = STABLE, since = "0.0.5" )
     public static final Charset ISO8859_1 = StandardCharsets.ISO_8859_1;
 

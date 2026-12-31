@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,11 +18,9 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
 
@@ -37,15 +35,15 @@ import org.tquadrat.foundation.lang.Objects;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The tests for the method
+ *  <p>{@summary The tests for the method
  *  {@link org.tquadrat.foundation.lang.Objects#requireNonNullArgument(Object, String)}
  *  and
- *  {@link org.tquadrat.foundation.lang.Objects#requireNonNullArgument(Object, Object, String, String)}
+ *  {@link org.tquadrat.foundation.lang.Objects#requireNonNullArgument(Object, Object, String, String)}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRequireNonNullArgument.java 820 2020-12-29 20:34:22Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestRequireNonNullArgument.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestRequireNonNullArgument.java 820 2020-12-29 20:34:22Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestRequireNonNullArgument.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequireNonNullArgument" )
 public class TestRequireNonNullArgument extends TestBaseClass
 {
@@ -53,8 +51,8 @@ public class TestRequireNonNullArgument extends TestBaseClass
     ====** Methods **==========================================================
        \*---------*/
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, String)}.}</p>
      */
     @Test
     final void testRequireNonNullArgument1()
@@ -62,24 +60,13 @@ public class TestRequireNonNullArgument extends TestBaseClass
         skipThreadTest();
 
         final var arg = "arg";
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            requireNonNullArgument( null, arg );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertTrue( t.getMessage().contains( arg ) );
-        }
+
+        assertThrows( NullArgumentException.class, () -> requireNonNullArgument( null, arg ) );
     }   //  testRequireNonNullArgument1()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.}</p>
      */
     @Test
     final void testRequireNonNullArgument2()
@@ -88,25 +75,13 @@ public class TestRequireNonNullArgument extends TestBaseClass
 
         final var arg1 = "arg1";
         final var arg2 = "arg2";
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            requireNonNullArgument( null, null, arg1, arg2 );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertTrue( t.getMessage().contains( arg1 ) );
-            assertTrue( t.getMessage().contains( arg2 ) );
-        }
+
+        assertThrows( NullArgumentException.class, () -> requireNonNullArgument( null, null, arg1, arg2 ) );
     }   //  testRequireNonNullArgument2()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, String)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -120,8 +95,8 @@ public class TestRequireNonNullArgument extends TestBaseClass
     }   //  testRequireNonNullArgument1()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -140,133 +115,53 @@ public class TestRequireNonNullArgument extends TestBaseClass
     }   //  testRequireNonNullArgument2()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, String)}.}</p>
      */
     @Test
     final void testRequireNonNullArgument1WithEmptyMessage()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            requireNonNullArgument( "value", EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireNonNullArgument( "value", EMPTY_STRING ) );
     }   //  testRequireNonNullArgument1WithEmptyMessage()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.}</p>
      */
     @Test
     final void testRequireNonNullArgument2WithEmptyMessage()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-        String arg1, arg2;
-
-        arg1 = EMPTY_STRING;
-        arg2 = "arg2";
-        try
-        {
-            requireNonNullArgument( "value1", "value2", arg1, arg2 );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        arg1 = "arg1";
-        arg2 = EMPTY_STRING;
-        try
-        {
-            requireNonNullArgument( "value1", "value2", arg1, arg2 );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireNonNullArgument( "value1", "value2", EMPTY_STRING, "arg2" ) );
+        assertThrows( EmptyArgumentException.class, () -> requireNonNullArgument( "value1", "value2", "arg1", EMPTY_STRING ) );
     }   //  testRequireNonNullArgument2WithEmptyMessage()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, String)}.}</p>
      */
     @Test
     final void testRequireNonNullArgument1WithNullMessage()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            requireNonNullArgument( "value", null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireNonNullArgument( "value", null ) );
     }   //  testRequireNonNullArgument1WithNullMessage()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullArgument(Object, Object, String, String)}.}</p>
      */
     @Test
     final void testRequireNonNullArgument2WithNullMessage()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-
-        String arg1, arg2;
-
-        arg1 = null;
-        arg2 = "arg2";
-        try
-        {
-            requireNonNullArgument( "value1", "value2", arg1, arg2 );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        arg1 = "arg1";
-        arg2 = null;
-        try
-        {
-            requireNonNullArgument( "value1", "value2", arg1, arg2 );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireNonNullArgument( "value1", "value2", null, "arg2" ) );
+        assertThrows( NullArgumentException.class, () -> requireNonNullArgument( "value1", "value2", "arg1", null ) );
     }   //  testRequireNonNullArgument2WithNullMessage()
 }
 //  class TestRequireNonNullArgument

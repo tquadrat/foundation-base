@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,10 +18,8 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullElseGet;
 
 import java.util.function.Supplier;
@@ -34,13 +32,13 @@ import org.tquadrat.foundation.lang.Objects;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The tests for the method
- *  {@link org.tquadrat.foundation.lang.Objects#requireNonNullElseGet(Object, Supplier)}
+ *  <p>{@summary The tests for the method
+ *  {@link org.tquadrat.foundation.lang.Objects#requireNonNullElseGet(Object, Supplier)}}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestNonNullElseGet.java 1061 2023-09-25 16:32:43Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestNonNullElseGet.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestNonNullElseGet.java 1061 2023-09-25 16:32:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestNonNullElseGet.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequireNonNullElseGet" )
 public class TestNonNullElseGet extends TestBaseClass
 {
@@ -48,8 +46,8 @@ public class TestNonNullElseGet extends TestBaseClass
     ====** Methods **==========================================================
        \*---------*/
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNullElseGet(Object,Supplier)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNullElseGet(Object, Supplier)}.}</p>
      */
     @Test
     final void testRequireNonNullElseGet()
@@ -57,37 +55,11 @@ public class TestNonNullElseGet extends TestBaseClass
         skipThreadTest();
 
         final var defaultValue = "default";
-        var expected = "value";
 
-        Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            //---* Supplier is null *------------------------------------------
-            requireNonNullElseGet( expected, null );
-            fail( format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireNonNullElseGet( "value", null ) );
+        assertThrows( NullPointerException.class, () -> requireNonNullElseGet( null, () -> null ) );
 
-        expectedException = NullPointerException.class;
-        try
-        {
-            //---* Supplier is null *------------------------------------------
-            requireNonNullElseGet( null, () -> null );
-            fail( format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        expected = defaultValue;
+        var expected = defaultValue;
         assertEquals( expected, requireNonNullElseGet( null, () -> defaultValue ) );
 
         expected = "value";

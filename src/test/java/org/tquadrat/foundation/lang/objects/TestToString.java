@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -20,8 +20,7 @@ package org.tquadrat.foundation.lang.objects;
 
 import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_String_ARRAY;
 import static org.tquadrat.foundation.lang.CommonConstants.NULL_STRING;
@@ -40,15 +39,15 @@ import org.tquadrat.foundation.lang.Stringer;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The tests for the methods
+ *  <p>{@summary The tests for the methods
  *  {@link org.tquadrat.foundation.lang.Objects#toString(Object)}
  *  and
- *  {@link org.tquadrat.foundation.lang.Objects#toString(Object,String)}.
+ *  {@link org.tquadrat.foundation.lang.Objects#toString(Object, String)}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestToString.java 1084 2024-01-03 15:31:20Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestToString.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestToString.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestToString.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestToString" )
 public class TestToString extends TestBaseClass
 {
@@ -181,18 +180,7 @@ public class TestToString extends TestBaseClass
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            Objects.toString( Instant.now(), null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> Objects.toString( Instant.now(), null ) );
     }   //  testToStringObjectStringNull()
 
     /**
@@ -207,32 +195,8 @@ public class TestToString extends TestBaseClass
         final var nullString = "nullString";
         final var stringer = Stringer.OBJECT_STRINGER;
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            //---* The stringer is null *--------------------------------------
-            Objects.toString( Instant.now(), null, nullString );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            //---* The null string is null *-----------------------------------
-            Objects.toString( Instant.now(), stringer, null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> Objects.toString( Instant.now(), null, nullString ) );
+        assertThrows( NullArgumentException.class, () -> Objects.toString( Instant.now(), stringer, null ) );
 
         assertEquals( nullString, Objects.toString( null, stringer, nullString ) );
 

@@ -37,13 +37,13 @@ import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: MergeTest.java 995 2022-01-23 01:09:35Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: MergeTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class MergeTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( {"unchecked", "static-method"} )
+    @SuppressWarnings( {"unchecked", "static-method", "NewMethodNamingConvention"} )
     @Test
     public final void merges_streams_to_list_with_unit_merger_and_combiner()
     {

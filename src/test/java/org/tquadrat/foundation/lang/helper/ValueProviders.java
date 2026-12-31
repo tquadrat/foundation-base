@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -40,13 +40,13 @@ import java.util.stream.Stream;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  The value providers for the unit tests in the base module.
+ *  <p>{@summary The value providers for the unit tests in the base module.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: ValueProviders.java 1314 2026-12-01 14:29:21Z tquadrat $
+ *  @version $Id: ValueProviders.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
 @SuppressWarnings( {"UtilityClassWithoutPrivateConstructor", "UtilityClass", "UtilityClassCanBeEnum", "unused"} )
-@ClassVersion( sourceVersion = "$Id: ValueProviders.java 1314 2026-12-01 14:29:21Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ValueProviders.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public final class ValueProviders
 {
         /*-----------*\
@@ -194,7 +194,7 @@ public final class ValueProviders
         return Stream.of
         (
             /*
-             *  The first entry is the index to test, the second is the from
+             *  The first entry is the index to test, the second is the "from"
              *  value, the third is the to index.
              *  Add additional value sets if you want.
              */

@@ -26,68 +26,67 @@ import org.tquadrat.foundation.exception.WrapperException;
  *  for testing purposes.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: WrapperTestException.java 1301 2026-11-22 10:56:12Z tquadrat $
+ *  @version $Id: WrapperTestException.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: WrapperTestException.java 1301 2026-11-22 10:56:12Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: WrapperTestException.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class WrapperTestException extends WrapperException
 {
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     * <p>{@summary Constructs a new instance of this
-     * {@code WrapperTestException} with the specified detail message and
-     * cause.}</p>
+     *  <p>{@summary Constructs a new instance of this {@class} with the
+     *  specified detail message and cause.}</p>
      *
-     * @param message The detail message that is saved for later
-     *     retrieval by the
-     *     {@link #getMessage()}
-     *     method.
-     * @param cause The cause that is saved for later retrieval by the
-     *     {@link #getCause()}
-     *     method.
+     *  @param message The detail message that is saved for later
+     *      retrieval by the
+     *      {@link #getMessage()}
+     *      method.
+     *  @param cause The cause that is saved for later retrieval by the
+     *      {@link #getCause()}
+     *      method.
      */
     public WrapperTestException( final String message, final Throwable cause ) { super( message, cause, false ); }   //  WrapperTestException()
 
     /**
-     * <p>{@summary Constructs a new instance of this
-     * {@code WrapperTestException} that wraps the specified cause.}</p>
+     *  <p>{@summary Constructs a new instance of this {@class} that wraps the
+     *  specified cause.}</p>
      *
-     * @param cause The cause that is saved for later retrieval by the
-     *     {@link #getCause()}
-     *     method.
+     *  @param cause The cause that is saved for later retrieval by the
+     *      {@link #getCause()}
+     *      method.
      */
     public WrapperTestException( final Throwable cause ) { super( null, cause, false ); }
 
     /**
-     * <p>{@summary Constructs a new instance of {@class} with the specified
-     * detail message, cause, and whether the stack trace should be
-     * retrieved.}</p>
-     * <p>If {@code retrieveStacktrace} is {@false}, the instance is a pure
-     * wrapper or container for other exceptions; consequently {@code cause}
-     * cannot be {@null} if {@code retrieveStacktrace} is {@false}. In that
-     * case, if {@code cause} is an instance of {@class}, it will be replaced
-     * by
-     * {@linkplain Throwable#getCause() its cause}
-     * if that is not {@null}. In that case, the additional information is
-     * merged, too.</p>
-     * <p>If {@code message} is {@null} and {@code cause} is an instance of
-     * {@class}, the internal message of {@code cause} is used instead.</p>
-     * <p>If {@code message} is {@null} and {@code cause} is another exception
-     * type, the result of
-     * {@link Throwable#toString() cause::toString}
-     * is used as the detailed message for the new instance.</p>
+     *  <p>{@summary Constructs a new instance of {@class} with the specified
+     *  detail message, cause, and whether the stack trace should be
+     *  retrieved.}</p>
+     *  <p>If {@code retrieveStacktrace} is {@false}, the instance is a pure
+     *  wrapper or container for other exceptions; consequently {@code cause}
+     *  cannot be {@null} if {@code retrieveStacktrace} is {@false}. In that
+     *  case, if {@code cause} is an instance of {@class}, it will be replaced
+     *  by
+     *  {@linkplain Throwable#getCause() its cause}
+     *  if that is not {@null}. In that case, the additional information is
+     *  merged, too.</p>
+     *  <p>If {@code message} is {@null} and {@code cause} is an instance of
+     *  {@class}, the internal message of {@code cause} is used instead.</p>
+     *  <p>If {@code message} is {@null} and {@code cause} is another exception
+     *  type, the result of
+     *  {@link Throwable#toString() cause::toString}
+     *  is used as the detailed message for the new instance.</p>
      *
-     * @param message The detail message that is saved for later
-     *     retrieval by the
-     *     {@link #getMessage()}
-     *     method. It can be {@null}.
-     * @param cause The cause that is saved for later retrieval by the
-     *     {@link #getCause()}
-     *     method.
-     * @param retrieveStacktrace {@true} if the stack trace will be
-     *     retrieved and is writable, {@false} if the instance should behave
-     *     like a <i>regular</i> exception.
+     *  @param message The detail message that is saved for later
+     *      retrieval by the
+     *      {@link #getMessage()}
+     *      method. It can be {@null}.
+     *  @param cause The cause that is saved for later retrieval by the
+     *      {@link #getCause()}
+     *      method.
+     *  @param retrieveStacktrace {@true} if the stack trace will be
+     *      retrieved and is writable, {@false} if the instance should behave
+     *      like a <i>regular</i> exception.
      */
     protected WrapperTestException( final String message, final Throwable cause, final boolean retrieveStacktrace )
     {

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -26,29 +26,20 @@ import java.util.Formatter;
 import org.tquadrat.foundation.annotation.ClassVersion;
 
 /**
- *  An implementation of
+ *  <p>{@summary An implementation of
  *  {@link Formattable}
  *  used for testing, where
  *  {@link #toString()}
  *  returns something else than
- *  {@link #formatTo(java.util.Formatter,int,int,int)}.<br>
- *  <br>Modifying this class may break several tests.
+ *  {@link #formatTo(Formatter, int, int, int)}.}</p>
+ *  <p>Modifying this class may break several tests.</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: FormattableObject.java 820 2020-12-29 20:34:22Z tquadrat $
- *  @since 9
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: FormattableObject.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: FormattableObject.java 820 2020-12-29 20:34:22Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: FormattableObject.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class FormattableObject implements Formattable
 {
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-    /**
-     *  An empty array of {@code FormattableObject} objects.
-     */
-    public static final FormattableObject [] EMPTY_FormattableObject_ARRAY = new FormattableObject [0];
-
         /*------------*\
     ====** Attributes **=======================================================
         \*------------*/

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,8 +17,7 @@
 
 package org.tquadrat.foundation.lang;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -26,7 +25,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -40,15 +38,15 @@ import org.tquadrat.foundation.lang.AutoLock.ExecutionFailedException;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  Tests for the interface
+ *  <p>{@summary Tests for the interface
  *  {@link AutoLock}
  *  and its implementation
- *  {@link org.tquadrat.foundation.lang.internal.AutoLockImpl}.
+ *  {@link org.tquadrat.foundation.lang.internal.AutoLockImpl}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestAutoLock.java 1186 2026-04-06 11:24:14Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestAutoLock.java 1367 2026-12-31 12:34:49Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestAutoLock.java 1186 2026-04-06 11:24:14Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestAutoLock.java 1367 2026-12-31 12:34:49Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.TestAutoLock" )
 public class TestAutoLock extends TestBaseClass
 {
@@ -56,11 +54,11 @@ public class TestAutoLock extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Call the methods of
+     *  <p>{@summary Call the methods of
      *  {@link AutoLock}.
      *  and
      *  {@link org.tquadrat.foundation.lang.internal.AutoLockImpl}
-     *  to reach the desired coverage ratio.
+     *  to reach the desired coverage ratio.}</p>
      */
     @DisplayName( "AutoLock cover" )
     @Test
@@ -116,7 +114,7 @@ public class TestAutoLock extends TestBaseClass
          * Nothing should happen if AutoLock.close() is called without holding
          * the lock.
          */
-        lock.close();
+        assertDoesNotThrow( lock::close );
     }   //  cover()
 
     /**
@@ -206,22 +204,7 @@ public class TestAutoLock extends TestBaseClass
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            AutoLock.of( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> AutoLock.of( null ) );
     }   //  testOfWithNullArgument()
 }
 //  class TestAutoLock

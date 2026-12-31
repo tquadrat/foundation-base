@@ -249,7 +249,7 @@
                           class='static'>+ requireNotEmptyArgument(optional:java.util.Optional&lt;T&gt;,name:java.lang.String):T</text>
                     <text x='5.000'
                           y='421.000'
-                          class='static'>+ requireNonNullElse(obj:T,defaultObj:T):T</text>
+                          class='static'>+ requireNonNullElse(obj:T,replacement:T):T</text>
                     <text x='5.000'
                           y='432.000'
                           class='static'>+ requireNonNullElseGet(obj:T,supplier:java.util.function.Supplier&lt;? extends T&gt;):T</text>

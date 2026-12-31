@@ -38,14 +38,14 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.Indexed;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: ZipTest.java 1118 2024-03-15 16:14:15Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: ZipTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "com.codepoetics.protonpack.ZipTest" )
 public class ZipTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void zips_a_pair_of_streams_of_same_length()
     {
@@ -58,7 +58,7 @@ public class ZipTest
         assertThat( zipped, contains( "A is for Apple", "B is for Banana", "C is for Carrot" ) );
     }   //  zips_a_pair_of_streams_of_same_length()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void zips_a_pair_of_streams_where_first_stream_is_longer()
     {
@@ -71,7 +71,7 @@ public class ZipTest
         assertThat( zipped, contains( "A is for Apple", "B is for Banana", "C is for Carrot" ) );
     }   //  zips_a_pair_of_streams_where_first_stream_is_longer()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void zips_a_pair_of_streams_where_second_stream_is_longer()
     {
@@ -84,7 +84,7 @@ public class ZipTest
         assertThat( zipped, contains( "A is for Apple", "B is for Banana", "C is for Carrot" ) );
     }   //  zips_a_pair_of_streams_where_second_stream_is_longer()
 
-    @SuppressWarnings( {"static-method", "unchecked"} )
+    @SuppressWarnings( {"static-method", "unchecked", "NewMethodNamingConvention"} )
     @Test
     public final void zips_a_stream_with_index()
     {

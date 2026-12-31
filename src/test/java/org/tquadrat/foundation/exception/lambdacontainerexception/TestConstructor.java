@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,9 +17,7 @@
 
 package org.tquadrat.foundation.exception.lambdacontainerexception;
 
-import static java.lang.String.format;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -34,7 +32,7 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  */
 @SuppressWarnings( "ThrowableNotThrown" )
 @DisplayName( "org.tquadrat.foundation.exception.TestConstructor" )
-@ClassVersion( sourceVersion = "$Id: TestConstructor.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestConstructor.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class TestConstructor extends TestBaseClass
 {
         /*---------*\
@@ -48,19 +46,7 @@ public class TestConstructor extends TestBaseClass
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            @SuppressWarnings( "unused" )
-            final var LambdaContainerException = new LambdaContainerException( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> new LambdaContainerException( null ) );
     }   //  testLambdaContainerExceptionWithNullArgument()
 }
 //  class TestConstructor

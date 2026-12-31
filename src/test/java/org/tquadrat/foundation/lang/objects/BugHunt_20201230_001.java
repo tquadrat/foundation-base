@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2020-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,9 +18,7 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_String_ARRAY;
 import static org.tquadrat.foundation.lang.Objects.requireNotEmptyArgument;
 
@@ -35,14 +33,14 @@ import org.tquadrat.foundation.lang.Objects;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  It looks like that
+ *  <p>{@summary It looks like that
  *  {@link Objects#requireNotEmptyArgument(Object, String)}
- *  will not identify an empty array as empty.
+ *  will not identify an empty array as empty.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: BugHunt_20201230_001.java 1084 2024-01-03 15:31:20Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: BugHunt_20201230_001.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: BugHunt_20201230_001.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: BugHunt_20201230_001.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.BugHunt_20201230_001" )
 public class BugHunt_20201230_001 extends TestBaseClass
 {
@@ -50,70 +48,18 @@ public class BugHunt_20201230_001 extends TestBaseClass
     ====** Methods **==========================================================
        \*---------*/
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Object, String)}.}</p>
      */
     @Test
     public final void testRequireNotEmptyArgumentWithEmptyArgument()
     {
         skipThreadTest();
 
-        Object candidate;
-
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-        candidate = EMPTY_String_ARRAY;
-        try
-        {
-            requireNotEmptyArgument( candidate, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        //noinspection ZeroLengthArrayAllocation
-        candidate = new Boolean [0];
-        try
-        {
-            requireNotEmptyArgument( candidate, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        candidate = Map.of();
-        try
-        {
-            requireNotEmptyArgument( candidate, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        candidate = List.of();
-        try
-        {
-            requireNotEmptyArgument( candidate, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( EMPTY_String_ARRAY, "arg" ) );
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( new Boolean [0], "arg" ) );
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( Map.of(), "arg" ) );
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( List.of(), "arg" ) );
     }   //  testRequireNotEmptyArgumentWithEmptyArgument()
 }
 //  class BugHunt_20201230_001

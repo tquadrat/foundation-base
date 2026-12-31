@@ -70,14 +70,14 @@ import org.tquadrat.foundation.exception.PrivateConstructorForStaticClassCalledE
  *  instead.</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Objects.java 1315 2026-12-02 14:55:12Z tquadrat $
+ *  @version $Id: Objects.java 1366 2026-12-31 10:25:45Z tquadrat $
  *  @since 0.0.1
  *
  *  @UMLGraph.link
  */
 @UtilityClass
-@SuppressWarnings( {"ClassWithTooManyMethods", "UseOfObsoleteDateTimeApi", "OverlyComplexClass"} )
-@ClassVersion( sourceVersion = "$Id: Objects.java 1315 2026-12-02 14:55:12Z tquadrat $" )
+@SuppressWarnings( {"ClassWithTooManyMethods", "UseOfObsoleteDateTimeApi", "OverlyComplexClass", "NewClassNamingConvention"} )
+@ClassVersion( sourceVersion = "$Id: Objects.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @API( status = STABLE, since = "0.0.1" )
 public final class Objects
 {
@@ -192,7 +192,7 @@ public final class Objects
         if( index < 0 ) throw new IllegalArgumentException( "index %d is less than 0".formatted( index ) );
         if( length < 0 ) throw new IllegalArgumentException( "length %d is less than 0".formatted( length ) );
 
-        final var retValue = checkRange( (long) index, 0L, (long) length );
+        final var retValue = checkRange( index, 0L, length );
 
         //---* Done *----------------------------------------------------------
         /*
@@ -1024,10 +1024,10 @@ public final class Objects
         switch( arg )
         {
             case null -> throw new NullArgumentException( name );
-            case final String string ->
+            case final String s ->
             {
-                if( string.isEmpty() ) throw new EmptyArgumentException( name );
-                if( string.isBlank() ) throw new BlankArgumentException( name );
+                if( s.isEmpty() ) throw new EmptyArgumentException( name );
+                if( s.isBlank() ) throw new BlankArgumentException( name );
             }
             case final CharSequence charSequence ->
             {
@@ -1221,7 +1221,7 @@ public final class Objects
      *
      *  @param <T>  The type of the references.
      *  @param  obj An object reference.
-     *  @param  defaultObj  Another object reference to be returned if the
+     *  @param  replacement Another object reference to be returned if the
      *      first argument is {@null}.
      *  @return The first argument if it is not {@null}, otherwise the
      *      second argument if it is not {@null}.
@@ -1232,11 +1232,17 @@ public final class Objects
      *  @see    #mapFromNull(Object,Supplier)
      *
      *  @since 0.0.5
+     *
+     *  @deprecated The name of the method
+     *      {@link #mapFromNull(Object,Object)}
+     *      is closer to the intention of this method.
      */
-    @API( status = STABLE, since = "0.0.5" )
-    public static final <T> T requireNonNullElse( final T obj, final T defaultObj ) throws NullArgumentException
+    @SuppressWarnings( "DeprecatedIsStillUsed" )
+    @API( status = DEPRECATED, since = "0.0.5" )
+    @Deprecated( since = "0.25.18", forRemoval = false )
+    public static final <T> T requireNonNullElse( final T obj, final T replacement ) throws NullArgumentException
     {
-        return java.util.Objects.requireNonNullElse( obj, requireNonNullArgument( defaultObj, "defaultObj" ) );
+        return mapFromNull( obj, replacement );
     }   //  requireNonNullElse()
 
     /**
@@ -1246,9 +1252,12 @@ public final class Objects
      *  <p>This implementation behaves different from that in
      *  {@link java.util.Objects#requireNonNullElseGet(Object,Supplier) java.util.Objects.requireNonNullElseGet(Object,Supplier)}
      *  as it will always check that the supplier is not {@null}.</p>
+     *  <p>It behaves also different from
+     *  {@link #mapFromNull(Object, Supplier)}
+     *  as the provided supplier may not return {@null}.</p>
      *
-     *  @note   Although the provided {@code Supplier} may not be {@null},
-     *      it may <i>return</i> {@null}.
+     *  @note   The provided {@code Supplier} may not be {@null}, and it may
+     *      <i>not</i> return {@null}, too.
      *
      *  @param <T>  The type of the reference.
      *  @param  obj An object reference.

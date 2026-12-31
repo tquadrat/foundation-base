@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,6 +17,22 @@
 
 package org.tquadrat.foundation.lang;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.tquadrat.foundation.lang.CommonConstants.NULL_STRING;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,26 +40,16 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Supplier;
-
-import static java.lang.String.format;
-import static java.lang.System.out;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.tquadrat.foundation.lang.CommonConstants.NULL_STRING;
-
 /**
- *  Tests for the interface
+ *  <p>{@summary Tests for the interface
  *  {@link Lazy}
  *  and its implementation
- *  {@link org.tquadrat.foundation.lang.internal.LazyImpl}.
+ *  {@link org.tquadrat.foundation.lang.internal.LazyImpl}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestLazy.java 1119 2024-03-16 09:03:57Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestLazy.java 1367 2026-12-31 12:34:49Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestLazy.java 1119 2024-03-16 09:03:57Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestLazy.java 1367 2026-12-31 12:34:49Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.util.TestLazy" )
 public class TestLazy extends TestBaseClass
 {
@@ -51,8 +57,8 @@ public class TestLazy extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Tests for the method
-     *  {@link Lazy#of(Object)}.
+     *  <p>{@summary Tests for the method
+     *  {@link Lazy#of(Object)}.}</p>
      */
     @Test
     final void testOf()
@@ -87,8 +93,8 @@ public class TestLazy extends TestBaseClass
     }   //  testOf()
 
     /**
-     *  Tests for the method
-     *  {@link Lazy#use(java.util.function.Supplier)}.
+     *  <p>{@summary Tests for the method
+     *  {@link Lazy#use(java.util.function.Supplier)}.}</p>
      */
     @Test
     final void testUse()
@@ -101,24 +107,9 @@ public class TestLazy extends TestBaseClass
         assertNotNull( lazy );
         assertFalse( lazy.isPresent() );
 
-        lazy.ifPresent( $ -> fail( "Should not be called" ) );
+        lazy.ifPresent( _ -> fail( "Should not be called" ) );
 
-        final Class<? extends Throwable> expectedException = IllegalStateException.class;
-        try
-        {
-            lazy.orElseThrow( IllegalStateException::new );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( IllegalStateException.class, () -> lazy.orElseThrow( IllegalStateException::new ) );
 
         var value = lazy.get();
         assertNotNull( value );
@@ -126,35 +117,20 @@ public class TestLazy extends TestBaseClass
 
         lazy.ifPresent( Assertions::assertNotNull );
 
-        value = lazy.orElseThrow( IllegalStateException::new );
+        value = assertDoesNotThrow( () -> lazy.orElseThrow( IllegalStateException::new ) );
         assertNotNull( value );
     }   //  testUse()
 
     /**
-     *  Tests for the method
-     *  {@link Lazy#use(java.util.function.Supplier)}.
+     *  <p>{@summary Tests for the method
+     *  {@link Lazy#use(java.util.function.Supplier)}.}</p>
      */
     @Test
     final void testUseWithNullArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            Lazy.use( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> Lazy.use( null ) );
     }   //  testUseWithNullArgument()
 }
 //  class TestLazy

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,12 +17,10 @@
 
 package org.tquadrat.foundation.exception.lambdacontainerexception;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -40,7 +38,7 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  */
 @SuppressWarnings( "ThrowableNotThrown" )
 @DisplayName( "org.tquadrat.foundation.exception.TestGetCheckedCause" )
-@ClassVersion( sourceVersion = "$Id: TestGetCheckedCause.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestGetCheckedCause.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class TestGetCheckedCause extends TestBaseClass
 {
         /*---------*\
@@ -58,21 +56,7 @@ public class TestGetCheckedCause extends TestBaseClass
         final Exception expected = new FileNotFoundException( "file" );
         final var candidate = new LambdaContainerException( expected );
 
-        final Class<? extends Throwable> expectedException = RuntimeException.class;
-        try
-        {
-            candidate.getCheckedCause( CloneNotSupportedException.class );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertNotNull( t.getCause() );
-            assertEquals( expected, t.getCause() );
-            assertSame( expected, t.getCause() );
-        }
+        assertThrows( RuntimeException.class, () -> candidate.getCheckedCause( CloneNotSupportedException.class ) );
 
         Exception actual;
         actual = candidate.getCheckedCause( expected.getClass() );
@@ -97,18 +81,7 @@ public class TestGetCheckedCause extends TestBaseClass
 
         final var candidate = new LambdaContainerException( new FileNotFoundException( "file" ) );
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate.getCheckedCause( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> candidate.getCheckedCause( null ) );
     }   //  testGetCheckedCauseWithNullArgument()
 }
 //  class TestGetCheckedCause

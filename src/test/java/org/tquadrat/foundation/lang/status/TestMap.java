@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,14 +17,12 @@
 
 package org.tquadrat.foundation.lang.status;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Locale.ROOT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 
@@ -38,10 +36,10 @@ import org.tquadrat.foundation.lang.Status;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  Some tests for
- *  {@link Status#map(Function)}.
+ *  <p>{@summary Some tests for
+ *  {@link Status#map(Function)}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version TestIsFailure: HexUtils.java 747 2020-12-01 12:40:38Z tquadrat $
  */
 @ClassVersion( sourceVersion = "TestIsFailure: HexUtils.java 747 2020-12-01 12:40:38Z tquadrat $" )
@@ -52,8 +50,8 @@ public class TestMap extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Some tests for
-     *  {@link Status#map(Function)}.
+     *  <p>{@summary Some tests for
+     *  {@link Status#map(Function)}.}</p>
      */
     @Test
     final void testMapFailure()
@@ -72,8 +70,8 @@ public class TestMap extends TestBaseClass
     }   //  testMapFailure()
 
     /**
-     *  Some tests for
-     *  {@link Status#map(Function)}.
+     *  <p>{@summary Some tests for
+     *  {@link Status#map(Function)}.}</p>
      */
     @Test
     final void testMapSuccess()
@@ -93,52 +91,28 @@ public class TestMap extends TestBaseClass
     }   //  testMapSuccess()
 
     /**
-     *  Some tests for
-     *  {@link Status#map(Function)}.
+     *  <p>{@summary Some tests for
+     *  {@link Status#map(Function)}.}</p>
      */
     @Test
     final void testMapWithNullArgument()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-
         final var errorCode = new IllegalArgumentException();
         final var result = "result";
 
-        var candidate = new Status<String,Throwable>( null, errorCode );
-        assertNotNull( candidate.errorCode() );
-        assertTrue( candidate.isFailure() );
+        final var candidate1 = new Status<String,Throwable>( null, errorCode );
+        assertNotNull( candidate1.errorCode() );
+        assertTrue( candidate1.isFailure() );
 
-        try
-        {
-            candidate.map( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> candidate1.map( null ) );
 
-        candidate = new Status<>( result, null );
-        assertNull( candidate.errorCode() );
-        assertTrue( candidate.isSuccess() );
+        final var candidate2 = new Status<>( result, null );
+        assertNull( candidate2.errorCode() );
+        assertTrue( candidate2.isSuccess() );
 
-        try
-        {
-            candidate.map( null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> candidate2.map( null ) );
     }   //  testMapWithNullArgument()
 }
 //  class TestMap

@@ -40,14 +40,14 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.Selectors;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: InterleaveTest.java 995 2022-01-23 01:09:35Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: InterleaveTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "com.codepoetics.protonpack.InterleaveTest" )
 public class InterleaveTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( "NewMethodNamingConvention" )
     @Test
     public final void round_robin_interleaving()
     {
@@ -65,7 +65,7 @@ public class InterleaveTest
                 "E" ) );
     }   //  round_robin_interleaving()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( "NewMethodNamingConvention" )
     @Test
     public final void sorted_interleaving()
     {
@@ -80,7 +80,7 @@ public class InterleaveTest
         assertThat( collected, contains( "A", "B", "C", "D", "E", "Mary", "Paul", "Peter", "bar", "baz", "foo", "xyzzy" ) );
     }   //  sorted_interleaving()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( "NewMethodNamingConvention" )
     @Test
     public final void prioritised_interleaving()
     {

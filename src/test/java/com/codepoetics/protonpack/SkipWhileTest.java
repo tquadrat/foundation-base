@@ -37,14 +37,14 @@ import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: SkipWhileTest.java 995 2022-01-23 01:09:35Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SkipWhileTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "com.codepoetics.protonpack.SkipWhileTest" )
 public class SkipWhileTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public void skip_while_skips_items_while_condition_is_met()
     {
@@ -56,7 +56,7 @@ public class SkipWhileTest
         assertThat( collected, contains( 4, 5, 6, 7, 8, 9, 10 ) );
     }   //  skip_while_skips_items_while_condition_is_met()
 
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public void skip_until_takes_items_until_condition_is_met()
     {

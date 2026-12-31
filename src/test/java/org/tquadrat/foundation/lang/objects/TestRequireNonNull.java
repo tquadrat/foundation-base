@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,11 +18,8 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.requireNonNull;
 
@@ -39,16 +36,16 @@ import org.tquadrat.foundation.lang.Objects;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The tests for the methods
+ *  <p>{@summary The tests for the methods
  *  {@link org.tquadrat.foundation.lang.Objects#requireNonNull(Object)},
  *  {@link org.tquadrat.foundation.lang.Objects#requireNonNull(Object, String)}
  *  and
- *  {@link org.tquadrat.foundation.lang.Objects#requireNonNull(Object, Supplier)}
+ *  {@link org.tquadrat.foundation.lang.Objects#requireNonNull(Object, Supplier)}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRequireNonNull.java 1303 2026-11-24 01:38:28Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestRequireNonNull.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestRequireNonNull.java 1303 2026-11-24 01:38:28Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestRequireNonNull.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequireNonNull" )
 public class TestRequireNonNull extends TestBaseClass
 {
@@ -56,8 +53,8 @@ public class TestRequireNonNull extends TestBaseClass
     ====** Methods **==========================================================
        \*---------*/
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNull(Object)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNull(Object)}.}</p>
      */
     @Test
     final void testRequireNonNull()
@@ -68,8 +65,8 @@ public class TestRequireNonNull extends TestBaseClass
     }   //  testRequireNonNull()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNull(Object)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNull(Object)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -83,8 +80,8 @@ public class TestRequireNonNull extends TestBaseClass
     }   //  testRequireNonNull()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNull(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNull(Object, String)}.}</p>
      */
     @Test
     final void testRequireNonNullWithMessage()
@@ -96,8 +93,8 @@ public class TestRequireNonNull extends TestBaseClass
     }   //  testRequireNonNullWithMessage()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNull(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNull(Object, String)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -111,49 +108,27 @@ public class TestRequireNonNull extends TestBaseClass
     }   //  testRequireNonNullWithMessage()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNull(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNull(Object, String)}.}</p>
      */
     @Test
     final void testRequireNonNullWithMessageEmpty()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            requireNonNull( "value", EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireNonNull( "value", EMPTY_STRING ) );
     }   //  testRequireNonNullWithMessageEmpty()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNonNull(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNonNull(Object, String)}.}</p>
      */
     @Test
     final void testRequireNonNullWithMessageNull()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            requireNonNull( "value", (String) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireNonNull( "value", (String) null ) );
     }   //  testRequireNonNullWithMessageNull()
 
     /**

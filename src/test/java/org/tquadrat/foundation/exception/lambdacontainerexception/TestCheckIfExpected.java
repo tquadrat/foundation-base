@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,10 +17,9 @@
 
 package org.tquadrat.foundation.exception.lambdacontainerexception;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -42,7 +41,7 @@ import org.tquadrat.foundation.testutil.TestBaseClass;
  */
 @SuppressWarnings( "ThrowableNotThrown" )
 @DisplayName( "org.tquadrat.foundation.exception.lambdacontainerexception.TestCheckIfExpected" )
-@ClassVersion( sourceVersion = "$Id: TestCheckIfExpected.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCheckIfExpected.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class TestCheckIfExpected extends TestBaseClass
 {
         /*---------*\
@@ -98,42 +97,9 @@ public class TestCheckIfExpected extends TestBaseClass
 
         final var candidate = new LambdaContainerException( new FileNotFoundException( "file" ) );
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            candidate.checkIfExpected( (Class<? extends Exception> []) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.checkIfExpected( (Collection<Class<? extends Exception>>) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            candidate.checkIfExpected( (Stream<Class<? extends Exception>>) null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> candidate.checkIfExpected( (Class<? extends Exception> []) null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.checkIfExpected( (Collection<Class<? extends Exception>>) null ) );
+        assertThrows( NullArgumentException.class, () -> candidate.checkIfExpected( (Stream<Class<? extends Exception>>) null ) );
     }   //  testCheckIfExpectedWithNullArgument()
 }
 //  class TestCheckIfExpected

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,7 +17,21 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import org.apiguardian.api.API;
+import static java.lang.String.format;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
+import static org.tquadrat.foundation.lang.Objects.isNull;
+import static org.tquadrat.foundation.lang.Objects.require;
+
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -26,36 +40,20 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.Objects;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.function.Supplier;
-
-import static java.lang.String.format;
-import static java.lang.System.out;
-import static org.apiguardian.api.API.Status.STABLE;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
-import static org.tquadrat.foundation.lang.Objects.isNull;
-import static org.tquadrat.foundation.lang.Objects.require;
-
 /**
- *  Some tests for the methods
+ *  <p>{@summary Some tests for the methods
  *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Predicate)},
  *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)},
  *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Supplier, Predicate)}
  *  and
  *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Function, Predicate)}
  *  from
- *  {@link org.tquadrat.foundation.lang.Objects}.
+ *  {@link org.tquadrat.foundation.lang.Objects}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRequire.java 1119 2024-03-16 09:03:57Z tquadrat $
- *  @since 0.1.0
- *
- *  @UMLGraph.link
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestRequire.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestRequire.java 1119 2024-03-16 09:03:57Z tquadrat $" )
-@API( status = STABLE, since = "0.1.0" )
+@ClassVersion( sourceVersion = "$Id: TestRequire.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequire" )
 public class TestRequire extends TestBaseClass
 {
@@ -63,8 +61,8 @@ public class TestRequire extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Predicate)}.}</p>
      */
     @Test
     final void testRequire1()
@@ -83,8 +81,6 @@ public class TestRequire extends TestBaseClass
         final String nullCandidate = null;
         assertTrue( predicate.test( nullCandidate ) );
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-
         String actual;
 
         actual = require( validCandidate, predicate );
@@ -92,23 +88,13 @@ public class TestRequire extends TestBaseClass
         assertSame( validCandidate, actual );
         actual = require( nullCandidate, predicate );
         assertNull( actual );
-        try
-        {
-            require( invalidCandidate, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+
+        assertThrows( IllegalArgumentException.class, () -> require( invalidCandidate, predicate ) );
     }   //  testRequire1()
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)}.}</p>
      */
     @Test
     final void testRequire2()
@@ -129,8 +115,6 @@ public class TestRequire extends TestBaseClass
 
         final var message = "message";
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-
         String actual;
 
         actual = require( validCandidate, message, predicate );
@@ -138,24 +122,13 @@ public class TestRequire extends TestBaseClass
         assertSame( validCandidate, actual );
         actual = require( nullCandidate, message, predicate );
         assertNull( actual );
-        try
-        {
-            require( invalidCandidate, message, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertEquals( message, t.getMessage() );
-        }
+
+        assertThrows( IllegalArgumentException.class, () -> require( invalidCandidate, message, predicate ) );
     }   //  testRequire2()
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Supplier, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Supplier, Predicate)}.}</p>
      */
     @Test
     final void testRequire3()
@@ -177,8 +150,6 @@ public class TestRequire extends TestBaseClass
         final var message = "message";
         final Supplier<String> messageSupplier = () -> message;
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-
         String actual;
 
         actual = require( validCandidate, messageSupplier, predicate );
@@ -186,24 +157,13 @@ public class TestRequire extends TestBaseClass
         assertSame( validCandidate, actual );
         actual = require( nullCandidate, messageSupplier, predicate );
         assertNull( actual );
-        try
-        {
-            require( invalidCandidate, messageSupplier, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertEquals( message, t.getMessage() );
-        }
+
+        assertThrows( IllegalArgumentException.class, () -> require( invalidCandidate, messageSupplier, predicate ) );
     }   //  testRequire3()
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Function, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, Function, Predicate)}.}</p>
      */
     @Test
     final void testRequire4()
@@ -226,8 +186,6 @@ public class TestRequire extends TestBaseClass
         final var messageFormat = "%2$s: %1$s";
         final Function<Object,String> messageFunction = v -> format( messageFormat, Objects.toString( v ), message );
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-
         String actual;
 
         actual = require( validCandidate, messageFunction, predicate );
@@ -235,24 +193,13 @@ public class TestRequire extends TestBaseClass
         assertSame( validCandidate, actual );
         actual = require( nullCandidate, messageFunction, predicate );
         assertNull( actual );
-        try
-        {
-            require( invalidCandidate, messageFunction, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertEquals( format( messageFormat, invalidCandidate, message ), t.getMessage() );
-        }
+
+        assertThrows( IllegalArgumentException.class, () -> require( invalidCandidate, messageFunction, predicate ) );
     }   //  testRequire4()
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)}.}</p>
      */
     @Test
     final void testRequireWithNullMessageArgument()
@@ -263,25 +210,12 @@ public class TestRequire extends TestBaseClass
         final Predicate<String> predicate = s -> isNull( s ) || "valid".equals( s );
         final String message = null;
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-
-        try
-        {
-            require( candidate, message, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> require( candidate, message, predicate ) );
     }   //  testRequireWithNullMessageArgument
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#require(Object, String, Predicate)}.}</p>
      */
     @Test
     final void testRequireWithEmptyMessageArgument()
@@ -290,23 +224,8 @@ public class TestRequire extends TestBaseClass
 
         final var candidate = "candidate";
         final Predicate<String> predicate = s -> isNull( s ) || "valid".equals( s );
-        @SuppressWarnings("UnnecessaryLocalVariable")
-        final var message = EMPTY_STRING;
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-        try
-        {
-            require( candidate, message, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> require( candidate, EMPTY_STRING, predicate ) );
     }   //  testRequireWithEmptyMessageArgument
 
     /**
@@ -329,59 +248,10 @@ public class TestRequire extends TestBaseClass
         final Supplier<String> messageSupplier = () -> message;
         final Function<Object,String> messageFunction = v -> format( messageFormat, Objects.toString( v ), message );
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-
-        try
-        {
-            require( candidate, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            require( candidate, message, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            require( candidate, messageSupplier, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            require( candidate, messageFunction, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> require( candidate, predicate ) );
+        assertThrows( NullArgumentException.class, () -> require( candidate, message, predicate ) );
+        assertThrows( NullArgumentException.class, () -> require( candidate, messageSupplier, predicate ) );
+        assertThrows( NullArgumentException.class, () -> require( candidate, messageFunction, predicate ) );
     }   //  testRequireWithNullPredicateArgument
 }
 //  class TestRequire

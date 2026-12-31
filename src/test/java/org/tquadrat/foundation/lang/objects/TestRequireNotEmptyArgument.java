@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2022 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  *
@@ -18,12 +18,10 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_String_ARRAY;
 import static org.tquadrat.foundation.lang.CommonConstants.NULL_STRING;
@@ -37,21 +35,22 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.tquadrat.foundation.annotation.ClassVersion;
+import org.tquadrat.foundation.exception.BlankArgumentException;
 import org.tquadrat.foundation.exception.EmptyArgumentException;
 import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.lang.Objects;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The tests for the methods
+ *  <p>{@summary The tests for the methods
  *  {@link org.tquadrat.foundation.lang.Objects#requireNotEmptyArgument(Object, String)}
  *  and
- *  {@link org.tquadrat.foundation.lang.Objects#requireNotEmptyArgument(Optional, String)}.
+ *  {@link org.tquadrat.foundation.lang.Objects#requireNotEmptyArgument(Optional, String)}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRequireNotEmptyArgument.java 1025 2022-03-11 16:26:00Z tquadrat $
+ *  @version $Id: TestRequireNotEmptyArgument.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestRequireNotEmptyArgument.java 1025 2022-03-11 16:26:00Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestRequireNotEmptyArgument.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequireNotEmptyArgument" )
 public class TestRequireNotEmptyArgument extends TestBaseClass
 {
@@ -59,8 +58,8 @@ public class TestRequireNotEmptyArgument extends TestBaseClass
     ====** Methods **==========================================================
        \*---------*/
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Object, String)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -75,8 +74,8 @@ public class TestRequireNotEmptyArgument extends TestBaseClass
     }   //  testRequireNotEmptyArgument1()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Object, String)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -86,23 +85,12 @@ public class TestRequireNotEmptyArgument extends TestBaseClass
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            requireNotEmptyArgument( candidate, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( candidate, "arg" ) );
     }   //  testRequireNotEmptyArgument1WithEmptyArgument()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Optional,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Optional, String)}.}</p>
      */
     @SuppressWarnings( "OptionalAssignedToNull" )
     @Test
@@ -110,68 +98,22 @@ public class TestRequireNotEmptyArgument extends TestBaseClass
     {
         skipThreadTest();
 
-        final var value = "value";
+        //---* The message is null *-------------------------------------------
+        assertThrows( NullArgumentException.class, () -> requireNotEmptyArgument( Optional.of( "value" ), null ) );
 
-        Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            //---* The message is null *---------------------------------------
-            requireNotEmptyArgument( Optional.of( value ), null );
-            fail( format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        //---* The message is empty *------------------------------------------
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( Optional.of( "value" ), EMPTY_STRING ) );
 
-        expectedException = EmptyArgumentException.class;
-        try
-        {
-            //---* The message is empty *--------------------------------------
-            requireNotEmptyArgument( Optional.of( value ), EMPTY_STRING );
-            fail( format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        //---* The argument is null *------------------------------------------
+        assertThrows( NullArgumentException.class, () -> requireNotEmptyArgument( (Optional<?>) null, "arg" ) );
 
-        expectedException = NullArgumentException.class;
-        try
-        {
-            //---* The argument is null *--------------------------------------
-            requireNotEmptyArgument( (Optional<?>) null, "arg" );
-            fail( format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        expectedException = EmptyArgumentException.class;
-        try
-        {
-            //---* The argument is empty *-------------------------------------
-            requireNotEmptyArgument( Optional.empty(), "arg" );
-            fail( format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        //---* The argument is empty *-----------------------------------------
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( Optional.empty(), "arg" ) );
     }   //  testRequireNotEmptyArgument2()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Optional,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Optional, String)}.}</p>
      *
      *  @param  candidate   The value for the test.
      */
@@ -187,45 +129,36 @@ public class TestRequireNotEmptyArgument extends TestBaseClass
     }   //  testRequireNotEmptyArgument2()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Object,String)}.
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Object, String)}.}</p>
+     */
+    @Test
+    final void testRequireNotEmptyArgumentWithBlankMessage()
+    {
+        skipThreadTest();
+
+        assertThrows( BlankArgumentException.class, () -> requireNotEmptyArgument( "value", " " ) );
+        assertThrows( BlankArgumentException.class, () -> requireNotEmptyArgument( Optional.of( "value" ), " " ) );
+    }   //  testRequireNotEmptyArgumentWithEmptyMessage()
+
+    /**
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Object, String)}.}</p>
      */
     @Test
     final void testRequireNotEmptyArgumentWithEmptyMessage()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-        try
-        {
-            requireNotEmptyArgument( "value", EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            requireNotEmptyArgument( Optional.of( "value" ), EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( "value", EMPTY_STRING ) );
+        assertThrows( EmptyArgumentException.class, () -> requireNotEmptyArgument( Optional.of( "value" ), EMPTY_STRING ) );
     }   //  testRequireNotEmptyArgumentWithEmptyMessage()
 
     /**
-     *  Test method for
-     *  {@link Objects#requireNotEmptyArgument(Object,String)}
+     *  <p>{@summary Test method for
+     *  {@link Objects#requireNotEmptyArgument(Object, String)}
      *  and
-     *  {@link Objects#requireNotEmptyArgument(Optional, String)}.
+     *  {@link Objects#requireNotEmptyArgument(Optional, String)}.}</p>
      */
     @SuppressWarnings( "OptionalAssignedToNull" )
     @Test
@@ -233,66 +166,23 @@ public class TestRequireNotEmptyArgument extends TestBaseClass
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            requireNotEmptyArgument( (Object) null, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            requireNotEmptyArgument( (Optional<?>) null, "arg" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireNotEmptyArgument( (Object) null, "arg" ) );
+        assertThrows( NullArgumentException.class, () -> requireNotEmptyArgument( (Optional<?>) null, "arg" ) );
     }   //  testRequireNotEmptyArgumentWithNullArgument()
 
     /**
-     *  Test method for
+     *  <p>{@summary Test method for
      *  {@link Objects#requireNotEmptyArgument(Object,String)}
      *  and
-     *  {@link Objects#requireNotEmptyArgument(Optional, String)}.
+     *  {@link Objects#requireNotEmptyArgument(Optional,String)}.}</p>
      */
     @Test
     final void testRequireNotEmptyArgumentWithNullMessage()
     {
         skipThreadTest();
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-        try
-        {
-            requireNotEmptyArgument( "value", null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-
-        try
-        {
-            requireNotEmptyArgument( Optional.of( "value" ), null );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireNotEmptyArgument( "value", null ) );
+        assertThrows( NullArgumentException.class, () -> requireNotEmptyArgument( Optional.of( "value" ), null ) );
     }   //  testRequireNotEmptyArgumentWithNullMessage()
 
     /**

@@ -36,13 +36,13 @@ import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.stream.StreamUtils;
 
-@ClassVersion( sourceVersion = "$Id: UnfoldTest.java 995 2022-01-23 01:09:35Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: UnfoldTest.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class UnfoldTest
 {
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
-    @SuppressWarnings( "static-method" )
+    @SuppressWarnings( {"static-method", "NewMethodNamingConvention"} )
     @Test
     public final void unfolds_a_seed_until_empty_is_returned()
     {

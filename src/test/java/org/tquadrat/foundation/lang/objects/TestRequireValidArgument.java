@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2024 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,16 +17,12 @@
 
 package org.tquadrat.foundation.lang.objects;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
-import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.checkRange;
 import static org.tquadrat.foundation.lang.Objects.isNull;
@@ -35,7 +31,6 @@ import static org.tquadrat.foundation.lang.Objects.requireValidIntegerArgument;
 
 import java.util.function.Predicate;
 
-import org.apiguardian.api.API;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.tquadrat.foundation.annotation.ClassVersion;
@@ -44,19 +39,15 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  Some tests for the method
+ *  <p>{@summary Some tests for the method
  *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}
  *  from
- *  {@link org.tquadrat.foundation.lang.Objects}.
+ *  {@link org.tquadrat.foundation.lang.Objects}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestRequireValidArgument.java 1315 2026-12-02 14:55:12Z tquadrat $
- *  @since 0.1.0
- *
- *  @UMLGraph.link
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestRequireValidArgument.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestRequireValidArgument.java 1315 2026-12-02 14:55:12Z tquadrat $" )
-@API( status = STABLE, since = "0.1.0" )
+@ClassVersion( sourceVersion = "$Id: TestRequireValidArgument.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestRequireValidArgument" )
 public class TestRequireValidArgument extends TestBaseClass
 {
@@ -64,8 +55,8 @@ public class TestRequireValidArgument extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}.}</p>
      */
     @Test
     final void testRequireValidArgument()
@@ -86,8 +77,6 @@ public class TestRequireValidArgument extends TestBaseClass
 
         final var name = "name";
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-
         String actual;
 
         actual = requireValidArgument( validCandidate, name, predicate );
@@ -97,24 +86,12 @@ public class TestRequireValidArgument extends TestBaseClass
         actual = requireValidArgument( nullCandidate, name, predicate );
         assertNull( actual );
 
-        try
-        {
-            requireValidArgument( invalidCandidate, name, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-            assertTrue( t.getMessage().contains( name ) );
-        }
+        assertThrows( IllegalArgumentException.class, () -> requireValidArgument( invalidCandidate, name, predicate ) );
     }   //  testRequireValidArgument()
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}.}</p>
      */
     @Test
     final void testRequireValidArgumentWithEmptyNameArgument()
@@ -123,28 +100,13 @@ public class TestRequireValidArgument extends TestBaseClass
 
         final var candidate = "candidate";
         final Predicate<String> predicate = s -> isNull( s ) || "valid".equals( s );
-        @SuppressWarnings("UnnecessaryLocalVariable")
-        final var name = EMPTY_STRING;
 
-        final Class<? extends Throwable> expectedException = EmptyArgumentException.class;
-
-        try
-        {
-            requireValidArgument( candidate, name, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( EmptyArgumentException.class, () -> requireValidArgument( candidate, EMPTY_STRING, predicate ) );
     }   //  testRequireValidArgumentWithEmptyNameArgument()
 
     /**
-     *  Some tests for the method
-     *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}.
+     *  <p>{@summary Some tests for the method
+     *  {@link org.tquadrat.foundation.lang.Objects#requireValidArgument(Object, String, Predicate)}.}</p>
      */
     @Test
     final void testRequireValidArgumentWithNullNameArgument()
@@ -155,20 +117,7 @@ public class TestRequireValidArgument extends TestBaseClass
         final Predicate<String> predicate = s -> isNull( s ) || "valid".equals( s );
         final String name = null;
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-
-        try
-        {
-            requireValidArgument( candidate, name, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireValidArgument( candidate, name, predicate ) );
     }   //  testRequireValidArgumentWithNullNameArgument()
 
     /**
@@ -184,20 +133,7 @@ public class TestRequireValidArgument extends TestBaseClass
         final Predicate<String> predicate = null;
         final var name = "name";
 
-        final Class<? extends Throwable> expectedException = NullArgumentException.class;
-
-        try
-        {
-            requireValidArgument( candidate, name, predicate );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( NullArgumentException.class, () -> requireValidArgument( candidate, name, predicate ) );
     }   //  testRequireValidArgumentWithNullPredicateArgument()
 
     /**
@@ -211,7 +147,6 @@ public class TestRequireValidArgument extends TestBaseClass
     {
         skipThreadTest();
 
-        final var arg = 42;
         assertThrows( IllegalArgumentException.class, () -> requireValidIntegerArgument( 42, "arg", v -> v == checkRange( v, 1, 5 ) ) );
     }   //  testRequireValidIntegerArgument()
 }

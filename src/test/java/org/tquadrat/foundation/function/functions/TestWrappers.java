@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2020 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -55,16 +55,29 @@ import org.tquadrat.foundation.function.tce.TCETriFunction;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  Tests for the class
- *  {@link Functions}.
+ *  <p>{@summary Tests for the class
+ *  {@link Functions}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestWrappers.java 1077 2023-10-14 23:00:23Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestWrappers.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestWrappers.java 1077 2023-10-14 23:00:23Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestWrappers.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.function.functions.TestWrappers" )
 public class TestWrappers extends TestBaseClass
 {
+        /*-----------*\
+    ====** Constants **========================================================
+        \*-----------*/
+    /**
+     *  {@summary The message for an exception that was not thrown: {@value}.}
+     */
+    public static final String MSG_ExceptionNotThrown = "Expected Exception '%s' was not thrown";
+
+    /**
+     *  The message that another than the expected exception was thrown: {@value}.
+     */
+    public static final String MSG_WrongExceptionThrown = "Wrong Exception type; caught '%2$s' but '%1$s' was expected";
+
         /*---------*\
     ====** Methods **==========================================================
         \*---------*/
@@ -83,6 +96,7 @@ public class TestWrappers extends TestBaseClass
         TCEBiConsumer<String,Instant> tceConsumer2 = ( a1, a2) -> {/* Does nothing*/};
         var consumer2 = wrapBiConsumer( tceConsumer2 );
         consumer2.accept( NULL_STRING, Instant.now() );
+
         try
         {
             tceConsumer2 = (a1,a2) ->

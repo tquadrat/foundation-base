@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- *  Copyright © 2002-2023 by Thomas Thrien.
+ *  Copyright © 2002-2026 by Thomas Thrien.
  *  All Rights Reserved.
  * ============================================================================
  *  Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,14 +17,12 @@
 
 package org.tquadrat.foundation.lang.status;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -35,8 +33,8 @@ import org.tquadrat.foundation.lang.Status;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  Some tests for
- *  {@link Status#getOrElseThrow(ErrorHandler)}.
+ *  <p>{@summary Some tests for
+ *  {@link Status#getOrElseThrow(ErrorHandler)}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
  *  @version TestIsFailure: HexUtils.java 747 2020-12-01 12:40:38Z tquadrat $
@@ -49,8 +47,8 @@ public class TestGetOrElse extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  Some tests for
-     *  {@link Status#getOrElseThrow(ErrorHandler)}.
+     *  <p>{@summary Some tests for
+     *  {@link Status#getOrElseThrow(ErrorHandler)}.}</p>
      */
     @Test
     final void testGetOrElseFailure()
@@ -64,18 +62,7 @@ public class TestGetOrElse extends TestBaseClass
         assertNotNull( candidate.errorCode() );
         assertTrue( candidate.isFailure() );
 
-        try
-        {
-            candidate.getOrElseThrow( e -> e );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException ) t.printStackTrace( out );
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( expectedException, () -> candidate.getOrElseThrow( e -> e ) );
     }   //  testGetOrElseFailure()
 
     /**
@@ -92,14 +79,8 @@ public class TestGetOrElse extends TestBaseClass
         assertNull( candidate.errorCode() );
         assertTrue( candidate.isSuccess() );
 
-        try
-        {
-            assertEquals( expected, candidate.getOrElseThrow( e -> e ) );
-        }
-        catch( final Throwable t )
-        {
-            fail( () -> format( MSG_ExceptionThrown, t.getClass().getName() ) );
-        }
+        final var actual = assertDoesNotThrow( () -> candidate.getOrElseThrow( e -> e ) );
+        assertEquals( expected, actual );
     }   //  testGetOrElseSuccess()
 
     /**

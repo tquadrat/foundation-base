@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Copyright © 2002-2024 by Thomas Thrien.
+ * Copyright © 2002-2026 by Thomas Thrien.
  * All Rights Reserved.
  * ============================================================================
  * Licensed to the public under the agreements of the GNU Lesser General Public
@@ -17,14 +17,11 @@
 
 package org.tquadrat.foundation.lang;
 
-import static java.lang.String.format;
-import static java.lang.System.out;
 import static java.util.Arrays.stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.tquadrat.foundation.lang.CommonConstants.EMPTY_STRING;
 import static org.tquadrat.foundation.lang.Objects.isNull;
 
@@ -39,13 +36,13 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  Test for the class
- *  {@link GenericStringConverter}.
+ *  <p>{@summary Test for the class
+ *  {@link GenericStringConverter}.}</p>
  *
- *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestGenericStringConverter.java 1084 2024-01-03 15:31:20Z tquadrat $
+ *  @author Thomas Thrien - thomas.thrien@tquadrat.org
+ *  @version $Id: TestGenericStringConverter.java 1367 2026-12-31 12:34:49Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestGenericStringConverter.java 1084 2024-01-03 15:31:20Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestGenericStringConverter.java 1367 2026-12-31 12:34:49Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.TestGenericStringConverter" )
 public class TestGenericStringConverter extends TestBaseClass
 {
@@ -53,8 +50,8 @@ public class TestGenericStringConverter extends TestBaseClass
     ====** Methods **==========================================================
         \*---------*/
     /**
-     *  The tests for
-     *  {@link GenericStringConverter}.
+     *  <p>{@summary The tests for
+     *  {@link GenericStringConverter}.}</p>
      */
     @Test
     final void testConversion()
@@ -67,52 +64,9 @@ public class TestGenericStringConverter extends TestBaseClass
         assertNull( candidate.fromString( null ) );
         assertNull( candidate.toString( null ) );
 
-        final Class<? extends Throwable> expectedException = IllegalArgumentException.class;
-        try
-        {
-            candidate.fromString( EMPTY_STRING );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.fromString( " " );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
-        try
-        {
-            candidate.fromString( "Fußpilz" );
-            fail( () -> format( MSG_ExceptionNotThrown, expectedException.getName() ) );
-        }
-        catch( final AssertionError e ) { throw e; }
-        catch( final Throwable t )
-        {
-            final var isExpectedException = expectedException.isInstance( t );
-            if( !isExpectedException )
-            {
-                t.printStackTrace( out );
-            }
-            assertTrue( isExpectedException, () -> format( MSG_WrongExceptionThrown, expectedException.getName(), t.getClass().getName() ) );
-        }
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( EMPTY_STRING ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( " " ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.fromString( "Fußpilz" ) );
     }   //  testConversion()
 
     /**

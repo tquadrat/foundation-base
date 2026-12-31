@@ -25,33 +25,17 @@ import org.tquadrat.foundation.annotation.ClassVersion;
  *  for testing purposes.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: SimpleTestException.java 1301 2026-11-22 10:56:12Z tquadrat $
+ *  @version $Id: SimpleTestException.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: SimpleTestException.java 1301 2026-11-22 10:56:12Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: SimpleTestException.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 public class SimpleTestException extends WrapperTestException
 {
-        /*---------------*\
-    ====** Inner Classes **====================================================
-        \*---------------*/
-
-        /*-----------*\
-    ====** Constants **========================================================
-        \*-----------*/
-
-        /*------------*\
-    ====** Attributes **=======================================================
-        \*------------*/
-
-        /*------------------------*\
-    ====** Static Initialisations **===========================================
-        \*------------------------*/
-
         /*--------------*\
     ====** Constructors **=====================================================
         \*--------------*/
     /**
-     * <p>{@summary Constructs a new instance of this
-     * {@code SimpleTestException} without a detail message and a cause.}</p>
+     *  <p>{@summary Constructs a new instance of this {@class} without a
+     *  detail message and a cause.}</p>
      */
     public SimpleTestException()
     {
@@ -59,17 +43,16 @@ public class SimpleTestException extends WrapperTestException
     }   //  SimpleTestException
 
     /**
-     * <p>{@summary Constructs a new instance of this
-     * {@code SimpleTestException} with the specified detail message and
-     * cause.}</p>
+     *  <p>{@summary Constructs a new instance of this {@class} with the
+     *  specified detail message and cause.}</p>
      *
-     * @param message The detail message that is saved for later
-     *     retrieval by the
-     *     {@link #getMessage()}
-     *     method.
-     * @param cause The cause that is saved for later retrieval by the
-     *     {@link #getCause()}
-     *     method.
+     *  @param message The detail message that is saved for later
+     *      retrieval by the
+     *      {@link #getMessage()}
+     *      method.
+     *  @param cause The cause that is saved for later retrieval by the
+     *      {@link #getCause()}
+     *      method.
      */
     public SimpleTestException( final String message, final Throwable cause )
     {
@@ -77,22 +60,17 @@ public class SimpleTestException extends WrapperTestException
     }   //  SimpleTestException
 
     /**
-     * <p>{@summary Constructs a new instance of this
-     * {@code SimpleTestException} that wraps the specified cause.}</p>
+     *  <p>{@summary Constructs a new instance of this {@class} that wraps the
+     *  specified cause.}</p>
      *
-     * @param cause The cause that is saved for later retrieval by the
-     *     {@link #getCause()}
-     *     method.
+     *  @param cause The cause that is saved for later retrieval by the
+     *      {@link #getCause()}
+     *      method.
      */
     public SimpleTestException( final Throwable cause )
     {
         super( null, cause, true );
     }   //  SimpleTestException
-
-        /*---------*\
-    ====** Methods **==========================================================
-        \*---------*/
-
 }
 //  class SimpleTestException
 

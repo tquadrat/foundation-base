@@ -32,13 +32,13 @@ import org.tquadrat.foundation.lang.helper.IntTupel3;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 
 /**
- *  The tests for the method
- *  {@link org.tquadrat.foundation.lang.Objects#checkRange(int,int,int)}.
+ *  <p>{@summary The tests for the method
+ *  {@link org.tquadrat.foundation.lang.Objects#checkRange(long, long, long)}.}</p>
  *
  *  @author Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestCheckRange.java 1314 2026-12-01 14:29:21Z tquadrat $
+ *  @version $Id: TestCheckRange.java 1366 2026-12-31 10:25:45Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestCheckRange.java 1314 2026-12-01 14:29:21Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestCheckRange.java 1366 2026-12-31 10:25:45Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.lang.objects.TestCheckRange" )
 public class TestCheckRange extends TestBaseClass
 {
@@ -46,8 +46,8 @@ public class TestCheckRange extends TestBaseClass
     ====** Methods **==========================================================
        \*---------*/
     /**
-     *  Test method for
-     *  {@link org.tquadrat.foundation.lang.Objects#checkRange(int,int,int)}.<br>
+     *  <p>{@summary Test method for
+     *  {@link org.tquadrat.foundation.lang.Objects#checkRange(long, long, long)}.}</p>
      */
     @Test
     final void testCheckRange()
@@ -63,7 +63,7 @@ public class TestCheckRange extends TestBaseClass
 
     /**
      *  <p>{@summary Test method for
-     *  {@link Objects#checkRange(int, int, int)}.}</p>
+     *  {@link Objects#checkRange(long,long,long)}.}</p>
      *
      *  @param  arguments   The test arguments.
      */
